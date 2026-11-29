@@ -23,7 +23,7 @@ STATUS = "research_only_not_deployed"
 SCHEDULE_URL = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
 BOX_PREFIX = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_"
 MAX_GAMES = 18
-MAX_CASES = 150
+MAX_CASES = 10_000  # Population sanity bound; MAX_GAMES alone limits network work.
 VERIFIED = {"VERIFIED_GAME_DAY_INACTIVE", "VERIFIED_ACTIVE_NONPLAY"}
 TEAM_ALIASES = {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP",
                 "WSH": "WAS", "UTAH": "UTA"}
@@ -270,14 +270,34 @@ def build(evidence, identity, live, explicit, schedule_payload, box_fetch,
         schedule = official_schedule(schedule_payload)
         matches = {gid: fixture_match(live_games[gid], schedule)
                    for gid in games}
+    # Fixture resolution and boxscore retrieval are separate. The 18-request
+    # budget must not erase exact schedule IDs for the remaining cohort.
+    schedule_sha = digest(schedule_payload) if schedule_payload is not None else None
+    prior_attempts = dict((previous or {}).get("box_attempted_utc_by_calendar_game") or {})
+    for seen_at in prior_attempts.values():
+        if utc(seen_at) > now:
+            raise ValueError("Future box request provenance")
+    eligible = []
     gathered = {}
-    for gid in sorted(games)[:max_games]:
+    for gid in sorted(games):
         match, reason = matches.get(gid, (None, "NBA_schedule_unavailable"))
         if match is None:
             gathered[gid] = (None, reason)
             if reason != "NBA_schedule_unavailable":
                 qa["fixture_missing_or_ambiguous"] += 1
             continue
+        # Skip boxes only when every existing case is already verified.
+        if all(old.get((r["game_id"],r["player_id"]), {}).get("outcome") in VERIFIED
+               for r in games[gid]):
+            continue
+        eligible.append(gid)
+    # Previously unattempted games first, then oldest actual attempt. Do not
+    # assume a failed or deferred request is an observation of player status.
+    eligible.sort(key=lambda gid:(gid in prior_attempts,
+                                  utc(prior_attempts[gid]) if gid in prior_attempts else now,gid))
+    for gid in eligible[:max_games]:
+        match, _ = matches[gid]
+        prior_attempts[gid] = stamp(now)
         try:
             url = BOX_PREFIX + match["id"] + ".json"
             index = official_box(box_fetch(url), match, live_games[gid])
@@ -301,16 +321,38 @@ def build(evidence, identity, live, explicit, schedule_payload, box_fetch,
         nba_id = str(person_meta["nba_id"]) if strong else None
         outcome, why, conflict = "UNKNOWN", reason, False
         src = {}
+        matched_fixture, _ = matches.get(r["game_id"], (None, None))
+        # A uniquely matched exact UTC fixture can be exposed independently of
+        # whether a box was fetched; it provides NO player status/outcome.
+        if matched_fixture is not None and utc(matched_fixture["utc"]) == utc(r["game_utc"]):
+            src = {"nba_game_id": matched_fixture["id"],
+                   "source_schedule_url": SCHEDULE_URL,
+                   "schedule_canonical_sha256": schedule_sha,
+                   "fixture_source_observed_at_utc": stamp(now),
+                   "fixture_identity_evidence": "official_schedule_exact_utc_home_away"}
+        elif older and matched_fixture is None and older.get("fixture_identity_evidence") == "official_schedule_exact_utc_home_away":
+            # Reuse only explicit prior schedule proof for the same immutable
+            # fixture, never a guessed ID or newly observed timestamp.
+            old_id = older.get("nba_game_id")
+            if (older.get("game_utc") != r["game_utc"] or older.get("team") != r["team"]
+                    or older.get("first_prediction_issued_at_utc") != r["first_prediction_issued_at_utc"]
+                    or not re.fullmatch(r"00226\d{5}", str(old_id or ""))
+                    or older.get("source_schedule_url") != SCHEDULE_URL
+                    or not re.fullmatch(r"[a-f0-9]{64}",str(older.get("schedule_canonical_sha256") or ""))
+                    or not utc(r["game_utc"]) <= utc(older.get("fixture_source_observed_at_utc")) <= now):
+                raise ValueError("Invalid retained fixture evidence")
+            src = {k:older[k] for k in ("nba_game_id","source_schedule_url","schedule_canonical_sha256",
+                   "fixture_source_observed_at_utc","fixture_identity_evidence")}
         if info:
             matched, index, url = info
             outcome, why, conflict = verdict(index["players"], r["team"], nba_id, r)
-            src = {"nba_game_id": matched["id"], "source_url": url,
+            src.update({"nba_game_id": matched["id"], "source_url": url,
                    "source_schedule_url": SCHEDULE_URL,
-                   "schedule_canonical_sha256": digest(schedule_payload),
+                   "schedule_canonical_sha256": schedule_sha,
                    "official_box_canonical_sha256":
                        index["canonical_source_sha256"],
                    "source_observed_at_utc": stamp(now),
-                   "official_positive_minutes_by_team": index["active_by_team"]}
+                   "official_positive_minutes_by_team": index["active_by_team"]})
         row_at_game = index["players"].get(nba_id) if info and nba_id else None
         row = {
             "game_id": r["game_id"], "player_id": r["player_id"],
@@ -363,6 +405,9 @@ def build(evidence, identity, live, explicit, schedule_payload, box_fetch,
         "original_OUT_unknown_queue": len(originals),
         "official_game_sources_checked_this_run":
             qa["official_game_sources_checked"],
+        "box_attempted_utc_by_calendar_game": dict(sorted(prior_attempts.items())),
+        "box_requests_this_run": min(len(eligible),max_games),
+        "box_requests_pending_cap": max(0,len(eligible)-max_games),
         "resolved_confirmed": verified,
         "unresolved_unknown": len(originals) - verified,
         "conflicts": sum(bool(x["conflict_requires_review"]) for x in records),
