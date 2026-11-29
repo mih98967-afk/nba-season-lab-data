@@ -69,6 +69,7 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && 'nba-public-sync-pr-checks' || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   refresh:
@@ -77,6 +78,8 @@ jobs:
     steps:
       - name: Checkout data repo
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - name: Python
         uses: actions/setup-python@v5
         with:

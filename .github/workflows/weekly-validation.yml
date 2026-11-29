@@ -5,19 +5,21 @@ on:
     paths:
       - 'src/weekly_model_validation.py'
       - 'src/historical_calendar.py'
-      - '.github/workflows/weekly-validation.yml'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: nba-season-lab-shared-write
   cancel-in-progress: false
+  queue: max
 jobs:
   weekly-backtest:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

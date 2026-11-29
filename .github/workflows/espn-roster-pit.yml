@@ -11,12 +11,15 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && 'nba-espn-pit-pr-checks' || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
+  queue: max
 jobs:
   research:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Fail-closed roster membership and team-ID tests

@@ -8,7 +8,6 @@ on:
       - 'src/publish_history.py'
       - 'src/identity.py'
       - 'test_history.py'
-      - '.github/workflows/nba-history.yml'
   workflow_dispatch:
   schedule:
     - cron: '43 5 * * 1'
@@ -19,6 +18,7 @@ permissions:
 concurrency:
   group: nba-season-lab-shared-write
   cancel-in-progress: false
+  queue: max
 
 jobs:
   import-history:
@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - name: Python
         uses: actions/setup-python@v5
         with:

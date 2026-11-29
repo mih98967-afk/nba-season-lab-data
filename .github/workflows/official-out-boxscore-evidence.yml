@@ -16,14 +16,17 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: nba-season-lab-shared-write
+  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
+  queue: max
 jobs:
   evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Test never promote ESPN absence into DNP

@@ -43,6 +43,7 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('nba-match-context-pr-{0}', github.event.pull_request.number) || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
+  queue: max
 jobs:
   research:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.full_research) }}
