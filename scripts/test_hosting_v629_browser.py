@@ -469,7 +469,8 @@ def main():
             for i,pid in enumerate(high["ids"]):
                 page.locator(f'[data-roster-index="{i}"]').select_option(pid)
             page.locator('[data-action="create-roster"]').click()
-            assert "Превышен стартовый бюджет" in page.locator("body").inner_text()
+            assert page.locator("#roster-setup-error").is_visible()
+            assert "Превышен стартовый бюджет" in page.locator("#roster-setup-error").inner_text()
             selected = lambda: [page.locator(f'[data-roster-index="{i}"]').input_value() for i in range(10)]
             assert selected() == high["ids"], "Budget validation erased selections"
             page.evaluate("window.NBA.view()")
@@ -477,10 +478,16 @@ def main():
             assert not page.evaluate("window.PythosNBA.getState().roster")
             page.select_option("#roster-mode","current")
             assert selected() == high["ids"]
+            assert not page.locator("#roster-setup-error").is_visible(), "Starting-budget warning leaked into current mode"
+            page.locator('[data-action="create-roster"]').click()
+            assert "свободную кассу" in page.locator("#roster-setup-error").inner_text()
+            assert selected() == high["ids"]
             page.locator("#roster-cash").fill("1475")
             page.select_option("#roster-quota","1")
+            assert not page.locator("#roster-setup-error").is_visible(), "Resolved validation remained visible"
             page.evaluate("window.NBA.view()")
             assert selected() == high["ids"] and page.locator("#roster-cash").input_value() == "1475" and page.locator("#roster-quota").input_value() == "1"
+            page.evaluate("window.scrollTo(0,0)")
             check_page("current roster import 320px"); shot("13_current_roster_import_320.png")
             page.set_viewport_size({"width":1440,"height":1040})
             check_page("current roster import desktop"); shot("14_current_roster_import_desktop.png")
@@ -490,6 +497,9 @@ def main():
             assert imported["roster"] == high["ids"] and imported["initialRoster"] == high["ids"]
             assert imported["cash"] == 1475 and imported["openingQuota"]["remaining"] == 1
             assert imported["rosterOrigin"] == "current_snapshot" and imported["executed"] == []
+            saved=page.evaluate('JSON.parse(localStorage.getItem("pythos-nba-season-v5-guest-2026"))')
+            for k in ("roster","cash","openingQuota","rosterOrigin","executed","initialEpoch"):
+                assert saved[k] == imported[k], "Saved local state differs: " + k
             assert abs(imported["initialEpoch"]-int(tick.timestamp()*1000)) <= 1000
             assert page.locator(".roster-snapshot-note").count() == 1
             assert "NBA FP · с переноса" in page.locator("body").inner_text()
@@ -497,7 +507,7 @@ def main():
             page.locator('#navigation [data-tab="overview"]').click()
             assert page.evaluate("window.PythosNBA.getState().openingQuota.remaining") == 1
             check_page("imported current roster persisted"); shot("15_current_roster_saved.png")
-            report["checks"].append("over-budget current roster accepted; rejected start retains choices, cash/quota and no fake history, state roundtrip")
+            report["checks"].append("over-budget current roster accepted; rejected start retains choices, mode-specific validation, cash/quota and no fake history, local storage and state roundtrip")
             assert not errors, errors
             assert not blocked_writes, blocked_writes
             report["checks"].append("no JS errors, no network writes, original guest roster/cash/history preserved")

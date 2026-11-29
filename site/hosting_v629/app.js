@@ -2840,7 +2840,7 @@ function rosterWarnings(){
  const telegramHtml=alerts.length?`<div class="titledetail" style="margin-top:${official.length?'15':'0'}px"><h2>Telegram · ${alerts.length} сигналов</h2><span class="pill warn">Не подтверждено</span></div>${alerts.slice(0,5).map(x=>`<div class="lined"><div class="horizontal"><b>${esc(P[x.id]?.name)}</b><span class="small">${esc(x.published_at?dateText(x.published_at):'Дата не определена')}</span></div><p class="small">${esc(x.text)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">Исходный пост</a></div>`).join('')}`:'';
  return `<div class="card official-evidence" style="margin-bottom:16px"><div class="small">ИСТОЧНИКИ ДОСТУПНОСТИ · ТОЛЬКО ИНФОРМАЦИЯ, НЕ ПРОГНОЗ</div>${officialHtml}${telegramHtml}<p class="small">Отсутствие статуса не означает здоровье или участие. Даже статус Available не гарантирует выход. Только точно сопоставленный свежий NBA OUT даёт нулевой прогноз на указанный матч; прочие статусы — предупреждения, не подтверждённые вероятности.</p></div>`;
 }
-function blankRosterSetup(){return {mode:'current',slots:Array(10).fill(''),cash:'',quota:'',start:'2026-10-20T19:00'};}
+function blankRosterSetup(){return {mode:'current',slots:Array(10).fill(''),cash:'',quota:'',start:'2026-10-20T19:00',error:''};}
 function setupCashV629(value){
  if(typeof value!=='string'&&typeof value!=='number')return null;
  const s=String(value).trim().replace(/[\s\u00a0\u202f]/g,'').replace(',','.');
@@ -2869,13 +2869,13 @@ function validateRosterSetupV629(form,tick,check,budget,parseDate){
 }
 function rememberRosterSetupV629(el){
  if(!el||S.roster?.length)return false;
- if(el.id==='roster-mode'){rosterSetup.mode=el.value==='start'?'start':'current';return true;}
+ if(el.id==='roster-mode'){const mode=el.value==='start'?'start':'current';if(rosterSetup.mode!==mode)rosterSetup.error='';rosterSetup.mode=mode;return true;}
  if(el.dataset?.rosterIndex!==undefined){
-  const i=Number(el.dataset.rosterIndex);if(Number.isInteger(i)&&i>=0&&i<10)rosterSetup.slots[i]=el.value;
+  const i=Number(el.dataset.rosterIndex);if(Number.isInteger(i)&&i>=0&&i<10){if(rosterSetup.slots[i]!==el.value)rosterSetup.error='';rosterSetup.slots[i]=el.value;}
   return true;
  }
  const field={'roster-cash':'cash','roster-quota':'quota','roster-start':'start'}[el.id];
- if(field){rosterSetup[field]=el.value;return true;}
+ if(field){if(rosterSetup[field]!==el.value)rosterSetup.error='';rosterSetup[field]=el.value;return true;}
  return false;
 }
 function rosterSetupSummaryV629(){
@@ -2887,18 +2887,20 @@ function rosterSetupSummaryV629(){
 }
 function updateRosterSetupSummaryV629(){
  const target=document.getElementById('roster-setup-summary');if(target)target.textContent=rosterSetupSummaryV629();
+ const error=document.getElementById('roster-setup-error');if(error){error.textContent=rosterSetup.error;error.hidden=!rosterSetup.error;}
 }
 function onboarding(){
  const current=rosterSetup.mode==='current';
  const selectFor=(pos,n,i)=>`<label>${pos} · ${n+1}<select data-roster-slot="${pos}" data-roster-index="${i}"><option value="">Выберите игрока</option>${BASE.players.filter(p=>p.pos===pos).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>`<option value="${esc(p.id)}" ${rosterSetup.slots[i]===p.id?'selected':''}>${esc(p.name)} · ${esc(p.team)} · ${current?'≈ ':''}${round(current?prices(p.id):p.start_price)}</option>`).join('')}</select></label>`;
  return header('Начало','Моя команда','Перенеси свою десятку из Sports.ru. Не нужно создавать команду заново.')+
  `<div class="grid columns roster-setup-layout"><section class="card roster-setup"><h2>Добавить состав</h2>
- <label for="roster-mode">Что ты хочешь сделать?<select id="roster-mode"><option value="current" ${current?'selected':''}>Перенести мой текущий состав</option><option value="start" ${current?'':'selected'}>Внести стартовый состав сезона</option></select></label>
+ <div class="formgrid roster-setup-mode"><label for="roster-mode">Что ты хочешь сделать?<select id="roster-mode"><option value="current" ${current?'selected':''}>Перенести мой текущий состав</option><option value="start" ${current?'':'selected'}>Внести стартовый состав сезона</option></select></label></div>
  <p class="small">${current?'Уже играешь в сезоне? Стоимость может быть любой. Укажи десять игроков, реальную свободную кассу и оставшиеся замены. Историю до переноса добавлять не нужно.':'По два игрока каждой позиции, максимум два из клуба. Стартовый бюджет '+round(BASE.budget)+'; исторический учёт начнётся с указанной даты.'}</p>
  <div class="roster-setup-summary" id="roster-setup-summary" role="status">${esc(rosterSetupSummaryV629())}</div>
  <div class="formgrid roster-setup-slots">${POS.map((pos,i)=>selectFor(pos,0,i*2)+selectFor(pos,1,i*2+1)).join('')}</div>
  <div class="formgrid roster-setup-money">${current?`<label>Свободная касса на Sports.ru<input id="roster-cash" inputmode="decimal" type="text" placeholder="Например, 1250" value="${esc(rosterSetup.cash)}"></label><label>Осталось замен на этой неделе<select id="roster-quota"><option value="">Выбери 0–3</option>${[0,1,2,3].map(n=>`<option value="${n}" ${rosterSetup.quota===String(n)?'selected':''}>${n}</option>`).join('')}</select></label>`:`<label>Дата исходного состава, МСК<input id="roster-start" type="datetime-local" value="${esc(rosterSetup.start)}"></label>`}</div>
  <div class="toolbar"><button type="button" class="primary" data-action="create-roster">${current?'Перенести мою команду':'Сохранить стартовый состав'}</button></div>
+ <div class="info warning roster-setup-error" id="roster-setup-error" role="alert" ${rosterSetup.error?'':'hidden'}>${esc(rosterSetup.error)}</div>
  <p class="small">Десять разных игроков, по два на позицию, не больше двух из клуба. При ошибке заполненная форма сохраняется. Текущие цены ориентировочные, их можно уточнить позже.</p></section>
  <aside class="card"><h2>Что будет дальше</h2><p>Сразу появятся календарь, прогнозы и планировщик замен.</p><p>При переносе учёт начинается с момента сохранения. Прошлые очки можно отдельно записать на странице «Команда».</p><p>Без входа состав сохраняется в этом браузере. Облачный аккаунт нужен только для синхронизации между устройствами.</p><button class="button" data-tabto="account">Моя учётная запись</button></aside></div>`;
 }
@@ -2907,7 +2909,7 @@ function createRoster(){
  for(const el of document.querySelectorAll('[data-roster-slot]'))rememberRosterSetupV629(el);
  for(const id of ['roster-mode','roster-cash','roster-quota','roster-start'])rememberRosterSetupV629(document.getElementById(id));
  const v=validateRosterSetupV629(rosterSetup,now(),hardCheck,BASE.budget,moscowEpoch);
- if(!v.valid)return showMsg(v.errors.join('; '));
+ if(!v.valid){rosterSetup.error=v.errors.join('; ');view();document.getElementById('roster-setup-error')?.scrollIntoView?.({block:'nearest'});return;}
  if(!confirm(v.rosterOrigin==='current_snapshot'?'Перенести текущий состав, кассу и остаток замен? История до этой минуты не будет восстановлена.':'Сохранить десятку как исходный состав сезона?'))return;
  S={...defaults(),roster:v.ids,initialRoster:[...v.ids],initialEpoch:v.epoch,cash:v.cash,rosterOrigin:v.rosterOrigin,openingQuota:v.openingQuota};
  rosterSetup=blankRosterSetup();tab='overview';save();
