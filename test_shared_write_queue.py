@@ -65,7 +65,13 @@ class SharedWriteQueue(unittest.TestCase):
                 self.assertIsNotNone(push)
                 self.assertNotIn(".github/workflows/" + name, push.group(1))
                 self.assertIn("src/", push.group(1))
-                self.assertIn("  schedule:", source)
+                # Historical holdout audit was intentionally event/manual-only;
+                # preserve that cadence rather than adding a new cron.
+                if name == "historical-minutes-interval-coverage.yml":
+                    self.assertNotIn("  schedule:", source)
+                    self.assertIn("workflows: [\'NBA conditional minutes FP research\']", source)
+                else:
+                    self.assertIn("  schedule:", source)
                 self.assertIn("  workflow_dispatch:", source)
                 self.assertIn(".github/workflows/" + name, source)
 
