@@ -265,6 +265,19 @@ def main():
             cup_start = datetime(2026, 12, 4, tzinfo=UTC)
             cup_end = datetime(2026, 12, 11, 12, tzinfo=UTC)
             unassigned = schedule.get("completeness", {}).get("unassigned_or_unavailable_games", 0)
+            quarter = {("ATL","PHI","2026-12-04"),("DAL","SAS","2026-12-04"),
+                       ("DET","BOS","2026-12-05"),("POR","MEM","2026-12-05")}
+            qteams = {t for h,a,d in quarter for t in (h,a)}
+            season_counts = Counter(t for g in schedule["games"] for t in (g["home"],g["away"]))
+            cup_rows = [g for g in schedule["games"] if "2026-12-04" <= g.get("et_date","") <= "2026-12-10"]
+            cup_counts = Counter(t for g in cup_rows for t in (g["home"],g["away"]))
+            short_teams = {t for t,n in season_counts.items() if n == 81}
+            certified = (1 <= unassigned <= 4 and len(schedule["games"]) == 1230-unassigned and
+                         len(season_counts)==30 and len(short_teams)==2*unassigned and short_teams <= qteams and
+                         all(n in (81,82) and n-cup_counts[t]==80 for t,n in season_counts.items()) and
+                         {(g["home"],g["away"],g["et_date"]) for g in cup_rows if g["et_date"] <= "2026-12-05"} == quarter)
+            if certified:
+                cup_start = datetime(2026,12,7,5,tzinfo=UTC)
             def crosses_gap(days):
                 return unassigned > 0 and tick < cup_end and tick + timedelta(days=days) > cup_start
             expected_short = next((d for d in (3, 2, 1) if not crosses_gap(d)), None) if crosses_gap(7) else None
@@ -290,6 +303,35 @@ def main():
                 check_page("short Today roster and market agree"); shot("12_short_market_from_today.png")
                 page.locator('#navigation [data-tab="today"]').click()
                 report["checks"].append("mandatory Cup gap fallback and 10-player Today/market count and FP parity")
+            if certified and not crosses_gap(7):
+                week_card = page.locator('[data-today-forecast-days="7"]')
+                assert week_card.get_attribute("data-partial-calendar") == "false"
+                assert week_card.locator("[data-today-fp]").inner_text() != "н/д", "Complete 7-day schedule was suppressed"
+                long_card = page.locator('[data-today-forecast-days="21"]')
+                roster_teams = {p["team"] for p in base["players"] if p["id"] in state["roster"]}
+                assert long_card.get_attribute("data-partial-calendar") == str(bool(roster_teams & short_teams and crosses_gap(21))).lower()
+                week_fp_text = week_card.locator("[data-today-fp]").inner_text()
+                week_count_text = week_card.locator("[data-today-games]").inner_text()
+                page.locator('#navigation [data-tab="overview"]').click()
+                assert page.locator('.court-player[data-player]').count()==10
+                assert all(v!="н/д" for v in page.locator(".court-player-pred").evaluate_all("(els)=>els.map(e=>e.dataset.rosterForecastFp)"))
+                check_page("certified seven-day roster forecasts"); shot("16_cup_roster_7d.png")
+                page.locator('[data-roster-forecast-days="21"]').click()
+                check_page("21-day roster explicit incomplete marker"); shot("17_cup_roster_21d.png")
+                page.locator('[data-roster-forecast-days="7"]').click()
+                page.locator('#navigation [data-tab="players"]').click()
+                page.locator('[data-market-view="mine"]').click()
+                page.select_option("#market-period","days")
+                page.locator("#market-days").fill("7")
+                page.locator("#market-days").press("Tab")
+                counts=[r.locator(".market-stat").nth(1).locator("b").inner_text() for r in page.locator(".market-item").all()]
+                scores=page.locator(".market-projected b").all_text_contents()
+                assert len(counts)==10 and all(c.isdigit() for c in counts)
+                assert int(week_count_text.split()[0])==sum(map(int,counts))
+                parse_fp=lambda v:float(re.sub(r"[^0-9,.-]","",v).replace(",","."))
+                assert all(v!="н/д" for v in scores) and abs(parse_fp(week_fp_text)-sum(map(parse_fp,scores))) <= .56
+                report["checks"].append("certified 7-day window: Today, court and market numeric parity; 21-day partial marker")
+                page.locator('#navigation [data-tab="today"]').click()
             journal = page.locator(".today-research-toggle")
             assert journal.count() == 1 and journal.get_attribute("open") is None
             journal.locator("summary").click()
