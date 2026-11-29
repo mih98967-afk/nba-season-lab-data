@@ -1,0 +1,3 @@
+# v6.29 — Decision-first UX candidate
+
+Derived from unchanged owner-published v6.28. Compare uses the exact market selected 1–28-day/date window, with three Moscow weeks, forecast coverage and calendar unknowns; player card prioritizes 7/14-day FP, games, source coverage, next known fixture and T−30. Actual minutes (last five positive-minute results) are distinct from the existing catalog guide. Today separates available fallback from missing forecasts and displays injury source freshness. Reject future calendar timestamps. No model, optimizer, private profile schema, transfer execution or Firebase changes. Release requires real browser QA and exact current frozen forecast parity. Owner alone deploys the verified v6.29 ZIP.

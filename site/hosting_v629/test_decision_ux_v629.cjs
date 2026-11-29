@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(__dirname+'/app.js','utf8');
+const get=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);assert(i>=0&&j>i);return source.slice(i,j);};
+const tick=Date.parse('2026-11-29T17:30:00Z'),day=86400000;
+const UI={marketPeriod:'dates',window:7,marketFrom:'2026-11-30',marketTo:'2026-12-02'};
+const P={a:{id:'a',team:'BOS'},b:{id:'b',team:'NYK'},c:{id:'c',team:'MIA'}};
+const games=[
+ {id:'one',home:'BOS',away:'NYK',epoch:Date.parse('2026-12-01T00:00:00Z'),status:'scheduled'},
+ {id:'edge',home:'BOS',away:'MIA',epoch:Date.parse('2026-12-02T21:00:00Z'),status:'scheduled'},
+ {id:'next',home:'BOS',away:'NYK',epoch:Date.parse('2026-12-06T23:00:00Z'),status:'scheduled'}
+];
+let calls=[];
+const ctx={UI,P,now:()=>tick,Date,Number,Math,Map,Set,
+ normalizedGames:()=>games,
+ calendarCoverage:(s,d)=>({ok:true,reason:'known'}),
+ prediction:(id,start,days)=>{calls.push({id,start,days});return {available:true,fp:12,games:1,modelGames:1,fallbackGames:0};}};
+vm.createContext(ctx);
+vm.runInContext(get('// Player-market windows are separate','function marketNightStatus(')+get('function forecastCoverageLabelV629(','function compareModal('),ctx);
+const run=(ids=['a','b'])=>ctx.marketComparisonV629(ids,tick);
+let x=run();assert.equal(x.rows.length,2);assert.equal(x.spec.label,'2026-11-30 — 2026-12-02');
+assert.equal(x.rows[0].games,1);assert.equal(x.rows[0].forecast.fp,12);
+assert.equal(calls[0].start,Date.parse('2026-11-29T21:00:00Z'));
+assert.equal(calls[0].start+calls[0].days*day,Date.parse('2026-12-02T21:00:00Z')-1);
+assert.equal(ctx.forecastCoverageLabelV629(x.rows[0].forecast),'1/1 модель · 0 резерв');
+assert.equal(ctx.forecastCoverageLabelV629({available:true,fp:0,games:0,modelGames:0,fallbackGames:0}),'нет матчей');
+assert.equal(ctx.forecastCoverageLabelV629({available:true,fp:NaN,games:1,modelGames:0,fallbackGames:1}),'покрытие н/д');
+ctx.calendarCoverage=()=>({ok:false,reason:'NBA Cup'});
+x=run();assert.equal(x.rows[0].games,null);assert.equal(x.rows[0].forecast.available,false);assert.equal(x.rows[0].weekly[1],null);
+ctx.calendarCoverage=()=>({ok:true});ctx.prediction=()=>({available:true,fp:12,games:2,modelGames:2,fallbackGames:0});
+x=run();assert.equal(x.rows[0].forecast.available,false,'Count mismatch must not display FP');
+UI.marketTo='2026-10-01';x=run();assert.equal(x.spec.ok,false);assert.equal(x.rows[0].games,null);
+const cal={CALENDAR:{status:'verified_public_calendar_with_known_gaps',updated_at_utc:new Date(tick+1).toISOString(),completeness:{}},now:()=>tick,Date,Number};
+vm.createContext(cal);vm.runInContext(get('function calendarCoverage(','function advicePreflight('),cal);
+assert.equal(cal.calendarCoverage(tick,3).ok,false);cal.CALENDAR.updated_at_utc=new Date(tick).toISOString();assert.equal(cal.calendarCoverage(tick,3).ok,true);
+cal.CALENDAR.completeness.unassigned_or_unavailable_games=4;assert.equal(cal.calendarCoverage(tick,3).ok,true);assert.equal(cal.calendarCoverage(tick,14).ok,false);
+const coverage={};vm.createContext(coverage);vm.runInContext(get('function todayForecastCoverageV628(','function todayPage('),coverage);
+const roster=Array.from({length:10},(_,i)=>'p'+i),players=Object.fromEntries(roster.map(id=>[id,{id,team:'BOS'}]));
+let v=coverage.todayForecastCoverageV628(roster,players,[{id:'g',epoch:tick+3600000,home:'BOS',away:'NYK',status:'scheduled'}],tick,7,p=>p.id==='p0',[],p=>p.id==='p1');
+assert.equal(v.total,10);assert.equal(v.modelled,1);assert.equal(v.fallback,1);assert.equal(v.missing,8);
+assert.match(source,/marketComparisonV629\(UI.compare,tick\)/);
+assert.match(source,/player-v629-stats/);
+console.log('PASS v6.29 same selected market dates, three weeks, future calendar guard, model/fallback/missing distinction');
