@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/nba-sync.yml'
       - 'test_schedule_workflow_owner.py'
+      - 'test_live_schedule_provenance.py'
+      - 'test_live_calendar_fallback.py'
+      - 'test_schedule.py'
       - 'src/public_sync_integrity.py'
       - 'test_public_sync_integrity.py'
       - 'test_conditional_pipeline_owner.py'
@@ -49,6 +52,8 @@ on:
       - 'src/**'
       - 'test_sync.py'
       - 'test_live_schedule_provenance.py'
+      - 'test_live_calendar_fallback.py'
+      - 'test_schedule.py'
       - 'test_official_nba_nonout_unknown_research.py'
       - 'test_availability_source_reconciliation_research.py'
       - '.github/workflows/nba-sync.yml'
@@ -77,7 +82,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test scoring without network
-        run: python -m unittest -v test_sync test_live_schedule_provenance test_schedule_workflow_owner test_public_sync_integrity test_rolling_decision_research test_participation_cohort_research test_conditional_pipeline_owner test_current_season_minutes_shadow_research test_historical_current_minutes_walkforward_research test_historical_prelock_minutes_replay_research test_historical_fp_rate_prelock_ablation_research test_current_season_fp_rate_shadow_research test_current_season_prelock_refresh_research test_observed_boxscore_versions_research test_git_preversion_boxscore_proof_research test_current_season_git_asof_prelock_replay_research test_short_risk_workflow_owner test_catalog_pit_research test_prelock_roster_opportunities test_espn_roster_pit test_p_play_issuance_readiness_research test_keep_transfer_public_bridge test_keep_transfer_public_readiness test_keep_transfer_economic_replay
+        run: python -m unittest -v test_sync test_live_schedule_provenance test_live_calendar_fallback test_schedule test_schedule_workflow_owner test_public_sync_integrity test_rolling_decision_research test_participation_cohort_research test_conditional_pipeline_owner test_current_season_minutes_shadow_research test_historical_current_minutes_walkforward_research test_historical_prelock_minutes_replay_research test_historical_fp_rate_prelock_ablation_research test_current_season_fp_rate_shadow_research test_current_season_prelock_refresh_research test_observed_boxscore_versions_research test_git_preversion_boxscore_proof_research test_current_season_git_asof_prelock_replay_research test_short_risk_workflow_owner test_catalog_pit_research test_prelock_roster_opportunities test_espn_roster_pit test_p_play_issuance_readiness_research test_keep_transfer_public_bridge test_keep_transfer_public_readiness test_keep_transfer_economic_replay
       - name: Prove downstream participation and FP evaluation can run offline
         if: github.event_name == 'pull_request'
         run: |
