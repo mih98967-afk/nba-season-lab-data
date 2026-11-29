@@ -53,6 +53,28 @@ assert.match(source,/result\.horizonDays===7/);
 assert.match(source,/forecast\.games===count/);
 const impactContext={now:()=>tick,Number,Math,round:(n)=>String(n),dateText:ms=>new Date(ms).toISOString(),esc:String};vm.createContext(impactContext);vm.runInContext(get('function decisionImpactV629(','function explainMultiHtml('),impactContext);
 assert.equal(impactContext.decisionImpactV629({ready:false},{moves:[{}]}),'');
-const impactHtml=impactContext.decisionImpactV629({ready:true,playersIn:[{intoGames:3}],playersOut:[{outGames:1}],expectedIncomingFP:30,foregoneOutgoingFP:12,gainFP:18,changedGames:[{epoch:tick+3600000,details:[{sign:1}]}]},{moves:[{}],gain:18,samePairNow:{status:'comparable_scenario',identicalPair:true,gainNowFP:10}});
+assert.equal(impactContext.decisionImpactV629({ready:true},{moves:[{}]}),'','Incomplete explanation must not crash or show invented totals');
+const verifiedImpact={ready:true,playersIn:[{intoGames:3}],playersOut:[{outGames:1}],expectedIncomingFP:30,foregoneOutgoingFP:12,gainFP:18,changedGames:[{epoch:tick+3600000,details:[{sign:1}]}]};
+const laterRoute={kind:'later',moves:[{}],gain:18,samePairNow:{status:'comparable_scenario',identicalPair:true,futurePricesAssumedUnchanged:true,gainNowFP:10}};
+assert.equal(impactContext.decisionImpactV629({...verifiedImpact,gainFP:17},laterRoute),'');
+assert.equal(impactContext.decisionImpactV629({...verifiedImpact,playersIn:[{intoGames:NaN}]},laterRoute),'');
+assert.doesNotMatch(impactContext.decisionImpactV629(verifiedImpact,{...laterRoute,moves:[{},{}]}),/NOW <b>/);
+assert.doesNotMatch(impactContext.decisionImpactV629(verifiedImpact,{...laterRoute,samePairNow:{...laterRoute.samePairNow,futurePricesAssumedUnchanged:false}}),/NOW <b>/);
+const impactHtml=impactContext.decisionImpactV629(verifiedImpact,laterRoute);
 assert.match(impactHtml,/3 игр/);assert.match(impactHtml,/1 игр/);assert.match(impactHtml,/NOW <b>\+10 FP/);assert.match(impactHtml,/LATER <b>\+18 FP/);assert.match(impactHtml,/KEEP <b>0 FP/);assert.match(impactHtml,/T−30/);
 console.log('PASS v6.29 verified short window and reconciled decision presentation');
+
+const shortCtx={Number,Set,P:Object.fromEntries(roster.map(id=>[id,{id}])),
+ calendarCoverage:()=>({ok:true}),marketKnownGames:(p,start,end)=>p?1:null,
+ prediction:(id,start,days)=>({available:true,fp:12,games:1,modelGames:1,fallbackGames:0})};
+vm.createContext(shortCtx);vm.runInContext(get('function shortWindowSummaryV629(','function shortWindowButtonV629('),shortCtx);
+let shortResult=shortCtx.shortWindowSummaryV629(roster,tick,3,true);
+assert.equal(shortResult.count,10);assert.equal(shortResult.fp,120);assert.equal(shortResult.coverage.model,10);
+shortCtx.prediction=(id,start,days)=>({available:true,fp:12,games:id==='p0'?2:1,modelGames:1,fallbackGames:0});
+shortResult=shortCtx.shortWindowSummaryV629(roster,tick,3,true);
+assert.equal(shortResult.fp,null);assert.equal(shortResult.count,10);assert.equal(shortResult.coverage.unavailable,1);
+assert.equal(shortCtx.shortWindowSummaryV629(roster,tick,3,false).fp,null);
+assert.equal(shortCtx.shortWindowSummaryV629(roster.slice(1),tick,3,true).count,null);
+shortCtx.calendarCoverage=()=>({ok:false});
+assert.equal(shortCtx.shortWindowSummaryV629(roster,tick,3,true).count,null);
+console.log('PASS v6.29 short roster summary is reconciled per player; no partial FP total');

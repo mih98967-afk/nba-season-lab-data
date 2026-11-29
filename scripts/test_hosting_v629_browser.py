@@ -262,6 +262,34 @@ def main():
             assert page.locator(".model-mode-bar").count() == 1
             assert "Новая модель FP и участия" in page.locator(".model-mode-bar").inner_text()
             check_page("desktop new-model default"); shot("01_today_desktop.png")
+            cup_start = datetime(2026, 12, 4, tzinfo=UTC)
+            cup_end = datetime(2026, 12, 11, 12, tzinfo=UTC)
+            unassigned = schedule.get("completeness", {}).get("unassigned_or_unavailable_games", 0)
+            def crosses_gap(days):
+                return unassigned > 0 and tick < cup_end and tick + timedelta(days=days) > cup_start
+            expected_short = next((d for d in (3, 2, 1) if not crosses_gap(d)), None) if crosses_gap(7) else None
+            if expected_short:
+                short_today = page.locator(".short-window-summary")
+                assert short_today.count() == 1, "A fully known shorter interval must be offered"
+                assert f"{expected_short*24} ч" in short_today.inner_text()
+                count_text = short_today.locator("[data-short-games]").inner_text()
+                fp_text = short_today.locator("[data-short-fp]").inner_text()
+                short_today.locator('[data-action="verified-short-window"]').click()
+                assert int(page.locator("#market-days").input_value()) == expected_short
+                rows = page.locator(".market-item")
+                assert rows.count() == 10, "Short roster comparison must include all ten"
+                counts = [r.locator(".market-stat").nth(1).locator("b").inner_text() for r in rows.all()]
+                scores = [r.locator(".market-projected b").inner_text() for r in rows.all()]
+                assert all(c.isdigit() for c in counts)
+                assert int(count_text) == sum(map(int, counts))
+                if all(v != "н/д" for v in scores):
+                    parse_fp = lambda v: float(re.sub(r"[^0-9,.-]", "", v).replace(",", "."))
+                    assert fp_text != "н/д" and abs(parse_fp(fp_text) - sum(map(parse_fp, scores))) <= .56
+                else:
+                    assert fp_text == "н/д", "Do not total a partial short forecast"
+                check_page("short Today roster and market agree"); shot("12_short_market_from_today.png")
+                page.locator('#navigation [data-tab="today"]').click()
+                report["checks"].append("mandatory Cup gap fallback and 10-player Today/market count and FP parity")
             journal = page.locator(".today-research-toggle")
             assert journal.count() == 1 and journal.get_attribute("open") is None
             journal.locator("summary").click()
@@ -331,6 +359,8 @@ def main():
             assert page.locator(".modalpanel").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
             shot("09_compare_320.png")
             short_button = page.locator('.modalpanel [data-action="verified-short-window"]')
+            if expected_short and crosses_gap(5):
+                assert short_button.count() == 1, 'Known short interval action must not disappear'
             if short_button.count():
                 short_button.click()
                 days = int(page.locator("#market-days").input_value())
