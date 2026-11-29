@@ -11,7 +11,6 @@ on:
     paths:
       - src/official_nba_gameday_status_research.py
       - test_official_nba_gameday_status_research.py
-      - .github/workflows/official-nba-gameday-research.yml
   workflow_dispatch:
   workflow_run:
     workflows: ['NBA official OUT independent boxscore evidence research']
@@ -22,11 +21,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'nba-season-lab-shared-write' }}
+  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || (github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.head_branch != 'main' || github.event.workflow_run.head_repository.full_name != github.repository || github.event.workflow_run.event == 'pull_request')) && format('nba-nonpublishing-{0}', github.run_id) || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
   queue: max
 jobs:
   evidence:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
