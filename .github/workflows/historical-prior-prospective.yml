@@ -5,7 +5,7 @@ on:
     paths: ['src/historical_prior_prospective_shadow.py','test_historical_prior_prospective_shadow.py','.github/workflows/historical-prior-prospective.yml']
   push:
     branches: [main]
-    paths: ['src/historical_prior_prospective_shadow.py','test_historical_prior_prospective_shadow.py','.github/workflows/historical-prior-prospective.yml']
+    paths: ['src/historical_prior_prospective_shadow.py','test_historical_prior_prospective_shadow.py']
   workflow_dispatch:
   workflow_run:
     # Sync publishes new real first-observed outcome timestamps atomically.
@@ -18,11 +18,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'nba-season-lab-shared-write' }}
+  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || (github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.head_branch != 'main' || github.event.workflow_run.head_repository.full_name != github.repository || github.event.workflow_run.event == 'pull_request')) && format('nba-nonpublishing-{0}', github.run_id) || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
   queue: max
 jobs:
   comparison:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

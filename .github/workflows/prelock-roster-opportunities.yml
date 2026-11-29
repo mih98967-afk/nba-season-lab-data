@@ -5,7 +5,7 @@ on:
     paths: ['src/prelock_roster_opportunities.py','test_prelock_roster_opportunities.py','.github/workflows/prelock-roster-opportunities.yml']
   push:
     branches: [main]
-    paths: ['src/prelock_roster_opportunities.py','test_prelock_roster_opportunities.py','.github/workflows/prelock-roster-opportunities.yml']
+    paths: ['src/prelock_roster_opportunities.py','test_prelock_roster_opportunities.py']
   workflow_dispatch:
   workflow_run:
     workflows: ['NBA explicit DNP isolated research']
@@ -16,11 +16,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'nba-season-lab-shared-write' }}
+  group: ${{ github.event_name == 'pull_request' && format('nba-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || (github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.head_branch != 'main' || github.event.workflow_run.head_repository.full_name != github.repository || github.event.workflow_run.event == 'pull_request')) && format('nba-nonpublishing-{0}', github.run_id) || 'nba-season-lab-shared-write' }}
   cancel-in-progress: false
   queue: max
 jobs:
   audit:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
