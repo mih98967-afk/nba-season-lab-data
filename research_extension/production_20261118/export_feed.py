@@ -42,9 +42,82 @@ def finite(value):
     except (TypeError,ValueError):return False
 
 
+FINAL_STATES={'final','Final','completed'}
+INACTIVE_STATES={'postponed','canceled','cancelled'}
+VALID_FIXTURE_STATES=FINAL_STATES|INACTIVE_STATES|{'scheduled','live'}
+
+
 def schedule_key(game):
-    day=game.get('et_date') or utc(game['utc']).astimezone(ET).date().isoformat()
+    # ET is derived from the actual UTC tipoff, never from MSK or a stale date.
+    moment=utc(game['utc'])
+    day=moment.astimezone(ET).date().isoformat()
+    if game.get('et_date') is not None and game['et_date']!=day:
+        raise ValueError('PUBLIC_FIXTURE_ET_DATE_CONFLICT')
+    if game.get('msk_date') is not None and game['msk_date']!=moment.astimezone(MSK).date().isoformat():
+        raise ValueError('PUBLIC_FIXTURE_MSK_DATE_CONFLICT')
     return day,game['home'],game['away']
+
+
+def effective_public_games(schedule,live):
+    """Use the independently captured full calendar; overlay status, not old clocks.
+
+    A stale scheduled live copy may disagree with a newer rescheduled fixture.
+    A newer/conflicting clock or any conflicting completed fixture fails closed.
+    Different provider IDs can supply final status only on an exact UTC/side match.
+    """
+    public=schedule['games']
+    live_games=live.get('schedule',[])
+    schedule_clock=utc(schedule['updated_at_utc'])
+    live_clock=utc(live['updated_at_utc'])
+
+    def indexed(games):
+        by_id={};by_exact={}
+        for g in games:
+            schedule_key(g)
+            if g.get('status') not in VALID_FIXTURE_STATES:
+                raise ValueError('INVALID_PUBLIC_FIXTURE_STATUS')
+            if not g.get('id') or g['id'] in by_id:
+                raise ValueError('DUPLICATE_PUBLIC_SCHEDULE_ID')
+            key=(utc(g['utc']),g['home'],g['away'])
+            if key in by_exact:
+                raise ValueError('AMBIGUOUS_EXACT_PUBLIC_FIXTURE')
+            by_id[g['id']]=g;by_exact[key]=g
+        return by_id,by_exact
+
+    _,_=indexed(public)
+    by_id,by_exact=indexed(live_games)
+    matched_finals=set()
+    out=[]
+    for g in public:
+        other=by_id.get(g['id'])
+        exact_key=(utc(g['utc']),g['home'],g['away'])
+        if other is not None:
+            if (g['home'],g['away'])!=(other['home'],other['away']):
+                raise ValueError('PUBLIC_FIXTURE_TEAM_ID_CONFLICT')
+            if utc(other['utc'])!=exact_key[0]:
+                if schedule_clock>live_clock and other['status']=='scheduled':
+                    # Evidence: independently captured newer calendar, same ID/sides.
+                    # Never copy the old UTC/ET/MSK/epoch back into this fixture.
+                    out.append(dict(g))
+                    continue
+                raise ValueError('PUBLIC_FIXTURE_CLOCK_CONFLICT')
+        else:
+            other=by_exact.get(exact_key)
+        selected=dict(g)
+        if other is not None:
+            statuses={g['status'],other['status']}
+            if statuses & FINAL_STATES and statuses & INACTIVE_STATES:
+                raise ValueError('PUBLIC_FINAL_STATUS_CONFLICT')
+            if other['status'] in FINAL_STATES:
+                matched_finals.add(other['id'])
+            if statuses & FINAL_STATES:
+                selected['status']='final'
+            elif live_clock>schedule_clock:
+                selected['status']=other['status']
+        out.append(selected)
+    if any(g['status'] in FINAL_STATES and g['id'] not in matched_finals for g in live_games):
+        raise ValueError('LIVE_FINAL_WITHOUT_EXACT_PUBLIC_FIXTURE')
+    return out
 
 
 def check_freshness(source,source_qa,capture,schedule,live,issued_at,asof):
@@ -159,11 +232,7 @@ def make_feed(frame,raw,source,source_qa,capture,snapshot,base,issued_at,bucket_
     snapshot=Path(snapshot);live=read_json(snapshot/'live.json');schedule=read_json(snapshot/'schedule.json')
     identity=read_json(snapshot/'identity.json')['players'];catalog={p['id']:p for p in read_json(base)['players']}
     identity,identity_qa=apply_reviewed_identity(identity,catalog,issued_at,source_catalog_sha256=sha256((snapshot/'catalog.json').read_bytes()))
-    public=schedule.get('games',live.get('schedule',[]))
-    if len({g['id'] for g in public})!=len(public):raise ValueError('DUPLICATE_PUBLIC_SCHEDULE_ID')
-    # Prefer status and exact timestamps in current live entries when schedule wrapper lags.
-    live_map={g['id']:g for g in live.get('schedule',[])}
-    public=[dict(g,**{k:v for k,v in live_map.get(g['id'],{}).items() if k in ('status','utc','epoch','et_date','msk_date')}) for g in public]
+    public=effective_public_games(schedule,live)
     schedule=dict(schedule,games=public)
     injury_data=read_json(injury_snapshot) if injury_snapshot else None
     # A newly fetched optional PDF cannot make old model-history inputs fresh.
