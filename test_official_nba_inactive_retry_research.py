@@ -5,7 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from src.sync import DATA
 from src.official_nba_inactive_summary_research import (
-    plan_requests, reconcile, known_game_ids, UNKNOWN,
+    plan_requests, reconcile, known_game_ids, same_prior_case, UNKNOWN,
 )
 NOW = datetime(2026, 10, 28, 10, tzinfo=timezone.utc)
 def get(filename):
@@ -35,9 +35,17 @@ class Catchup(unittest.TestCase):
         req,defer,pending=plan_requests(self.nba,recent_old,self.test_now)
         old_games=known_game_ids(recent_old["records"])
         all_games=known_game_ids(self.nba["records"])
-        self.assertEqual(set(defer),old_games)
-        self.assertEqual(set(req),all_games-old_games)
-        self.assertEqual(pending,[])
+        # The current live research snapshot may lack a historical crosswalk
+        # or contain new rows for an old game. Only an exact existing row can
+        # be reused; do not demand the changing snapshots have identical IDs.
+        before={(r["game_id"],r["player_id"]):r for r in self.old["records"]}
+        covered={gid for gid in all_games & old_games
+                 if all(same_prior_case(before.get((r["game_id"],r["player_id"])),r)
+                        for r in self.nba["records"] if r.get("nba_game_id")==gid)}
+        self.assertEqual(set(defer),covered)
+        self.assertEqual(set(req)|set(pending),all_games-covered)
+        self.assertEqual(len(req),min(18,len(all_games-covered)))
+        self.assertFalse(set(req)&set(pending))
         result=reconcile(self.nba,self.espn,self.live,{}, {gid:"TimeoutError" for gid in req},
                          self.test_now,recent_old,attempted_game_ids=req,deferred_game_ids=defer,pending_game_ids=pending)
         self.assertEqual(result["original_queue_count"],len(self.nba["records"]))
@@ -45,7 +53,17 @@ class Catchup(unittest.TestCase):
         self.assertEqual(result["source_retry_deferred_games"],len(defer))
         before={(r["game_id"],r["player_id"]):r for r in self.old["records"]}
         after={(r["game_id"],r["player_id"]):r for r in result["records"]}
-        self.assertTrue(all(after[k]==v for k,v in before.items()))
+        upstream={(r["game_id"],r["player_id"]):r for r in self.nba["records"]}
+        for k,v in before.items():
+            current=upstream[k]
+            if v.get("nba_game_id") in set(defer) and same_prior_case(v,current) and v["outcome"]==UNKNOWN:
+                self.assertEqual(after[k],v)
+            elif current.get("nba_game_id") is None and v.get("nba_game_id") is not None and v["outcome"]==UNKNOWN:
+                self.assertEqual(after[k]["outcome"],UNKNOWN)
+                self.assertIsNone(after[k]["nba_game_id"])
+                self.assertEqual(after[k]["prior_unknown_evidence"]["nba_game_id"],v["nba_game_id"])
+            elif v["outcome"]==UNKNOWN:
+                self.assertEqual(after[k]["outcome"],UNKNOWN)
         self.assertEqual(result["unresolved_unknown"],
                          sum(r["outcome"]==UNKNOWN for r in after.values()))
         self.assertTrue(all(r["model_training_negative"] is False
@@ -95,6 +113,20 @@ class Catchup(unittest.TestCase):
         req,defer,pending=plan_requests(self.nba,self.old,self.test_now+timedelta(days=2))
         self.assertFalse(defer)
         self.assertEqual(len(req)+len(pending),len(known_game_ids(self.nba["records"])))
+    def test_new_player_in_recently_attempted_game_is_not_deferred(self):
+        from test_official_nba_inactive_summary_research import input_reports,GID
+        nba,first,live=input_reports()
+        now=datetime(2026,10,27,10,tzinfo=timezone.utc)
+        old=reconcile(nba,first,live,{}, {GID:"TimeoutError"},now)
+        nba["records"].append(dict(nba["records"][0],player_id="new-player"))
+        first["records"].append(dict(first["records"][0],player_id="new-player"))
+        req,defer,pending=plan_requests(nba,old,now)
+        self.assertEqual((req,defer,pending),([GID],[],[]))
+        result=reconcile(nba,first,live,{}, {GID:"TimeoutError"},now,old,req,defer,pending)
+        self.assertEqual(result["original_queue_count"],2)
+        self.assertEqual(result["unresolved_unknown"],2)
+        self.assertTrue(all(r["model_training_negative"] is False for r in result["records"]))
+
     def test_new_game_cannot_be_deferred_without_prior(self):
         # Use a synthetic *older* saved snapshot. The real research archive
         # eventually catches up to all games; no test may require it to stay

@@ -88,5 +88,47 @@ class OfficialGameTests(unittest.TestCase):
         self.assertFalse(report["adopt_on_site"])
         self.assertFalse(report["records"][0]["model_training_negative"])
 
+    def test_fetch_budget_does_not_hide_exact_fixture_ids(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+        from datetime import timedelta
+        evidence={"status":STATUS,"adopt_on_site":False,
+                  "no_inferred_DNP_from_unlisted_athletes":True,
+                  "existing_p_play_shadow_untouched":True,"records":[]}
+        fixtures=[];schedule=[]
+        for i in range(3):
+            game=dict(GAME,id="espn_cap_"+str(i),utc="2026-10-%02dT23:00:00Z"%(24+i))
+            off=dict(OFF,id="00226%05d"%(100+i),utc=game["utc"])
+            fixtures.append(game);schedule.append(off)
+            evidence["records"].append({"game_id":game["id"],"player_id":"n01","team":"CHA",
+                 "game_utc":game["utc"],"boxscore_athlete_verdict":"ESPN_person_not_listed_in_two_team_boxscore",
+                 "p_play_target_still_UNKNOWN_in_original_pipeline":True,
+                 "model_training_negative":False,"first_prediction_issued_at_utc":"2026-10-24T21:00:00Z",
+                 "official_source_url":"https://example.org/injury.pdf",
+                 "source_ESPN_game_url":"https://example.org/espn","source_ESPN_boxscore_sha256":"abc"})
+        explicit={"status":STATUS,"adopt_on_site":False,"checked_final_game_ids":[x["id"] for x in fixtures]}
+        identity={"players":{"n01":{"confidence":"high","nba_id":"123"}}}
+        now=datetime(2026,10,27,12,tzinfo=timezone.utc)
+        attempts=[]
+        def unavailable(url):
+            attempts.append(url)
+            raise TimeoutError()
+        with patch("src.official_nba_gameday_status_research.official_schedule",return_value=schedule):
+            first=build(evidence,identity,{"games":fixtures},explicit,{"fixture":"test"},unavailable,now,max_games=1)
+            second=build(evidence,identity,{"games":fixtures},explicit,{"fixture":"test"},unavailable,now+timedelta(hours=1),previous=first,max_games=1)
+        self.assertEqual({r["nba_game_id"] for r in first["records"]},{r["id"] for r in schedule})
+        self.assertEqual(len(attempts),2)
+        self.assertNotEqual(attempts[0],attempts[1])
+        self.assertEqual(first["box_requests_pending_cap"],2)
+        self.assertTrue(all(r["outcome"]=="UNKNOWN" and r["model_training_negative"] is False for r in first["records"]))
+        self.assertTrue(all(r["fixture_identity_evidence"]=="official_schedule_exact_utc_home_away" and "source_observed_at_utc" not in r for r in first["records"]))
+        unavailable_schedule=build(evidence,identity,{"games":fixtures},explicit,None,unavailable,
+                                   now+timedelta(hours=2),previous=second,max_games=1)
+        self.assertEqual([r["nba_game_id"] for r in unavailable_schedule["records"]],
+                         [r["nba_game_id"] for r in second["records"]])
+        self.assertEqual([r["fixture_source_observed_at_utc"] for r in unavailable_schedule["records"]],
+                         [r["fixture_source_observed_at_utc"] for r in second["records"]])
+        self.assertEqual(len(attempts),2)
+
 if __name__=="__main__":
     unittest.main()

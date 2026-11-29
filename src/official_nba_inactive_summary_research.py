@@ -162,6 +162,13 @@ def validated_prior_identity(prior, row, game, now):
     return method == "high"
 
 
+def same_prior_case(prior,row):
+    return bool(prior and prior.get("outcome") in (UNKNOWN,VERIFIED)
+                and all(prior.get(k)==row.get(k) for k in
+                        ("game_id","player_id","nba_game_id","team","game_utc",
+                         "first_prediction_issued_at_utc")))
+
+
 def plan_requests(official, previous, now, max_requests=MAX_GAMES):
     """Cap requests per invocation; preserve a complete retryable source backlog."""
     if now.utcoffset() is None:
@@ -177,24 +184,40 @@ def plan_requests(official, previous, now, max_requests=MAX_GAMES):
                      previous.get("status") != STATUS or
                      previous.get("adopt_on_site") is not False):
         raise ValueError("Untrusted previous NBA inactive source")
-    ids = sorted(known_game_ids(official.get("records") or []))
-    old_games = known_game_ids(previous.get("records") or [])
+    records = official.get("records") or []
+    ids = sorted(known_game_ids(records))
+    old_records = previous.get("records") or []
+    old_games = known_game_ids(old_records)
+    by_key = {(r["game_id"],r["player_id"]):r for r in old_records}
+    if len(by_key)!=len(old_records):
+        raise ValueError("Duplicate previous evidence")
     history = previous.get("source_attempted_utc_by_game") or {}
     if not isinstance(history, dict):
         raise ValueError("Malformed historical request provenance")
+    if any(utc(v)>now for v in history.values()):
+        raise ValueError("Future request timestamp")
+    by_game=defaultdict(list)
+    for row in records:
+        if row.get("nba_game_id") is not None:by_game[row["nba_game_id"]].append(row)
     request, defer = [], []
     for gid in ids:
         seen = history.get(gid) or (
             previous.get("updated_at_utc") if gid in old_games else None)
+        # A new player in an already attempted game has no reusable row.
+        covered = all(same_prior_case(by_key.get((row["game_id"],row["player_id"])),row)
+                      for row in by_game[gid])
         if seen:
             elapsed = now - utc(seen)
             if elapsed.total_seconds() < 0:
                 raise ValueError("Future request timestamp")
-            if elapsed < RETRY_BACKOFF:
+            if elapsed < RETRY_BACKOFF and covered:
                 defer.append(gid)
                 continue
-        request.append(gid)
-    return request[:max_requests], defer, request[max_requests:]
+        request.append((gid,seen))
+    # Old requests cannot indefinitely starve newly exposed exact crosswalks.
+    request.sort(key=lambda item:(item[1] is not None,utc(item[1]) if item[1] else now,item[0]))
+    ordered=[gid for gid,_ in request]
+    return ordered[:max_requests], defer, ordered[max_requests:]
 
 
 def reconcile(previous_nba_report, first_out_report, live, payloads, errors,
@@ -290,6 +313,13 @@ def reconcile(previous_nba_report, first_out_report, live, payloads, errors,
                 out["prior_verified_evidence"] = old_item
                 out["prior_verdict_not_reused_reason"] = "current_high_confidence_person_identity_unavailable"
                 qa["historical_verified_evidence_retained_without_current_verdict"] += 1
+            elif old_item and old_item.get("nba_game_id") is not None:
+                # Historical UNKNOWN cannot become current fixture proof, but
+                # retain the previous candidate/provenance for audit.
+                out["prior_unknown_evidence"] = {k:old_item.get(k) for k in
+                    ("nba_game_id","source_url","source_first_observed_at_utc",
+                     "source_sha256","why_unknown","outcome")}
+                qa["prior_unknown_crosswalk_not_reused"] += 1
             outputs.append(out)
             qa[UNKNOWN] += 1
             qa["unresolved_official_game_id"] += 1
@@ -313,14 +343,10 @@ def reconcile(previous_nba_report, first_out_report, live, payloads, errors,
                 qa["source_unavailable_games"] += 1
                 checked[nba_id] = None
         indexed = checked[nba_id]
-        if nba_id in deferred or (nba_id in pending and old_item is not None):
-            if (old_item is None or old_item.get("outcome") not in (UNKNOWN, VERIFIED)
-                    or old_item.get("nba_game_id") != nba_id
-                    or old_item.get("team") != row["team"]
-                    or old_item.get("game_utc") != game["utc"]
-                    or old_item.get("first_prediction_issued_at_utc") !=
-                    row["first_prediction_issued_at_utc"]):
-                raise ValueError("Deferred source would change immutable prior identity")
+        same_prior = same_prior_case(old_item,row)
+        if nba_id in deferred and not same_prior:
+            raise ValueError("Deferred source would change immutable prior identity")
+        if (nba_id in deferred or nba_id in pending) and same_prior:
             if not old_verified or preserve_verified:
                 outputs.append(old_item)
                 qa[old_item["outcome"]] += 1

@@ -13,12 +13,14 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
+from urllib.error import HTTPError
 from pathlib import Path
 import shutil
 import sys
 import urllib.request
 from model_store import HERE,ROOT,add_research_path,sha256
-from export_feed import utc,iso,schedule_key,finite
+from export_feed import utc,iso,schedule_key,finite,effective_public_games,FINAL_STATES
 add_research_path()
 from collect_sources import collect
 
@@ -64,6 +66,27 @@ def historical_cache(cache):
     return cache
 
 
+def archive_fixture_candidate(game,archive):
+    """Select a unique regular-season NBA ID, not an official UTC assertion.
+
+    The exact ET/home/away key comes from the independent verified public calendar.
+    The returned ID must subsequently be confirmed by the official final box,
+    including its own UTC timestamp, team IDs, complete players and team totals.
+    """
+    key=schedule_key(game)
+    candidates=[r for r in archive if
+                (r['game_date'][:10],r['home_team_abbreviation'],r['away_team_abbreviation'])==key
+                and str(r.get('season'))=='2027' and r.get('season_type') in ('regular-season','regular')]
+    if len(candidates)!=1:
+        raise ValueError('SUPPLEMENT_ARCHIVE_FIXTURE_NOT_UNIQUE')
+    row=candidates[0];gid=str(row['game_id'])
+    if not re.fullmatch(r'00226\d{5}',gid) or sum(str(r['game_id'])==gid for r in archive)!=1:
+        raise ValueError('SUPPLEMENT_ARCHIVE_GAME_ID_INVALID_OR_DUPLICATE')
+    if any(not str(row.get(k,'')).isdigit() for k in ('home_team_id','away_team_id')) or row['home_team_id']==row['away_team_id']:
+        raise ValueError('SUPPLEMENT_ARCHIVE_TEAM_ID_INVALID')
+    return {'id':gid,'home':key[1],'away':key[2],'utc':game['utc']}
+
+
 def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
     """Pure file derivation except injected bounded fetcher; originals unchanged."""
     raw_current,out,snapshot=map(Path,(raw_current,out,snapshot))
@@ -73,27 +96,62 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
     for path in raw_current.iterdir():
         if path.is_file():shutil.copyfile(path,current/path.name)
     live=json.loads((snapshot/'live.json').read_text())
-    games=live.get('schedule',[])
+    schedule=json.loads((snapshot/'schedule.json').read_text())
+    games=effective_public_games(schedule,live)
     boxfields,box=read_csv(current/'player_boxscores_2027.csv')
     rosterfields,rosters=read_csv(current/'game_rosters_2027.csv')
     scfields,sc=read_csv(current/'nba_schedule_2027.csv.gz')
     scored={(r['game_date'][:10],r['home_team_abbreviation'],r['away_team_abbreviation']) for r in sc
             if finite(r['home_pts']) and finite(r['away_pts']) and float(r['home_pts'])!=float(r['away_pts'])}
-    missing=[g for g in games if g.get('status') in ('final','Final','completed') and schedule_key(g)[0]<asof and schedule_key(g) not in scored]
+    missing=[g for g in games if g.get('status') in FINAL_STATES and schedule_key(g)[0]<asof and schedule_key(g) not in scored]
     if len(missing)>18:raise ValueError('OFFICIAL_SUPPLEMENT_GAME_LIMIT')
     if any((dt.date.fromisoformat(asof)-dt.date.fromisoformat(schedule_key(g)[0])).days>3 for g in missing):
         raise ValueError('OFFICIAL_SUPPLEMENT_TOO_OLD')
     direct=out/'direct_nba';direct.mkdir()
     sources=[];added=[];newbox=[];newrosters=[]
+    schedule_resolution={'mode':'not_needed'}
     if missing:
+        ordered=sorted(missing,key=lambda v:(v['utc'],v['id']))
+        # Preserve evidence even if either public endpoint refuses access.
+        requests=[{'calendar_game_id':g['id'],'game_utc':g['utc'],'date_et':schedule_key(g)[0],
+                   'home':g['home'],'away':g['away']} for g in ordered]
+        (direct/'SUPPLEMENT_REQUESTS.json').write_text(json.dumps({'missing_games':requests},indent=2)+'\n')
         path=direct/'scheduleLeagueV2_1.json'
-        sources.append(fetcher('https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json',path,14_000_000))
-        official=official_schedule(json.loads(path.read_text()));scidx={r['game_id']:i for i,r in enumerate(sc)}
-        for g in sorted(missing,key=lambda v:(v['utc'],v['id'])):
-            match,error=fixture_match(g,official)
-            if error or not match:raise ValueError('OFFICIAL_SUPPLEMENT_FIXTURE_MISMATCH')
+        schedule_url='https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json'
+        try:
+            sources.append(fetcher(schedule_url,path,14_000_000))
+        except HTTPError as exc:
+            if exc.code!=403:raise
+            # Do not retry or evade the forbidden calendar endpoint. A separate,
+            # already-used official final-box endpoint can independently verify
+            # an exact archive ID against the public fixture. If it too is
+            # unavailable, this run fails; no ESPN box substitution or omission.
+            official=None
+            schedule_resolution={'mode':'unique_archive_id_verified_by_official_final_box',
+                                 'unavailable_schedule_url':schedule_url,'http_status':403,
+                                 'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc))}
+        else:
+            official=official_schedule(json.loads(path.read_text()))
+            schedule_resolution={'mode':'official_season_schedule_and_final_box'}
+        (direct/'SCHEDULE_RESOLUTION.json').write_text(json.dumps(schedule_resolution,indent=2)+'\n')
+        scidx={r['game_id']:i for i,r in enumerate(sc)}
+        if len(scidx)!=len(sc):raise ValueError('SUPPLEMENT_DUPLICATE_ARCHIVE_GAME_ID')
+        for g in ordered:
+            if official is None:
+                match=archive_fixture_candidate(g,sc)
+            else:
+                match,error=fixture_match(g,official)
+                if error or not match:raise ValueError('OFFICIAL_SUPPLEMENT_FIXTURE_MISMATCH')
             gid=match['id'];path=direct/(gid+'.json')
-            sources.append(fetcher('https://cdn.nba.com/static/json/liveData/boxscore/boxscore_'+gid+'.json',path,5_000_000))
+            box_url='https://cdn.nba.com/static/json/liveData/boxscore/boxscore_'+gid+'.json'
+            try:
+                sources.append(fetcher(box_url,path,5_000_000))
+            except HTTPError as exc:
+                (direct/'SUPPLEMENT_FAILURE.json').write_text(json.dumps({
+                    'nba_game_id':gid,'calendar_game_id':g['id'],'url':box_url,
+                    'http_status':exc.code,'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc)),
+                    'no_unverified_substitution':True},indent=2)+'\n')
+                raise
             br,ir,sr=normalize(json.loads(path.read_text()),match,g)
             if gid not in scidx:raise ValueError('SUPPLEMENT_NOT_IN_ARCHIVE_CALENDAR')
             old=sc[scidx[gid]]
@@ -110,6 +168,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
             new_inactive,inactive_reconciliation=reconcile_official_inactive(gid,box,rosters,br,ir)
             newbox.extend(new_box);newrosters.extend(new_inactive);sc[scidx[gid]]=sr
             added.append({'nba_game_id':gid,'calendar_game_id':g['id'],'game_utc':g['utc'],
+                          'fixture_evidence':schedule_resolution['mode'],
                           'box_rows':len(new_box),'official_box_rows':len(br),
                           'explicit_inactive_rows':len(new_inactive),
                           'official_inactive_rows':len(ir),
@@ -135,7 +194,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
     (direct/'MANIFEST.json').write_text(json.dumps({'sources':sources},indent=2)+'\n')
     provenance={'schema':'nba-current-source-additive-official-supplement-v1','source_availability_upper_bound_utc':availability,
                 'built_at_utc':iso(dt.datetime.now(dt.timezone.utc)),'raw_archive_manifest_sha256':sha256((raw_current/'manifest.json').read_bytes()),
-                'direct_sources':sources,'added_games':added,'original_sources_modified':False,'UNKNOWN_is_DNP':False,
+                'direct_sources':sources,'schedule_resolution':schedule_resolution,'added_games':added,'original_sources_modified':False,'UNKNOWN_is_DNP':False,
                 'injury_source_unchanged':True,'injury_source_freshness_not_upgraded':True,'fit_or_tuning_performed':False,
                 'normalizer_sha256':sha256((HELPER/'derive_current_supplement.py').read_bytes())}
     (out/'DERIVATION.json').write_text(json.dumps(provenance,indent=2)+'\n')
