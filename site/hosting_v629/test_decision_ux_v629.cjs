@@ -41,3 +41,18 @@ assert.equal(v.total,10);assert.equal(v.modelled,1);assert.equal(v.fallback,1);a
 assert.match(source,/marketComparisonV629\(UI.compare,tick\)/);
 assert.match(source,/player-v629-stats/);
 console.log('PASS v6.29 same selected market dates, three weeks, future calendar guard, model/fallback/missing distinction');
+
+// Short horizon must fail closed on stale/invalid calendars and never bridge Cup.
+assert.equal(cal.verifiedShortDaysV629(tick),3);
+assert.equal(cal.verifiedShortDaysV629(Date.parse('2026-12-02T12:00:00Z')),1);
+assert.equal(cal.verifiedShortDaysV629(Date.parse('2026-12-03T12:00:00Z')),null);
+cal.CALENDAR.updated_at_utc=new Date(tick-73*3600000).toISOString();assert.equal(cal.verifiedShortDaysV629(tick),null);
+cal.CALENDAR.updated_at_utc=new Date(tick+1).toISOString();assert.equal(cal.verifiedShortDaysV629(tick),null);
+assert.match(source,/data-action="verified-short-window"/);
+assert.match(source,/result\.horizonDays===7/);
+assert.match(source,/forecast\.games===count/);
+const impactContext={now:()=>tick,Number,Math,round:(n)=>String(n),dateText:ms=>new Date(ms).toISOString(),esc:String};vm.createContext(impactContext);vm.runInContext(get('function decisionImpactV629(','function explainMultiHtml('),impactContext);
+assert.equal(impactContext.decisionImpactV629({ready:false},{moves:[{}]}),'');
+const impactHtml=impactContext.decisionImpactV629({ready:true,playersIn:[{intoGames:3}],playersOut:[{outGames:1}],expectedIncomingFP:30,foregoneOutgoingFP:12,gainFP:18,changedGames:[{epoch:tick+3600000,details:[{sign:1}]}]},{moves:[{}],gain:18,samePairNow:{status:'comparable_scenario',identicalPair:true,gainNowFP:10}});
+assert.match(impactHtml,/3 игр/);assert.match(impactHtml,/1 игр/);assert.match(impactHtml,/NOW <b>\+10 FP/);assert.match(impactHtml,/LATER <b>\+18 FP/);assert.match(impactHtml,/KEEP <b>0 FP/);assert.match(impactHtml,/T−30/);
+console.log('PASS v6.29 verified short window and reconciled decision presentation');

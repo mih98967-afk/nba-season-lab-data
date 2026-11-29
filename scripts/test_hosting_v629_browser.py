@@ -330,6 +330,38 @@ def main():
             check_page("320px comparison")
             assert page.locator(".modalpanel").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
             shot("09_compare_320.png")
+            short_button = page.locator('.modalpanel [data-action="verified-short-window"]')
+            if short_button.count():
+                short_button.click()
+                days = int(page.locator("#market-days").input_value())
+                assert 1 <= days <= 3
+                assert f"{days} дн." in page.locator("[data-compare-period]").inner_text()
+                def check_comparison_values():
+                    cards = page.locator("[data-compare-player]")
+                    count = cards.count()
+                    assert 2 <= count <= 4
+                    numeric = 0
+                    for i in range(count):
+                        card = cards.nth(i)
+                        pid = card.get_attribute("data-compare-player")
+                        row = page.locator(".market-item").filter(has=page.locator(f'[data-player="{pid}"]'))
+                        assert row.count() == 1
+                        assert card.locator("[data-compare-games]").inner_text() == row.locator(".market-stat").nth(1).locator("b").inner_text()
+                        assert card.locator("[data-compare-fp]").inner_text() == row.locator(".market-projected b").inner_text()
+                        if card.locator("[data-compare-fp]").inner_text() != "н/д":
+                            numeric += 1
+                    assert numeric > 0, "Known short window should have a numeric comparison"
+                check_comparison_values()
+                check_page("short comparison 320px"); shot("10_compare_short_320.png")
+                page.locator('[data-action="close-modal"]').click()
+                page.set_viewport_size({"width": 1440, "height": 1040})
+                page.locator('.market-item [data-compare]').filter(has_text="+").nth(0).click()
+                page.locator('.market-item [data-compare]').filter(has_text="+").nth(0).click()
+                page.locator('[data-action="compare"]').click()
+                assert page.locator("[data-compare-player]").count() == 4
+                check_comparison_values()
+                check_page("four players short comparison"); shot("11_compare_short_desktop.png")
+                report["checks"].append("explicit 1-3 day calendar window; list/modal numeric parity at 2 and 4 players")
             page.locator('[data-action="close-modal"]').click()
             page.set_viewport_size({"width": 1440, "height": 1040})
             page.select_option("#market-period", "preset")
