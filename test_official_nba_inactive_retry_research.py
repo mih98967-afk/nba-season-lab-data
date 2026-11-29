@@ -5,7 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from src.sync import DATA
 from src.official_nba_inactive_summary_research import (
-    plan_requests, reconcile, known_game_ids, same_prior_case, UNKNOWN,
+    plan_requests, reconcile, known_game_ids, same_prior_case, UNKNOWN, MAX_GAMES,
 )
 NOW = datetime(2026, 10, 28, 10, tzinfo=timezone.utc)
 def get(filename):
@@ -72,11 +72,24 @@ class Catchup(unittest.TestCase):
         last=max(self.nba["records"],key=lambda x:x["game_utc"])
         premature=datetime.fromisoformat(last["game_utc"].replace("Z","+00:00"))-timedelta(seconds=1)
         games=known_game_ids(self.nba["records"])
+        # Keep the entire identity cohort, but only a bounded source batch.
+        # Include the future fixture in attempted if it has a known NBA ID.
+        ordered=sorted(games,key=lambda gid:(gid!=last.get("nba_game_id"),gid))
+        req=ordered[:MAX_GAMES]
+        pending=ordered[MAX_GAMES:]
+        self.assertLessEqual(len(req),MAX_GAMES)
+        self.assertEqual(set(req)|set(pending),games)
+        self.assertFalse(set(req)&set(pending))
+        errors={gid:"TimeoutError" for gid in req}
+        # Establish that exactly this fixture/partition is valid after tipoff;
+        # the earlier clock must then fail the specific chronology guard.
+        valid=reconcile(self.nba,self.espn,self.live,{},dict(errors),
+                        self.test_now,attempted_game_ids=req,
+                        deferred_game_ids=[],pending_game_ids=pending)
+        self.assertEqual(valid["original_queue_count"],len(self.nba["records"]))
         with self.assertRaisesRegex(ValueError,"Unsafe or mismatched game/OUT evidence"):
-            reconcile(self.nba,self.espn,self.live,{},
-                      {gid:"TimeoutError" for gid in games},premature,
-                      deepcopy(self.old),attempted_game_ids=games,
-                      deferred_game_ids=[])
+            reconcile(self.nba,self.espn,self.live,{},dict(errors),premature,
+                      attempted_game_ids=req,deferred_game_ids=[],pending_game_ids=pending)
 
     def test_source_backlog_exceeds_18_without_invented_labels(self):
         data=deepcopy(self.nba)
@@ -99,6 +112,29 @@ class Catchup(unittest.TestCase):
             reconcile(self.nba,self.espn,self.live,{}, {},self.test_now,
                       deepcopy(self.old),attempted_game_ids=[],
                       deferred_game_ids=[],pending_game_ids=[])
+    def test_reconcile_rejects_over_cap_even_with_complete_partition(self):
+        from test_official_nba_inactive_summary_research import input_reports
+        nba,first,live=deepcopy(input_reports())
+        base,proof,game=nba["records"][0],first["records"][0],live["games"][0]
+        for i in range(MAX_GAMES):
+            gid="00226%05d"%(3000+i)
+            espn_id="synthetic_game_%02d"%i
+            nba["records"].append(dict(base,nba_game_id=gid,game_id=espn_id))
+            first["records"].append(dict(proof,game_id=espn_id))
+            live["games"].append(dict(game,id=espn_id))
+        all_ids=sorted(known_game_ids(nba["records"]))
+        self.assertEqual(len(all_ids),MAX_GAMES+1)
+        req=all_ids[:MAX_GAMES]
+        ok=reconcile(nba,first,live,{}, {gid:"TimeoutError" for gid in req},
+                     self.test_now,attempted_game_ids=req,deferred_game_ids=[],
+                     pending_game_ids=all_ids[MAX_GAMES:])
+        self.assertEqual(ok["unresolved_unknown"],len(all_ids))
+        self.assertTrue(all(r["model_training_negative"] is False for r in ok["records"]))
+        with self.assertRaisesRegex(ValueError,"Invalid source attempted/deferred/pending partition"):
+            reconcile(nba,first,live,{}, {gid:"TimeoutError" for gid in all_ids},
+                      self.test_now,attempted_game_ids=all_ids,deferred_game_ids=[],
+                      pending_game_ids=[])
+
     def test_invalid_batch_limit_fails_closed(self):
         for cap in (0,19,-1,True):
             with self.assertRaises(ValueError):

@@ -17,4 +17,14 @@ class ShortRiskOwner(unittest.TestCase):
             self.assertNotIn('  workflow_dispatch:',t)
             self.assertNotIn('git add data/',t)
             self.assertNotIn('nba-season-lab-shared-write',t)
+    def test_original_role_fit_has_no_automated_writer(self):
+        workflows=ROOT/'.github/workflows'
+        producer=(workflows/'short-minutes-role-bands.yml').read_text()
+        self.assertIn('git add data/short_minutes_role_bands_diagnostic_research.json',producer)
+        for path in workflows.glob('*.yml'):
+            for line in path.read_text().splitlines():
+                if 'git add' in line:
+                    self.assertNotIn('data/short_minutes_role_bands_research.json',line)
+        push=producer.split('  push:',1)[1].split('  workflow_dispatch:',1)[0]
+        self.assertNotIn('.github/workflows/short-minutes-role-bands.yml',push)
 if __name__=='__main__':unittest.main()

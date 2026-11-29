@@ -17,7 +17,7 @@ from src.sync import DATA
 from src.rolling_decision_research import canonical_hash, instant, stamp
 from src.conditional_minutes_fp_research import verified_history_versions
 from src.short_minutes_role_bands_research import (
-    STATUS, MODEL, GROUPS, group_by_predicted_minutes,
+    STATUS, MODEL, GROUPS, group_by_predicted_minutes, FROZEN_ROLE_REPORT,
 )
 
 LOCK = timedelta(minutes=30)
@@ -172,7 +172,9 @@ def build(minute_source, shadow, role, now, previous=None):
                      or previous.get("dev_only_model_sha256") != seal
                      or previous.get("minutes_model_sha256") != minute_source["frozen_rule_hash"]
                      or previous.get("historical_source_index_version") != role[
-                        "historical_index_version"]):
+                        "historical_index_version"]
+                     or previous.get("development_role_parameters_first_observed_at_utc") != role[
+                        "updated_at_utc"]):
         raise ValueError("Prior risk research parameters changed")
     old=list(previous.get("issued",[]))
     already={}
@@ -251,7 +253,7 @@ def run():
     old=read(output.name) if output.exists() else {}
     result=build(read("conditional_minutes_fp_research.json"),
                  read("p_play_shadow_research.json"),
-                 read("short_minutes_role_bands_research.json"),now,old)
+                 read(FROZEN_ROLE_REPORT),now,old)
     if not old or {
         k:v for k,v in result.items() if k!="updated_at_utc"
     } != {

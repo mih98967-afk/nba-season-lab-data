@@ -33,6 +33,12 @@ SEED = 20261028
 DRAWS = 1200
 ET = ZoneInfo("America/New_York")
 
+# Original observed fit (Git 57859987, 2026-10-28): read-only issuance source.
+# Re-evaluation on rotated history is a separate diagnostic, never a refit
+# of an already issued prospective model or a new first-observation clock.
+FROZEN_ROLE_REPORT = "short_minutes_role_bands_research.json"
+DIAGNOSTIC_ROLE_REPORT = "short_minutes_role_bands_diagnostic_research.json"
+
 
 def group_by_predicted_minutes(minutes):
     if not isinstance(minutes, (int, float)) or not isfinite(minutes) or minutes < 0:
@@ -346,7 +352,7 @@ def run():
                  lambda filename:read("history/"+filename),
                  read("conditional_minutes_fp_research.json"),
                  datetime.now(timezone.utc))
-    path=DATA/"short_minutes_role_bands_research.json"
+    path=DATA/DIAGNOSTIC_ROLE_REPORT
     old=read(path.name) if path.exists() else {}
     if not old or {
         k:v for k,v in report.items() if k!="updated_at_utc"
