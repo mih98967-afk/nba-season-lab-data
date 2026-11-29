@@ -2,54 +2,53 @@
   "schema_version": 2,
   "status": "prospective_observation_only_no_model_adoption",
   "model_status": "research_only_not_deployed",
-  "updated_at_utc": "2026-11-29T13:50:44Z",
+  "updated_at_utc": "2026-11-29T16:35:24Z",
   "unit_of_analysis": "unique_sports_ru_player_id_x_verified_scheduled_game_id",
-  "archive_report_events": 2923,
-  "eligible_unique_player_games": 1386,
-  "verified_played": 238,
+  "archive_report_events": 2990,
+  "eligible_unique_player_games": 1453,
+  "verified_played": 256,
   "verified_dnp": 0,
-  "unlisted_unknown": 1039,
+  "unlisted_unknown": 1117,
   "qa": {
     "not_known_before_lock": 19,
     "superseded_pdf_observations": 1481,
     "player_games_with_multiple_reports": 911,
-    "not_known_at_monday_15_msk": 1333,
-    "telegram_context_unverified": 1151,
-    "missing_row_unknown": 1039,
+    "not_known_at_monday_15_msk": 1400,
+    "telegram_context_unverified": 1204,
+    "missing_row_unknown": 1117,
     "player_games_with_status_revision": 79,
-    "not_verified_final": 96,
     "conflicting_player_team_or_fixture": 12,
     "known_at_monday_15_msk": 53,
-    "insufficient_team_boxscore": 13
+    "insufficient_team_boxscore": 13,
+    "future_game": 67
   },
   "by_status": {
     "available": {
-      "played_verified": 72,
-      "not_verified_final": 5,
+      "played_verified": 77,
       "missing_row_unknown": 7,
-      "incomplete_active_boxscore": 1
+      "incomplete_active_boxscore": 1,
+      "future_game": 5
     },
     "doubtful": {
-      "missing_row_unknown": 29,
-      "not_verified_final": 1,
-      "incomplete_active_boxscore": 1
+      "missing_row_unknown": 30,
+      "incomplete_active_boxscore": 1,
+      "future_game": 2
     },
     "out": {
-      "missing_row_unknown": 911,
-      "not_verified_final": 68,
+      "missing_row_unknown": 979,
       "incomplete_active_boxscore": 6,
-      "played_verified": 1
+      "played_verified": 1,
+      "future_game": 42
     },
     "probable": {
-      "played_verified": 56,
-      "missing_row_unknown": 7,
-      "not_verified_final": 5
+      "played_verified": 61,
+      "missing_row_unknown": 7
     },
     "questionable": {
-      "played_verified": 109,
-      "missing_row_unknown": 85,
-      "not_verified_final": 17,
-      "incomplete_active_boxscore": 5
+      "played_verified": 117,
+      "missing_row_unknown": 94,
+      "incomplete_active_boxscore": 5,
+      "future_game": 18
     }
   },
   "records": [
@@ -8320,8 +8319,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 32.0,
+      "sports_ru_fp": 32.0
     },
     {
       "game_id": "espn_401909326",
@@ -8348,8 +8349,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 34.0,
+      "sports_ru_fp": 15.0
     },
     {
       "game_id": "espn_401909326",
@@ -8376,7 +8379,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8404,8 +8407,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 24.0,
+      "sports_ru_fp": 17.0
     },
     {
       "game_id": "espn_401909326",
@@ -8424,7 +8429,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8452,7 +8457,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8480,7 +8485,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8500,7 +8505,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8528,7 +8533,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8548,7 +8553,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8576,7 +8581,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8596,7 +8601,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 1,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8616,7 +8621,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8636,7 +8641,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8664,8 +8669,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 28.0,
+      "sports_ru_fp": 22.0
     },
     {
       "game_id": "espn_401909328",
@@ -8692,7 +8699,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8712,8 +8719,10 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 17.0,
+      "sports_ru_fp": 2.0
     },
     {
       "game_id": "espn_401909328",
@@ -8732,7 +8741,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8760,7 +8769,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8780,7 +8789,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8800,8 +8809,10 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 8.0,
+      "sports_ru_fp": 0.0
     },
     {
       "game_id": "espn_401909328",
@@ -8828,7 +8839,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8856,7 +8867,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8876,7 +8887,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8896,7 +8907,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8916,7 +8927,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8944,7 +8955,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8964,7 +8975,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -8992,7 +9003,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9020,7 +9031,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9048,7 +9059,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9076,7 +9087,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9096,7 +9107,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9124,7 +9135,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9144,7 +9155,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9172,7 +9183,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9200,7 +9211,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9220,7 +9231,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9248,8 +9259,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 12.0,
+      "sports_ru_fp": 7.0
     },
     {
       "game_id": "espn_401909331",
@@ -9276,7 +9289,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9304,7 +9317,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9332,7 +9345,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9360,7 +9373,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9380,8 +9393,10 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 13.0,
+      "sports_ru_fp": 6.0
     },
     {
       "game_id": "espn_401909331",
@@ -9408,7 +9423,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9428,7 +9443,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9456,7 +9471,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9484,7 +9499,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9512,7 +9527,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9532,8 +9547,10 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 14.0,
+      "sports_ru_fp": 11.0
     },
     {
       "game_id": "espn_401909333",
@@ -9560,8 +9577,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 36.0,
+      "sports_ru_fp": 8.0
     },
     {
       "game_id": "espn_401909333",
@@ -9588,8 +9607,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 30.0,
+      "sports_ru_fp": 8.0
     },
     {
       "game_id": "espn_401909333",
@@ -9616,8 +9637,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 24.0,
+      "sports_ru_fp": 11.0
     },
     {
       "game_id": "espn_401909333",
@@ -9644,7 +9667,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9664,8 +9687,10 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 26.0,
+      "sports_ru_fp": 7.0
     },
     {
       "game_id": "espn_401909334",
@@ -9692,7 +9717,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9720,7 +9745,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9748,8 +9773,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 18.0,
+      "sports_ru_fp": 14.0
     },
     {
       "game_id": "espn_401909334",
@@ -9768,7 +9795,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9796,7 +9823,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9824,7 +9851,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9852,7 +9879,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9872,7 +9899,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9892,7 +9919,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9920,7 +9947,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -9948,8 +9975,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 18.0,
+      "sports_ru_fp": 7.0
     },
     {
       "game_id": "espn_401909336",
@@ -9976,7 +10005,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10004,7 +10033,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10032,7 +10061,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10060,7 +10089,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10088,7 +10117,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10116,7 +10145,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10144,7 +10173,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -10164,7 +10193,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-27_04_30PM.pdf",
       "official_versions_observed_before_lock": 1,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -36882,7 +36911,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -36910,7 +36939,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -36938,7 +36967,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -36966,7 +36995,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -36994,7 +37023,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37022,7 +37051,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37050,7 +37079,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37070,7 +37099,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_12_00PM.pdf",
       "official_versions_observed_before_lock": 3,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37098,7 +37127,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37126,7 +37155,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37154,8 +37183,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 26.0,
+      "sports_ru_fp": 11.0
     },
     {
       "game_id": "espn_401910047",
@@ -37182,8 +37213,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 26.0,
+      "sports_ru_fp": 13.0
     },
     {
       "game_id": "espn_401910047",
@@ -37202,7 +37235,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_12_00PM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37230,7 +37263,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37258,7 +37291,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37286,8 +37319,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 30.0,
+      "sports_ru_fp": 12.0
     },
     {
       "game_id": "espn_401910049",
@@ -37314,7 +37349,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37342,7 +37377,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37370,7 +37405,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37398,7 +37433,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37426,7 +37461,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -37454,7 +37489,1771 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "not_verified_final",
+      "outcome": "missing_row_unknown",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n059",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n059",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n112",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "doubtful",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n112",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53362:n112:0",
+        "status": "out",
+        "published_at": "2026-11-29T16:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53362",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n145",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n145",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n145:19",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n159",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n159",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n159:20",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n165",
+      "team": "LAL",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "available",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n165",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n271",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n271",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n271:18",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n304",
+      "team": "MEM",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n304",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n304:16",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910051",
+      "player_id": "n334",
+      "team": "LAL",
+      "home": "MEM",
+      "away": "LAL",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910051|n334",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910052",
+      "player_id": "n110",
+      "team": "SAS",
+      "home": "SAS",
+      "away": "BOS",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910052|n110",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n110:10",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910052",
+      "player_id": "n115",
+      "team": "BOS",
+      "home": "SAS",
+      "away": "BOS",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910052|n115",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n115:7",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910052",
+      "player_id": "n183",
+      "team": "SAS",
+      "home": "SAS",
+      "away": "BOS",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910052|n183",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n183:9",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910052",
+      "player_id": "n309",
+      "team": "BOS",
+      "home": "SAS",
+      "away": "BOS",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910052|n309",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910052",
+      "player_id": "n482",
+      "team": "BOS",
+      "home": "SAS",
+      "away": "BOS",
+      "tipoff_utc": "2026-11-29T21:00:00Z",
+      "individual_lock_utc": "2026-11-29T20:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910052|n482",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910053",
+      "player_id": "n050",
+      "team": "UTA",
+      "home": "UTA",
+      "away": "PHX",
+      "tipoff_utc": "2026-11-29T22:00:00Z",
+      "individual_lock_utc": "2026-11-29T21:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910053|n050",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n050:27",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910053",
+      "player_id": "n075",
+      "team": "UTA",
+      "home": "UTA",
+      "away": "PHX",
+      "tipoff_utc": "2026-11-29T22:00:00Z",
+      "individual_lock_utc": "2026-11-29T21:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910053|n075",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n075:26",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910053",
+      "player_id": "n095",
+      "team": "PHX",
+      "home": "UTA",
+      "away": "PHX",
+      "tipoff_utc": "2026-11-29T22:00:00Z",
+      "individual_lock_utc": "2026-11-29T21:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910053|n095",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n095:22",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910053",
+      "player_id": "n339",
+      "team": "UTA",
+      "home": "UTA",
+      "away": "PHX",
+      "tipoff_utc": "2026-11-29T22:00:00Z",
+      "individual_lock_utc": "2026-11-29T21:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910053|n339",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n339:25",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n006",
+      "team": "MIA",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "available",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n006",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53246:n006:0",
+        "status": "injury_update",
+        "published_at": "2026-11-27T22:29:25Z",
+        "first_seen_at": "2026-11-28T00:05:53Z",
+        "url": "https://t.me/nba_injurynews/53246",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n025",
+      "team": "CLE",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n025",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n025:4",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n140",
+      "team": "MIA",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "available",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n140",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53225:n140:0",
+        "status": "injury_update",
+        "published_at": "2026-11-27T16:31:23Z",
+        "first_seen_at": "2026-11-28T00:05:53Z",
+        "url": "https://t.me/nba_injurynews/53225",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n378",
+      "team": "MIA",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "available",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n378",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n400",
+      "team": "CLE",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n400",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n400:5",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910054",
+      "player_id": "n475",
+      "team": "MIA",
+      "home": "CLE",
+      "away": "MIA",
+      "tipoff_utc": "2026-11-29T20:30:00Z",
+      "individual_lock_utc": "2026-11-29T20:00:00Z",
+      "weekly_deadline_utc": "2026-11-23T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910054|n475",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910055",
+      "player_id": "n013",
+      "team": "DET",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910055|n013",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n013:61",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910055",
+      "player_id": "n019",
+      "team": "DET",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910055|n019",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n019:62",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910055",
+      "player_id": "n176",
+      "team": "DET",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "doubtful",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910055|n176",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n176:60",
+        "status": "doubtful",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910055",
+      "player_id": "n369",
+      "team": "DET",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910055|n369",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n369:64",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n072",
+      "team": "NYK",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n072",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n072:36",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n081",
+      "team": "ATL",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n081",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n081:30",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n086",
+      "team": "NYK",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n086",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n086:35",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n223",
+      "team": "NYK",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n223",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n240",
+      "team": "NYK",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n240",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n240:37",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n278",
+      "team": "ATL",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n278",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n278:31",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n295",
+      "team": "NYK",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n295",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n295:39",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n301",
+      "team": "ATL",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n301",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n301:29",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910056",
+      "player_id": "n387",
+      "team": "ATL",
+      "home": "NYK",
+      "away": "ATL",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910056|n387",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n387:33",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n011",
+      "team": "TOR",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n011",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n011:46",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n097",
+      "team": "TOR",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n097",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n097:43",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n100",
+      "team": "TOR",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n100",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n100:47",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n109",
+      "team": "TOR",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n109",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n109:44",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n350",
+      "team": "TOR",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n350",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n350:45",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910057",
+      "player_id": "n406",
+      "team": "DEN",
+      "home": "TOR",
+      "away": "DEN",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910057|n406",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n053",
+      "team": "POR",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n053",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n053:53",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n063",
+      "team": "NOP",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n063",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n063:50",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n084",
+      "team": "POR",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n084",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n084:52",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n126",
+      "team": "NOP",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n126",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n126:49",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n130",
+      "team": "POR",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n130",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n130:55",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n313",
+      "team": "POR",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n313",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n313:56",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910058",
+      "player_id": "n421",
+      "team": "POR",
+      "home": "POR",
+      "away": "NOP",
+      "tipoff_utc": "2026-11-29T23:00:00Z",
+      "individual_lock_utc": "2026-11-29T22:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910058|n421",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n009",
+      "team": "GSW",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n009",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n009:71",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n077",
+      "team": "GSW",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n077",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n077:73",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n137",
+      "team": "GSW",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n137",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n137:74",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n186",
+      "team": "GSW",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n186",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n186:70",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n232",
+      "team": "LAC",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n232",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n232:67",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n338",
+      "team": "LAC",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n338",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n367",
+      "team": "LAC",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n367",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n367:68",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910059",
+      "player_id": "n415",
+      "team": "LAC",
+      "home": "GSW",
+      "away": "LAC",
+      "tipoff_utc": "2026-11-30T01:30:00Z",
+      "individual_lock_utc": "2026-11-30T01:00:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910059|n415",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n415:66",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n016",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n016",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n016:78",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n043",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n043",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n043:76",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n051",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n051",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n051:77",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n083",
+      "team": "SAC",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "questionable",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n083",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n083:82",
+        "status": "questionable",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n119",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n119",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n119:79",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n210",
+      "team": "SAC",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n210",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n210:84",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n290",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "available",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n290",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n323",
+      "team": "SAC",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n323",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": {
+        "signal_id": "nba_injurynews/53361:n323:83",
+        "status": "out",
+        "published_at": "2026-11-29T15:00:30Z",
+        "first_seen_at": "2026-11-29T16:28:45Z",
+        "url": "https://t.me/nba_injurynews/53361",
+        "fixture_verified": false,
+        "verification": "unconfirmed_player_context_only"
+      },
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n391",
+      "team": "SAC",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n391",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
+      "membership_evidence": "unknown"
+    },
+    {
+      "game_id": "espn_401910060",
+      "player_id": "n478",
+      "team": "MIN",
+      "home": "SAC",
+      "away": "MIN",
+      "tipoff_utc": "2026-11-30T02:00:00Z",
+      "individual_lock_utc": "2026-11-30T01:30:00Z",
+      "weekly_deadline_utc": "2026-11-30T12:00:00Z",
+      "official_known_by_weekly_deadline": false,
+      "official_status": "out",
+      "official_event_id": "711bf86c5e2b98eccc61f554fdad3579c54429225a4dc0790c2e320f7f4840d4|espn_401910060|n478",
+      "official_report_at_utc": "2026-11-29T13:30:00Z",
+      "official_first_seen_at_utc": "2026-11-29T13:46:25Z",
+      "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_08_30AM.pdf",
+      "official_versions_observed_before_lock": 1,
+      "telegram_context": null,
+      "outcome": "future_game",
       "membership_evidence": "unknown"
     }
   ],
