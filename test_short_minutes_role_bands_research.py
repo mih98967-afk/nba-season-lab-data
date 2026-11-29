@@ -3,6 +3,10 @@ import json
 import unittest
 from copy import deepcopy
 from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from src import short_minutes_role_bands_research as role_module
 from src.sync import DATA
 from src.short_minutes_role_bands_research import (
     fit_development_only, scored_holdout, group_by_predicted_minutes,
@@ -70,6 +74,28 @@ class RoleBands(unittest.TestCase):
         self.assertEqual(a,whole_player_uncertainty(scored,draws=110,seed=17))
         self.assertLessEqual(a["paired_global_minus_group_Brier_gain"]["lower"],
                              a["paired_global_minus_group_Brier_gain"]["upper"])
+    def test_diagnostic_writer_cannot_overwrite_original_observed_fit(self):
+        original=(DATA/role_module.FROZEN_ROLE_REPORT).read_bytes()
+        report=json.loads(original)
+        report["updated_at_utc"]="2026-11-29T16:25:51Z"
+        report["historical_index_version"]="synthetic_rotated_index"
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            frozen=root/role_module.FROZEN_ROLE_REPORT
+            frozen.write_bytes(original)
+            (root/"history").mkdir()
+            (root/"history/index.json").write_text("{}")
+            (root/"conditional_minutes_fp_research.json").write_text("{}")
+            with patch.object(role_module,"DATA",root), patch.object(
+                    role_module,"build",return_value=report):
+                result=role_module.run()
+                self.assertFalse(result["adopt_on_site"])
+                self.assertEqual(frozen.read_bytes(),original)
+                diagnostic=root/role_module.DIAGNOSTIC_ROLE_REPORT
+                self.assertEqual(json.loads(diagnostic.read_text()),report)
+                role_module.run()
+                self.assertEqual(frozen.read_bytes(),original)
+
     def test_tampering_with_frozen_2024_25_quantiles_rejected(self):
         x=deepcopy(self.frozen)
         x["2024_25_chronological_development_residuals"][
