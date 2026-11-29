@@ -4,19 +4,21 @@ on:
     branches: [main]
     paths:
       - 'src/model_experiment.py'
-      - '.github/workflows/model-research.yml'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: nba-season-lab-shared-write
   cancel-in-progress: false
+  queue: max
 jobs:
   research:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -14,12 +14,15 @@ permissions:
 concurrency:
   group: nba-season-lab-shared-write
   cancel-in-progress: false
+  queue: max
 jobs:
   capture:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Test temporal integrity and unchanged real accounts

@@ -19,6 +19,7 @@ permissions:
 concurrency:
   group: nba-season-lab-shared-write
   cancel-in-progress: false
+  queue: max
 
 jobs:
   telegram:
@@ -26,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
