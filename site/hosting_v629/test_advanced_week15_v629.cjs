@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const chain=require('./chain_planner.js'),multi=require('./multi_planner.js'),guard=require('./transfer_guard.js'),budget=require('./budget_package.js');
+const DAY=86400000,HOUR=3600000;
+const reset=Date.parse('2026-11-30T12:00:00Z'),start=reset-11*HOUR,end=start+14*DAY;
+assert.equal(guard.weekKey(start),'2026-11-23');
+assert.equal(guard.calendarWeekEnd(start),reset);
+assert.equal(guard.calendarWeekEnd(reset-1),reset);
+assert.equal(guard.calendarWeekEnd(reset),reset+7*DAY);
+assert.equal(multi.weekKey(reset-1),budget.weekKey(reset-1));
+assert.equal(multi.weekKey(reset),budget.weekKey(reset));
+for(const moments of [chain.laterMoments(start,end),multi.decisionMoments(start,end)]){
+ assert(moments.includes(reset));assert(moments.includes(reset+7*DAY));
+ assert(moments.every(t=>t>=start&&t<end));
+}
+const roster=Array.from({length:10},(_,i)=>'p'+i),positions=['PG','SG','SF','PF','C'];
+const players=Object.fromEntries(roster.map((id,i)=>[id,{id,pos:positions[Math.floor(i/2)],team:'T'+i,forecast:{}}]));
+players.q={id:'q',pos:'PG',team:'U',forecast:{}};
+const events=[reset-1,reset,reset+7*DAY-1,reset+7*DAY];
+const scorePlayer=(id,a,b)=>events.filter(t=>t>=a&&t<b).length*(id==='q'?10:1);
+const project=(moves,a,b)=>events.filter(t=>t>=a&&t<b).reduce((sum,t)=>sum+(moves.some(m=>m.in_==='q'&&m.epoch<=t)?19:10),0);
+const validateDraft=moves=>({valid:true,roster:roster.slice(),cash:100,used:{'2026-11-23':3},warnings:[]});
+const args={roster,players,candidates:[players.q],nowEpoch:start,whenEpoch:start,horizonDays:14,opportunityPenalty:0,maxMoves:1,priceOf:()=>100,validateDraft,coverage:()=>({ok:true}),scorePlayer,project};
+const c=chain.rank({...args,out:'p0'}),m=multi.plan({...args,focusIds:['p0']});
+assert(c.ready&&m.ready);
+assert.deepEqual(c.routes[0].weekly.map(w=>w.week),['2026-11-23','2026-11-30','2026-12-07']);
+assert.deepEqual(m.routes[0].weeks.map(w=>w.week),['2026-11-23','2026-11-30','2026-12-07']);
+assert.deepEqual(m.routes[0].weeks.map(w=>w.endEpoch),[reset,reset+7*DAY,end]);
+assert(m.routes.some(r=>r.moves.length));
+assert(m.routes.every(r=>r.moves.every(move=>move.epoch>=reset)));
+for(const route of m.routes)assert.equal(route.weeks.reduce((s,w)=>s+w.gain,0),route.gain);
+console.log('PASS advanced Mon 15 MSK calendar, reset decision moments, primary cap and additive weekly gains');

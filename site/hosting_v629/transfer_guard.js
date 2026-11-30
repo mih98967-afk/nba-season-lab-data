@@ -21,8 +21,8 @@
     return d.toISOString().slice(0,10);
   }
   function calendarWeekEnd(epoch){
-    const key=weekKey(epoch,0);
-    return key?Date.parse(key+'T00:00:00+03:00')+7*86400000:NaN;
+    const key=weekKey(epoch,15);
+    return key?Date.parse(key+'T15:00:00+03:00')+7*86400000:NaN;
   }
   function checkRoster(ids,players){
     const errors=[];

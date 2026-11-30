@@ -2366,7 +2366,7 @@ function multiPanel(){
        : route.samePairNow?.status==='not_comparable'
          ? `<p class="small warntext">Не сравниваем с NOW: ${esc(route.samePairNow.reason)}.</p>`
          : ''}
-    <div class="chain-weeks">${route.weeks.map(w=>`<span class="chain-week">${dateText(w.startEpoch)}–${dateText(w.endEpoch)} МСК · ${w.gain==null?'н/д':(w.gain>=0?'+':'')+round(w.gain,1)} FP · использовано (Пн 15 / Пн 00): ${w.used==null?'н/д':w.used}/3 · ${w.usedIf00==null?'н/д':w.usedIf00}/3${w.quotaResetVerified?'':' (гипотезы)'}</span>`).join('')}</div>
+    <div class="chain-weeks">${route.weeks.map(w=>`<span class="chain-week">${dateText(w.startEpoch)}–${dateText(w.endEpoch)} МСК · ${w.gain==null?'н/д':(w.gain>=0?'+':'')+round(w.gain,1)} FP · оценка использованных (Пн 15): ${w.used==null?'н/д':w.used}/3 · сверить Sports.ru</span>`).join('')}</div>
     ${route.warnings?.length?`<p class="small warntext">Проверить перед покупкой: ${esc(route.warnings.slice(0,2).join(' · '))}</p>`:''}
     ${multiEvidenceHtml(route)}
     ${route.moves.length?explainMultiHtml(explanations[i]):''}

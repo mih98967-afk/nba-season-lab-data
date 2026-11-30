@@ -20,6 +20,9 @@
     d.setUTCDate(d.getUTCDate()-day);
     return d.getTime()-3*HOUR;
   }
+  function fantasyWeekStart(epoch){
+    return mondayStartMoscow(epoch-15*HOUR)+15*HOUR;
+  }
   function laterMoments(start,end){
     const date=new Date(start+3*HOUR);
     date.setUTCHours(15,0,0,0);
@@ -28,10 +31,9 @@
       const at=date.getTime()-3*HOUR+day*DAY;
       if(at>start+DAY&&at<end-DAY) moments.add(at);
     }
-    // Explicitly test next fantasy Monday: 15:00 is a decision reference,
-    // never an assumed quota reset.
-    const nextMonday=mondayStartMoscow(start)+7*DAY+15*HOUR;
-    if(nextMonday>start+DAY&&nextMonday<end-DAY)moments.add(nextMonday);
+    // Include every future primary Sports.ru reset, even later today.
+    for(let at=fantasyWeekStart(start)+7*DAY;at<end;at+=7*DAY)
+      if(at>start)moments.add(at);
     return [...moments].sort((a,b)=>a-b);
   }
   function rank(options){
@@ -176,12 +178,12 @@
       const segments=[];
       let a=whenEpoch;
       while(a<end){
-        const weekEnd=mondayStartMoscow(a)+7*DAY;
+        const weekEnd=fantasyWeekStart(a)+7*DAY;
         const b=Math.min(end,weekEnd);
         if(b<=a)throw new Error('Non-monotonic Moscow week');
         const keepScore=project(existingDraft,a,b);
         const actual=project(existingDraft.concat(route.moves),a,b);
-        segments.push({week:new Date(mondayStartMoscow(a)+3*HOUR).toISOString().slice(0,10),
+        segments.push({week:new Date(fantasyWeekStart(a)+3*HOUR).toISOString().slice(0,10),
           gain:Number.isFinite(actual)&&Number.isFinite(keepScore)?actual-keepScore:null});
         a=b;
       }
