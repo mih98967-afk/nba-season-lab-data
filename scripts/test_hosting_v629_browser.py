@@ -332,6 +332,35 @@ def main():
                 assert all(v!="н/д" for v in scores) and abs(parse_fp(week_fp_text)-sum(map(parse_fp,scores))) <= .56
                 report["checks"].append("certified 7-day window: Today, court and market numeric parity; 21-day partial marker")
                 page.locator('#navigation [data-tab="today"]').click()
+            # PR206: exercise the real optimizer UI on certified actual Cup data.
+            # A known short window must not be blocked by the league-wide gap.
+            if certified and tick < cup_start - timedelta(hours=1) and crosses_gap(14):
+                page.locator('#navigation [data-tab="planner"]').click()
+                page.select_option("#multi-days", "14")
+                before_preview = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
+                journal_before = page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')")
+                assert page.locator('[data-action="calculate-multi"]').is_disabled()
+                page.locator('[data-action="multi-options-toggle"]').click()
+                page.select_option("#multi-moves", "1")
+                page.locator('[data-action="cup-preview-safe"]').click(timeout=60000)
+                result = page.locator('[data-cup-preview-result="safe"]')
+                assert result.is_visible(), "Known Cup planning window was not calculated"
+                assert result.locator('[data-cup-route="keep"]').count() == 1
+                assert "KEEP:" in result.inner_text()
+                check_page("certified short planning preview"); shot("18_cup_safe_preview.png")
+                page.locator('[data-action="cup-preview-assigned"]').click(timeout=60000)
+                partial_preview = page.locator('[data-cup-preview-result="assigned"]')
+                assert partial_preview.is_visible()
+                assert "не итог периода и не нижняя граница" in partial_preview.inner_text()
+                assert partial_preview.locator('[data-cup-route="keep"]').count() == 1
+                assert not partial_preview.locator('[data-multi-apply], [data-journal-freeze]').count()
+                assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_preview
+                assert page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')") == journal_before
+                page.set_viewport_size({"width":320,"height":700})
+                check_page("320px assigned preview"); shot("19_cup_assigned_preview_320.png")
+                page.set_viewport_size({"width":1440,"height":1040})
+                page.locator('#navigation [data-tab="today"]').click()
+                report["checks"].append("actual Cup safe/assigned planner click, KEEP, partial label, no state/journal writes")
             journal = page.locator(".today-research-toggle")
             assert journal.count() == 1 and journal.get_attribute("open") is None
             journal.locator("summary").click()

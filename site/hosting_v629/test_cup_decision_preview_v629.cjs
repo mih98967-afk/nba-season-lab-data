@@ -23,11 +23,35 @@ assert.equal(context.cupPreviewDeltaCoveredV629([other],assigned,players),true);
 let calls=0;
 const engine={plan(o){calls++;assert.equal(o.horizonDays,7);assert.equal(o.coverage(start,7).ok,true);
  assert.equal(o.project([],start,start+7*DAY),-5);
- assert.equal(o.scorePlayer('a',gapStart,gapStart+DAY),0);
+ assert(Number.isNaN(o.scorePlayer('a',gapStart,gapStart+DAY)));
  assert.equal(o.validateDraft([{...other,epoch:gapStart}]).valid,false);
  return {ready:true,baseline:-5,tested:1,eligible:1,routes:[{kind:'now',moves:[move],gain:3,net:-1,cash:20}]};}};
 const out=context.cupPreviewSearchV629({spec:safe,engine,roster:[],players,candidates:[],draft:[],tick:start,priceOf:()=>10,
  validateDraft:()=>({valid:true}),scorePlayer:(id,a,b)=>{assert(b<=gapStart);return 1;},project:(moves,a,b,partial)=>{assert(b<=gapStart);assert.equal(partial,false);return -5;},available:()=>true,focusIds:[],maxMoves:3,penalty:4});
 assert.equal(calls,1);assert.equal(out.routes[0].deltaCovered,true);assert.equal(out.baseline,-5);assert.equal(out.end,undefined);assert.equal(out.horizonDays,undefined);
 assert(app.includes('UI.cupPreview={spec,result,at:tick'));assert(!app.includes('UI.multiResult=UI.cupPreview'));
-console.log('PASS certified Cup preview cutoff, uncertainty lock guard, negative subtotal, read-only route isolation');
+// Exercise the real immutable optimizer and transfer guard with an explicit
+// synthetic ten-player roster, a beneficial immediate swap, and an uncertain club.
+const engineReal=require('./multi_planner.js'),guard=require('./transfer_guard.js');
+const pos=['PG','SG','SF','PF','C'],clubs=['DEN','LAL','BKN','CHA','CHI','CLE','GSW','HOU','IND','LAC'];
+const roster=clubs.map((team,i)=>'r'+i);
+const pp=Object.fromEntries(roster.map((id,i)=>[id,{id,team:clubs[i],pos:pos[Math.floor(i/2)],forecast:{}}]));
+pp.x={id:'x',team:'SAS',pos:'PG',forecast:{}};pp.y={id:'y',team:'MIN',pos:'PG',forecast:{}};
+const events=[{epoch:start+DAY,home:'DEN',away:'LAL'},{epoch:start+2*DAY,home:'SAS',away:'MIN'},{epoch:gapStart,home:'SAS',away:'MIN'}];
+const owned=(moves,g)=>{let ids=roster.slice();for(const m of moves)if(m.epoch<=g.epoch-1800000){let i=ids.indexOf(m.out);if(i>=0)ids[i]=m.in_;}return ids;};
+const value=(id,g)=>id==='x'?25:id==='y'?15:5;
+const club=(id,g)=>[g.home,g.away].includes(pp[id].team);
+const project=(moves,a,b)=>events.filter(g=>a<=g.epoch&&g.epoch<b).reduce((sum,g)=>sum+owned(moves,g).filter(id=>club(id,g)).reduce((v,id)=>v+value(id,g),0),0);
+const scorePlayer=(id,a,b)=>events.filter(g=>a<=g.epoch&&g.epoch<b&&club(id,g)).reduce((s,g)=>s+value(id,g),0);
+const sourceState=JSON.stringify({pp,roster,events});
+const args={engine:engineReal,roster,players:pp,candidates:[pp.x,pp.y],draft:[],tick:start,priceOf:()=>100,
+ validateDraft:moves=>guard.validate({players:pp,roster,cash:100,executed:[],draft:moves,games:events,nowEpoch:start,scheduleVerified:true}),
+ scorePlayer,project,available:()=>true,focusIds:['r0'],maxMoves:1,penalty:0};
+const exact=context.cupPreviewSearchV629({...args,spec:safe});
+assert(exact.ready&&exact.eligible>0&&exact.routes.some(r=>r.kind==='now'&&r.moves[0]?.in_==='x'&&r.gain===20));
+assert.equal(exact.baseline,10);
+assert(exact.routes.every(r=>r.moves.every(m=>m.epoch<gapStart)));
+const long=context.cupPreviewSearchV629({...args,spec:assigned});
+assert(long.ready&&long.routes.some(r=>r.moves.some(m=>m.in_==='x')&&!r.deltaCovered));
+assert.equal(JSON.stringify({pp,roster,events}),sourceState);
+console.log('PASS certified Cup preview cutoff, real optimizer/guard, uncertainty lock guard, negative subtotal, read-only route isolation');

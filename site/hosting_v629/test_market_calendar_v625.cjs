@@ -43,13 +43,13 @@ assert.equal(w[0].end,reset);
 assert.equal(w[1].start,reset);
 assert.equal(w[2].start,reset+7*86400000);
 assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[0].start,marketWeeks()[0].end)'),2);
-assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[1].start,marketWeeks()[1].end)'),2);
+assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[1].start,marketWeeks()[1].end)'),1);
 assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[2].start,marketWeeks()[2].end)'),1);
 assert.equal(get('fantasyWeekStartV629('+ (reset-1) +')'),reset-7*86400000);
 assert.equal(get('fantasyWeekStartV629('+reset+')'),reset);
 games.push({epoch:reset,status:'scheduled',home:'BOS',away:'CHI'});
 assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[0].start,marketWeeks()[0].end)'),2);
-assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[1].start,marketWeeks()[1].end)'),3);
+assert.equal(get('marketKnownGames({team:"BOS"},marketWeeks()[1].start,marketWeeks()[1].end)'),2);
 assert.equal(get('marketWeekMatch(0,"eq:0")'),true);
 assert.equal(get('marketWeekMatch(null,"eq:0")'),false,'unknown is never zero');
 assert.equal(get('marketWeekMatch(2,"min:2")'),true);
@@ -71,4 +71,18 @@ const recent=get('marketRecentRosterFP()');
 assert.equal(recent.date,'2026-11-21');assert.equal(recent.fp,20.5);assert.equal(recent.played,2);assert.equal(recent.complete,true);assert.equal(recent.confirmed,1);
 ctx.publicFeedValidated=false;assert.equal(get('marketRecentRosterFP()'),null);
 assert(!app.includes('S.roster=BASE.players'),'market cannot touch owner roster');
-console.log('PASS v6.25: 3 Moscow weeks, future custom dates, unknown Cup exclusions and read-only NBA team day');
+const actual=JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/schedule.json'),'utf8'));
+for(const g of actual.games){
+ assert(Number.isFinite(g.epoch),'actual epoch');
+ const a=get('fantasyWeekStartV629('+g.epoch+')');
+ assert(a<=g.epoch&&g.epoch<a+7*86400000);
+ if(g.et_date){
+  const et=new Date(g.et_date+'T00:00:00Z');et.setUTCDate(et.getUTCDate()-(et.getUTCDay()+6)%7);
+  // This is a cross-check, not the authority for future tipoffs on Monday morning ET.
+  if(g.epoch+3*3600000>=Date.parse('2026-10-20T00:00:00Z')){
+   const key=new Date(a+3*3600000).toISOString().slice(0,10);
+   assert.equal(key,et.toISOString().slice(0,10),'2026/27 actual ET tour vs owner Monday 15 boundary');
+  }
+ }
+}
+console.log('PASS: Monday 15 MSK half-open weeks, exact reset boundary, actual schedule parity, custom dates, unknown Cup exclusions');
