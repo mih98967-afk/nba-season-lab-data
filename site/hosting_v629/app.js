@@ -2317,7 +2317,7 @@ function cupPreviewPanelV629(when,readiness){
   html='<div class="info '+(exact?'':'warning')+'" data-cup-preview-result="'+p.spec.mode+'"><b>'+
    (exact?'Расчёт в полностью известном коротком окне':'Предварительный расчёт только по назначенным матчам')+
    '</b><p class="small">Окно '+dateText(p.spec.start)+' — '+dateText(p.spec.end)+' МСК (конец не включён). KEEP: '+round(p.result.baseline,1)+' FP'+
-   (exact?'':' по назначенным играм, не итог периода и не нижняя граница')+'. Проверено вариантов: '+p.result.tested+'.</p>'+
+   (exact?'':' по назначенным играм, не итог периода и не нижняя граница')+'. Проверено вариантов: '+p.result.tested+'.</p><p class="small">'+(window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok?'Свежий матчевый срез доступен; для отдельных игр возможны резервные оценки.':'Свежий матчевый срез недоступен. Числа при наличии рассчитаны резервным методом; точность отличается и не подтверждена.')+'</p>'+
    p.result.routes.map(r=>'<div class="multi-route" data-cup-route="'+esc(r.kind)+'"><b>'+esc(({keep:'KEEP · без замен',now:'NOW · заменить сейчас',later:'LATER · заменить позже',same_slot_chain:'Цепочка в одном слоте',multi_slot:'Несколько слотов'})[r.kind]||'Сценарий')+
     '</b> <strong>'+fmt(r.gain)+'</strong><div class="small">После резерва: '+fmt(r.net)+' · касса '+round(r.cash)+
     (r.deltaCovered?' · неназначенные игры не меняют состав сравниваемых событий Δ':' · Δ может измениться после назначения игр')+'</div>'+
@@ -2348,6 +2348,7 @@ function multiPanel(){
  if(!window.NBAMultiPlanner||S.roster.length!==10)return '';
  const when=Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000;
  const readiness=advicePreflight(UI.multiDays,when);
+ const cupPreviewReady=!!(readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady&&cupPreviewSpecV629(when,UI.multiDays,'assigned'));
  const result=readiness.ready&&UI.multiResult?.signature===chainSignature()&&UI.multiCalculatedAt!=null&&now()-UI.multiCalculatedAt<=30*60000?UI.multiResult:null;
  const explanations=result?.ready?result.routes.map(route=>explainMulti(route,result)):[];
  const choices=['all',...POS].map(p=>`<option value="${p}" ${UI.multiFocus===p?'selected':''}>${p==='all'?'Вся десятка':p+' · '+POSRU[p]}</option>`).join('');
@@ -2402,9 +2403,9 @@ function multiPanel(){
    </div>`:'';
  return `<div class="card multi-panel" id="multi-panel"><div class="titledetail"><h2>Совет по составу</h2><span class="pill">Не совершает трансферы</span></div>
   <p>Сравним сохранение состава, замену сейчас, ожидание и цепочки. Сначала посмотрите результат; настройка модели и прочие расчёты доступны по запросу.</p>
-  ${!readiness.ready?`<div class="info warning" role="status"><b>Рекомендации пока недоступны.</b> ${esc(readiness.reasons.slice(0,2).join(' '))} Для подтверждённой части календаря доступен отдельный предпросмотр ниже, если остальные данные готовы. ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
+  ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Планирование доступно в двух режимах ниже.</b> Полный прогноз на этот горизонт пока неизвестен из-за NBA Cup.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
   <div class="formgrid"><label>На какой срок смотрим<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
-  <div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>Сравнить варианты</button></div></div>
+  <div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>${cupPreviewReady?'Полный горизонт · пока неполный календарь':'Сравнить варианты'}</button></div></div>
   <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть параметры поиска':'Уточнить поиск'}</button></div>
   ${UI.multiOptions?`<div class="formgrid"><label>Какие слоты учитывать<select id="multi-focus">${choices}</select></label>
    <label>Максимум новых замен<select id="multi-moves">${[1,2,3,4].map(v=>`<option value="${v}" ${UI.multiMoves===v?'selected':''}>${v}</option>`).join('')}</select></label>

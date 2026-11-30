@@ -340,6 +340,8 @@ def main():
                 before_preview = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
                 journal_before = page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')")
                 assert page.locator('[data-action="calculate-multi"]').is_disabled()
+                assert "Планирование доступно в двух режимах ниже" in page.locator("#multi-panel").inner_text()
+                assert "Полный горизонт" in page.locator('[data-action="calculate-multi"]').inner_text()
                 page.locator('[data-action="multi-options-toggle"]').click()
                 page.select_option("#multi-moves", "1")
                 page.locator('[data-action="cup-preview-safe"]').click(timeout=60000)
