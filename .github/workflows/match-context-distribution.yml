@@ -79,6 +79,16 @@ jobs:
           python -m unittest discover -s research_extension/production_20261118 -p 'test_*.py'
           python -m unittest discover -s research_extension/position_20261118 -p 'test_*.py'
           python -m unittest test_official_nba_gameday_status_research test_official_nba_inactive_summary_research test_official_nba_inactive_retry_research test_official_nba_inactive_missing_id_research
+      - name: Actual public final recovery and historical parity (P0 branch only)
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
+        run: python research_extension/production_20261118/check_public_final_recovery.py --work p0-page-recovery
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
+        with:
+          name: p0-page-recovery
+          path: p0-page-recovery/
+          retention-days: 3
+          if-no-files-found: warn
       - name: Collect new source snapshots only for explicitly requested full research
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.full_research }}
         run: |
