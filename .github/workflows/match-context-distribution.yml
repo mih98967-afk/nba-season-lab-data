@@ -79,6 +79,16 @@ jobs:
           python -m unittest discover -s research_extension/production_20261118 -p 'test_*.py'
           python -m unittest discover -s research_extension/position_20261118 -p 'test_*.py'
           python -m unittest test_official_nba_gameday_status_research test_official_nba_inactive_summary_research test_official_nba_inactive_retry_research test_official_nba_inactive_missing_id_research
+      - name: Read-only P0 source incident probe (diagnostic branch only)
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'research/p0-final-source-probe-20261130' }}
+        run: python research_extension/prospective_20261118/probe_public_final_recovery.py --out p0-source-probe
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'research/p0-final-source-probe-20261130' }}
+        with:
+          name: p0-final-source-probe
+          path: p0-source-probe/
+          retention-days: 3
+          if-no-files-found: error
       - name: Collect new source snapshots only for explicitly requested full research
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.full_research }}
         run: |
