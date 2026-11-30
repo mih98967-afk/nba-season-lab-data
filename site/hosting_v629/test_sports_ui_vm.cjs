@@ -40,7 +40,7 @@ window.PythosNBA.setState(s);
 assert.match(view.innerHTML,/Нужна ли замена сегодня/);
 handlers['nav:click']({target:{closest:()=>({dataset:{tab:'overview'}})}});
 assert.match(view.innerHTML,/Сверить со Sports.ru/);
-assert.match(view.innerHTML,/Замены/);
+assert.match(view.innerHTML,/Осталось замен · Пн 15:00/);
 const before=window.PythosNBA.getState();
 const click=action=>handlers.click[0]({target:{closest:()=>({dataset:{action}})}});
 click('sports-check-toggle');

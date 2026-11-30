@@ -237,7 +237,7 @@ function calendarCoverage(start=now(),days=7){
   // proved, retain the original conservative Dec 4 guard.
   const gapStart=proof?Date.parse('2026-12-07T05:00:00Z'):broadStart;
   if(end>gapStart)return {ok:false,reason:proof?'Ещё не назначены '+missing+' матч(а) NBA Cup; неопределённость только у оставшихся участников четвертьфиналов':'В выбранном окне ещё не назначены отдельные матчи NBA Cup',
-   knownFixturesUsable:!!proof,unresolvedTeams:proof?.unresolvedTeams||[],teams:proof?.teams||[],gapStart};
+   knownFixturesUsable:!!proof,unresolvedTeams:proof?.unresolvedTeams||[],teams:proof?.teams||[],gapStart,gapEnd:cupEnd};
  }
  return {ok:true,reason:'Проверенный календарь ESPN; незакреплённые матчи Кубка исключены'};
 }
@@ -383,24 +383,30 @@ function importedQuotaCountsV629(state,draft,tick,guard){
    for(const kind of ['min','max']){
     const prop=kind+suffix;groups[prop][key]=(groups[prop][key]||0)+1;
    }
-   if(groups['max'+suffix][key]>3)violations.push('Недостаточно оставшихся замен по введённому остатку и журналу; проверь счётчик Sports.ru');
+   if(suffix==='15'&&groups.max15[key]>3)violations.push('Недостаточно оставшихся замен по границе Пн 15:00 МСК, введённому остатку и журналу; проверь счётчик Sports.ru');
   }
  }
  return {ok:true,...groups,violations:[...new Set(violations)]};
 }
 function quotaSnapshotForStateV629(tick=now()){
- if(S.rosterOrigin!=='current_snapshot')return window.NBATodayBrief?.quotaSnapshot(S.executed,tick,moscowWeek,calendarMoscowWeek);
- const counts=importedQuotaCountsV629(S,[],now(),window.NBATransferGuard);
- if(!counts?.ok||!Number.isFinite(tick)||tick<S.initialEpoch)return {known:false,used15:null,used00:null,source:'owner_snapshot',independentSportsruVerification:false};
+ const guard=window.NBATransferGuard;
+ const unknown={known:false,used15:null,used00:null,independentSportsruVerification:false};
+ if(!guard||!Number.isFinite(tick))return unknown;
+ const imported=S.rosterOrigin==='current_snapshot';
+ const counts=imported?importedQuotaCountsV629(S,[],now(),guard):guard.historicalWeekBounds(S.executed,now());
+ if(!counts||counts.invalid||(imported&&(!counts.ok||tick<S.initialEpoch)))return unknown;
  const k15=moscowWeek(tick),k00=calendarMoscowWeek(tick);
  const used15=counts.max15[k15]||0,used00=counts.max00[k00]||0;
- return {known:used15===(counts.min15[k15]||0)&&used00===(counts.min00[k00]||0),used15,used00,
-  source:'owner_snapshot_plus_recorded_moves',independentSportsruVerification:false};
+ // The owner sets the primary reset. Retain the old diagnostic only; its
+ // uncertainty must not obscure a known primary count.
+ const known=used15===(counts.min15[k15]||0);
+ return {known,used15:known?used15:null,used00:used00===(counts.min00[k00]||0)?used00:null,
+  source:imported?'owner_snapshot_plus_recorded_moves':'private_history_only',independentSportsruVerification:false};
 }
 function quotaImportNoticeV629(){
  if(S.rosterOrigin!=='current_snapshot')return '';
  const q=quotaSnapshotForStateV629();
- const text=q?.known?'Оценочно осталось '+Math.max(0,3-q.used15)+' / '+Math.max(0,3-q.used00)+' из 3 (две границы недели МСК).':'Остаток ходов не подтверждён.';
+ const text=q?.known?'Оценочно осталось '+Math.max(0,3-q.used15)+' из 3 · Пн 15:00 МСК.':'Остаток ходов не подтверждён.';
  return `<section class="card roster-snapshot-note"><h3>Текущий состав перенесён</h3>
  <p>Учёт владения с ${esc(dateText(S.initialEpoch))} МСК. История до переноса не восстановлена; сезонные FP можно записать отдельно.</p>
  <p>${esc(text)} Сверяй цены, кассу и счётчик на Sports.ru.</p>
@@ -855,8 +861,7 @@ function sportsCheckRun(){
 }
 
 function quotaNote(nowMs){
- const a=moscowWeek(nowMs),b=calendarMoscowWeek(nowMs);
- return a!==b?'Ориентир Sports.ru до Пн 15:00 МСК; две границы недель различаются':'По границе Пн 15:00 МСК; точный сброс проверьте на Sports.ru';
+ return 'Игровая неделя и лимит: Пн 15:00 МСК. Остаток сверить на Sports.ru';
 }
 function halfCourtSvg(){return `<svg class="court-lines" viewBox="0 0 520 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
  <rect x="7" y="7" width="506" height="406" rx="13" stroke="currentColor" fill="none"/>
@@ -1085,8 +1090,8 @@ function todayPage(){
  const shortSummary=complete&&shortDays?shortWindowSummaryV629(S.roster,tick,shortDays,valid.feedReady):{count:null,fp:null,coverage:null};
  const shortCount=shortSummary.count,shortFP=shortSummary.fp;
  const quota=complete?quotaSnapshotForStateV629(tick):null;
- const quota15=quota?.known?quota.used15:null,quota00=quota?.known?quota.used00:null;
- const quotaText=quota15===null||quota00===null?(S.rosterOrigin==='current_snapshot'?'н/д · нужна сверка остатка':'н/д · неизвестны часы замен'):quota15===quota00?quota15+'/3 · '+(S.rosterOrigin==='current_snapshot'?'по отметке и журналу':'по журналу'):quota15+'/3 или '+quota00+'/3';
+ const quota15=quota?.known?quota.used15:null;
+ const quotaText=quota15===null?(S.rosterOrigin==='current_snapshot'?'н/д · нужна сверка остатка':'н/д · неизвестны часы замен'):Math.max(0,3-quota15)+'/3 осталось · Пн 15:00';
  const rows=topGames.map(g=>`<div class="today-game"><span><b>${esc(g.away)} @ ${esc(g.home)}</b><small>${esc(S.roster.filter(id=>P[id]?.team===g.home||P[id]?.team===g.away).map(id=>P[id]?.name).filter(Boolean).join(', '))}</small></span><time>${dateText(g.epoch)} МСК</time></div>`).join('');
  if(brief.state==='onboarding'||brief.state==='fix_roster')return `<header class="today-heading"><div><div class="eyebrow">Твой ежедневный обзор</div><h1>Нужна ли замена сегодня?</h1><p class="sub">Для начала внеси десятку с Sports.ru.</p></div></header><section class="card today-decision today-onboarding"><div class="today-kicker">ПЕРВЫЙ ШАГ</div><h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p><div class="today-actions">${primary}</div><p class="today-disclaimer">После этого будут доступны календарь, риски и сравнение вариантов. Сервис не делает трансферы сам.</p></section>`;
  return `<header class="today-heading"><div><div class="eyebrow">Твой ежедневный обзор</div><h1>Нужна ли замена сегодня?</h1><p class="sub">Сначала решение. Подробные расчёты — только если понадобятся.</p></div></header>
@@ -1104,7 +1109,7 @@ function todayPage(){
  <ol class="today-reasons">${reasons}</ol>
  <div class="today-actions">${primary}${secondary}</div>
  <p class="today-disclaimer">Сценарный совет не доказывает реальную выгоду. Трансферы выполняются только на Sports.ru.</p></section>
- <aside class="today-aside"><section class="card today-why"><h3>Надёжность данных</h3><div class="today-proof"><span>Статистика NBA</span><b>${valid.feedReady?'Проверена · '+Math.floor(valid.feedAgeHours)+' ч назад':'Не подтверждена'}</b></div><div class="today-proof"><span>Игры последнего ET дня</span><b>${(()=>{const n=marketNightStatus(tick);return n?n.confirmed+'/'+n.expected+' · '+(n.complete?'полный':'неполный'):'нет сверенного дня';})()}</b></div><div class="today-proof"><span>Свежесть прогноза</span><b>${esc(window.NBAForecastRuntime?.freshness(FORECAST_STORE,tick)?.ok?'Действует до '+dateText(FORECAST_STORE.until)+' МСК':'Нет свежего модельного среза')}</b></div><div class="today-proof"><span>Матчевая модель · 7 дней</span><b>${esc(coverageDescription)}</b></div><p class="small">Это покрытие точными матчевыми прогнозами, не показатель их точности. Резерв — численная оценка прежнего метода; н/д — оценки нет.</p><div class="today-proof"><span>Статусы NBA</span><b>${officialFeedReady?'Свежий отчёт':'Нет свежего отчёта'}</b></div><div class="today-proof"><span>Календарь · 7 дней</span><b>${short.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Календарь · 21 день</span><b>${long.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Модель FP</span><b>Точность решений не доказана</b></div><div class="today-proof"><span>Замены ${S.rosterOrigin==='current_snapshot'?'по отметке и журналу':'по журналу'}</span><b>${quotaText}</b></div><p>Счётчики по двум гипотезам сброса. Фактический остаток — на Sports.ru.</p></section></aside></div>
+ <aside class="today-aside"><section class="card today-why"><h3>Надёжность данных</h3><div class="today-proof"><span>Статистика NBA</span><b>${valid.feedReady?'Проверена · '+Math.floor(valid.feedAgeHours)+' ч назад':'Не подтверждена'}</b></div><div class="today-proof"><span>Игры последнего ET дня</span><b>${(()=>{const n=marketNightStatus(tick);return n?n.confirmed+'/'+n.expected+' · '+(n.complete?'полный':'неполный'):'нет сверенного дня';})()}</b></div><div class="today-proof"><span>Свежесть прогноза</span><b>${esc(window.NBAForecastRuntime?.freshness(FORECAST_STORE,tick)?.ok?'Действует до '+dateText(FORECAST_STORE.until)+' МСК':'Нет свежего модельного среза')}</b></div><div class="today-proof"><span>Матчевая модель · 7 дней</span><b>${esc(coverageDescription)}</b></div><p class="small">Это покрытие точными матчевыми прогнозами, не показатель их точности. Резерв — численная оценка прежнего метода; н/д — оценки нет.</p><div class="today-proof"><span>Статусы NBA</span><b>${officialFeedReady?'Свежий отчёт':'Нет свежего отчёта'}</b></div><div class="today-proof"><span>Календарь · 7 дней</span><b>${short.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Календарь · 21 день</span><b>${long.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Модель FP</span><b>Точность решений не доказана</b></div><div class="today-proof"><span>Замены ${S.rosterOrigin==='current_snapshot'?'по отметке и журналу':'по журналу'}</span><b>${quotaText}</b></div><p>Рабочая граница Пн 15:00 МСК; фактический остаток сверить на Sports.ru.</p></section></aside></div>
  <details class="today-research-toggle"><summary>Зафиксировать решение для последующей проверки</summary>${evidencePanel}</details>
  <section class="today-section" aria-label="Короткий и длинный горизонт"><div class="today-section-title"><h2>Ближайшая неделя и три недели</h2><span>FP — очки в Fantasy NBA</span></div><div class="today-windows">${fact(displayWindow(7),7)}${fact(displayWindow(21),21)}</div><p class="today-footnote">Это модельные ожидания по текущему составу, а не очки, начисленные Sports.ru. Сложность соперников пока не оценена достоверно: число матчей не равно их качеству.</p></section>
  ${official.length?'<section class="card today-alerts" aria-label="Статусы перед матчем">'+
@@ -1126,10 +1131,8 @@ function overview(){
  const bounds=!at.complete?observedOwnershipBounds():null;
  const quota=quotaSnapshotForStateV629();
  const q15=quota?.known?quota.used15:null;
- const q00=quota?.known?quota.used00:null;
  const remaining15=q15!=null&&q15<=3?3-q15:null;
- const remaining00=q00!=null&&q00<=3?3-q00:null;
- const quotaText=(remaining15==null?'\u043d/\u0434':remaining15)+' / '+(remaining00==null?'\u043d/\u0434':remaining00);
+ const quotaText=remaining15==null?'н/д':remaining15+'/3';
  const tick=now(),thisWeekEnd=weekEnd(tick);
  const remaining=displayRosterSummaryV629(S.roster,tick,thisWeekEnd,advicePreflight(7,tick).feedReady),free=S.cash;
  const remainingMean=remaining.fp;
@@ -1145,7 +1148,7 @@ function overview(){
    ' · не зачёт Sports.ru':'Нет подтверждённой полной игровой даты')}
  ${cardMetric('До конца недели · МСК',Number.isFinite(remainingMean)?approx(remainingMean)+' FP':'н/д',(remaining.partial?'Только назначенные игры · ':'')+'До '+dateText(thisWeekEnd)+' МСК (не включая) · '+(Number.isFinite(remainingMean)?'не зачёт Sports.ru':'нет полной оценки'))}
  ${cardMetric(SRU.cashTile,round(free),SRU.cashTileNote)}
- ${cardMetric(S.rosterOrigin==='current_snapshot'?'Осталось замен · оценка':SRU.quotaTile,quotaText,SRU.quotaTileNote)}</div>
+ ${cardMetric('Осталось замен · Пн 15:00',quotaText,'Оценка по журналу/отметке, не онлайн-счётчик Sports.ru')}</div>
  <div class="team-layout"><div>${teamRosterPanel()}</div><aside class="team-aside">
  <section class="card team-next-action"><div class="eyebrow">Следующее решение</div><h2>Стоит ли менять состав?</h2><p>Сравним оставить десятку, заменить сейчас или позже, учитывая календарь и кассу.</p><button class="primary" data-tabto="planner">Сравнить варианты</button>${!calendarCoverage(now(),7).ok?`<div class="toolbar">${shortWindowButtonV629()}</div>`:''}<p class="small">Короткое сравнение — просмотр игроков, не оптимизация замен.</p></section>
  <section class="card"><div class="titledetail"><h2>Ближайшие матчи состава</h2><button class="ghost" data-tabto="calendar">Весь календарь</button></div>${ng.length?ng.map(g=>{const own=S.roster.filter(id=>P[id]?.team===g.home||P[id]?.team===g.away).map(id=>P[id].name).join(', ');return `<div class="lined"><div class="horizontal"><b>${esc(g.away)} @ ${esc(g.home)}</b><span class="spacer"></span><span class="small">${dateText(g.epoch)}</span></div><div class="small">${esc(own)}</div></div>`;}).join(''):'<div class="empty">Нет подтверждённых ближайших игр в имеющемся календаре.</div>'}</section>
@@ -1156,7 +1159,7 @@ function overview(){
  <div class="horizontal" style="margin-top:12px"><span class="pill ${stale?'warn':'good'}">${esc(currentStatus())}</span><button class="button" data-tabto="data">Источники и цены</button></div>
  <p class="small">NBA boxscore и зачёт Sports.ru могут расходиться. Для точного сравнения используйте официальные очки Sports.ru.</p></details>`;
 }
-function weekEnd(ms){return window.NBATransferGuard.calendarWeekEnd(ms);} // 00:00 MSK next Monday, not 15:00 deadline
+function weekEnd(ms){return fantasyWeekStartV629(ms)+7*86400000;} // Sports.ru working boundary: Monday 15:00 MSK
 function canReplaceWith(p){
  if(S.roster.length!==10||S.roster.includes(p.id)||!Number.isFinite(prices(p.id)))return false;
  return S.roster.some(out=>{
@@ -1166,7 +1169,7 @@ function canReplaceWith(p){
  });
 }
 // Player-market windows are separate from optimizer/forecast weights.
-// All week boundaries use Moscow calendar days (UTC+03:00), not NBA ET dates.
+// Fantasy weeks use Monday 15:00 MSK; explicit date ranges still use Moscow midnight.
 const MARKET_DAY=86400000,MARKET_MSK=3*3600000;
 function marketISO(ms){return new Date(ms+MARKET_MSK).toISOString().slice(0,10);}
 function marketMidnight(day){
@@ -1174,10 +1177,14 @@ function marketMidnight(day){
  const t=Date.parse(day+'T00:00:00+03:00');
  return Number.isFinite(t)&&marketISO(t)===day?t:NaN;
 }
-function marketWeeks(tick=now()){
- const d=new Date(tick+MARKET_MSK),day=d.getUTCDay();
- const first=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-MARKET_MSK-
+function fantasyWeekStartV629(tick){
+ if(!Number.isFinite(tick))return NaN;
+ const shift=15*3600000, d=new Date(tick+MARKET_MSK-shift),day=d.getUTCDay();
+ return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-MARKET_MSK+shift-
   ((day+6)%7)*MARKET_DAY;
+}
+function marketWeeks(tick=now()){
+ const first=fantasyWeekStartV629(tick);
  return [0,1,2].map(i=>({start:Math.max(tick,first+i*7*MARKET_DAY),
   end:first+(i+1)*7*MARKET_DAY,calendarStart:first+i*7*MARKET_DAY}));
 }
@@ -1333,8 +1340,8 @@ function playersPage(){
  `<label>От<input id="market-from" type="date" min="${initialDate}" value="${UI.marketFrom||initialDate}"></label><label>До (включительно)<input id="market-to" type="date" min="${initialDate}" value="${UI.marketTo||endDate}"></label>`}
  <label>Ранжировать<select id="sort"><option value="week" ${UI.sort==='week'?'selected':''}>По прогнозу FP</option><option value="games" ${UI.sort==='games'?'selected':''}>По числу игр</option><option value="price" ${UI.sort==='price'?'selected':''}>По цене</option><option value="historic" ${UI.sort==='historic'?'selected':''}>По FP/матч 25/26</option></select></label></div>
  <div class="market-week-controls" role="group" aria-label="Матчи по трём календарным неделям">
- <span class="market-week-caption">Матчи по неделям (МСК)</span>
- ${weeks.map((w,i)=>`<label>Н${i+1} · ${marketISO(w.calendarStart).slice(5)}–${marketISO(w.end-MARKET_DAY).slice(5)}
+ <span class="market-week-caption">Игровые недели · Пн 15:00 МСК (конец не включён)</span>
+ ${weeks.map((w,i)=>`<label>Н${i+1} · ${marketISO(w.calendarStart).slice(5)}–${marketISO(w.end).slice(5)} 15:00
  <select id="market-week-${i}"><option value="any" ${UI.marketWeekFilters[i]==='any'?'selected':''}>Любое число</option>
  ${[0,1,2,3,4,5,6].map(n=>`<option value="eq:${n}" ${UI.marketWeekFilters[i]==='eq:'+n?'selected':''}>Ровно ${n}</option>`).join('')}
  ${[1,2,3,4,5,6].map(n=>`<option value="min:${n}" ${UI.marketWeekFilters[i]==='min:'+n?'selected':''}>От ${n}</option>`).join('')}</select></label>`).join('')}
@@ -1394,13 +1401,13 @@ function compareModal(){
   return `<article class="compare-v629-player" data-compare-player="${esc(id)}"><div class="compare-v629-name"><b>${esc(p.name)}</b><span>${esc(p.team)} · ${esc(p.pos)}</span></div>
    <div class="compare-v629-primary"><div><span>${partial?'FP · назначенные':'Прогноз FP'}</span><strong data-compare-fp>${forecast.available?round(forecast.fp,1):'н/д'}</strong></div><div><span>${partial?'Назначено':'Матчи'}</span><strong data-compare-games>${known(games)}</strong></div></div>
    <div class="compare-v629-coverage" data-compare-coverage>${partial?'Неполный календарь · ':''}${esc(forecastCoverageLabelV629(forecast))}</div>
-   <div class="compare-v629-weeks">${weekly.map((n,i)=>`<div title="${esc(marketISO(weeks[i].calendarStart)+' — '+marketISO(weeks[i].end-1))}"><span>Н${i+1}</span><b data-compare-week="${i+1}">${known(n)}</b></div>`).join('')}</div>
+   <div class="compare-v629-weeks">${weekly.map((n,i)=>`<div title="${esc(marketISO(weeks[i].calendarStart)+' 15:00 — '+marketISO(weeks[i].end)+' 15:00 МСК (конец не включён)')}"><span>Н${i+1}</span><b data-compare-week="${i+1}">${known(n)}</b></div>`).join('')}</div>
    <div class="compare-v629-meta"><span>Цена* <b>${round(prices(id))}</b></span><span>FP/игра 25/26 <b>${typeof previous==='number'&&Number.isFinite(previous)?round(previous,1):'н/д'}</b></span><span>КЭ <b>${p.expert_pop==null?'н/д':round(p.expert_pop,1)+'%'}</b></span></div>
   </article>`;
  }).join('');
  return `<div class="titledetail"><div><div class="eyebrow">Игроки · выбранный период</div><h2>Сравнение ${rows.length} игроков</h2></div><button class="close" data-action="close-modal" aria-label="Закрыть сравнение">×</button></div>
  <div class="compare-v629-period" data-compare-period><b>${esc(spec.ok?spec.label:'Неверный период')}</b><span>${esc(selected)} · МСК</span></div>
- <p class="small ${spec.ok&&spec.coverage.ok?'':'warntext'}">${esc(status)}. Н1 — остаток текущей недели, Н2 и Н3 — следующие недели МСК.</p>
+ <p class="small ${spec.ok&&spec.coverage.ok?'':'warntext'}">${esc(status)}. Н1 — остаток текущей игровой недели, Н2 и Н3 — следующие. Граница Пн 15:00 МСК, конец не включён.</p>
  ${spec.ok&&spec.mode==='days'?`<p class="small">Точное окно: ${dateText(spec.start)} — ${dateText(spec.end)} МСК (конец не включён).</p>`:''}
  ${spec.ok&&!spec.coverage.ok&&verifiedShortDaysV629(tick)?`<div class="short-window-choice"><p class="small">Можно явно сменить период для списка и сравнения. Недельные числа для затронутых клубов остаются н/д, если точное количество игр неизвестно.</p>${shortWindowButtonV629(tick)}</div>`:''}
  <div class="compare-v629-grid">${cards}</div>
@@ -1575,7 +1582,15 @@ function planResult(draft){
  const checked=guard.validate({players:P,roster:S.roster,cash:S.cash,executed:S.executed,draft,
   games:normalizedGames(),scheduleVerified:coverageOk,nowEpoch:tick});
  const imported=importedQuotaCountsV629(S,draft,tick,guard);
- if(!imported)return checked;
+ // The owner specifies Monday 15:00 MSK. Do not authorize a fourth move
+ // merely because the legacy alternate midnight hypothesis permits it.
+ if(!imported){
+  const keys=new Set(draft.filter(t=>Number.isFinite(t.epoch)).map(t=>guard.weekKey(t.epoch,15)));
+  if([...keys].some(k=>(checked.quotaUpperBounds?.monday15?.[k]||0)>3)){
+   checked.errors=[...new Set([...checked.errors,'Превышена или не подтверждена квота трёх замен по Пн 15:00 МСК'])];checked.valid=false;checked.verified=false;
+  }
+  return checked;
+ }
  const extra=imported.ok?imported.violations:(draft.length?[imported.reason]:[]);
  if(imported.ok){
   checked.used=imported.min15;checked.alternateQuotaWeeks=imported.min00;
@@ -1589,9 +1604,10 @@ function planResult(draft){
 function plannedMean(ids,draft,days){const next=now(),horizon=next+days*86400000;if(!calendarCoverage(next,days).ok)return NaN;let sum=0;const allGames=normalizedGames().filter(g=>g.epoch>=next&&g.epoch<horizon&&g.status!=='final');
  for(const g of allGames){let own=[...ids];for(const t of [...draft].sort((a,b)=>a.epoch-b.epoch)){if(t.epoch<=g.epoch-30*60000){const idx=own.indexOf(t.out);if(idx>=0)own[idx]=t.in_;}}for(const id of own){const p=P[id];if(!p)return NaN;if(!(p.team===g.home||p.team===g.away))continue;const mu=learnedMean(p,g),q=probability(p,g);if(![mu,q].every(Number.isFinite))return NaN;sum+=mu*q;}}
  return sum;}
-function rangeMean(ids,draft,start,end){
+function rangeMean(ids,draft,start,end,assignedPreview=false){
  if(end<=start)return 0;
- if(!calendarCoverage(start,(end-start)/86400000).ok)return NaN;
+ const coverage=calendarCoverage(start,(end-start)/86400000);
+ if(!coverage.ok&&!(assignedPreview===true&&coverage.knownFixturesUsable===true))return NaN;
  let sum=0, moves=[...draft].sort((a,b)=>a.epoch-b.epoch);
  for(const g of normalizedGames()){
   if(g.epoch<start||g.epoch>=end||g.status==='final')continue;
@@ -2228,10 +2244,111 @@ function explainMultiHtml(ex){
   <div class="decision-fp-games"><b>\u0411\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0435 \u043c\u0430\u0442\u0447\u0438, \u0433\u0434\u0435 \u0435\u0441\u0442\u044c \u0440\u0430\u0437\u043d\u0438\u0446\u0430 (${ex.gamesChanged})</b>${games||'<p class="small">\u041d\u0435\u0442 \u0440\u0430\u0437\u043d\u0438\u0446\u044b</p>'}${ex.gamesChanged>8?`<p class="small">\u041f\u0435\u0440\u0432\u044b\u0435 8 \u0438\u0437 ${ex.gamesChanged}. \u0412\u0441\u0435 \u043c\u0430\u0442\u0447\u0438 \u0443\u0447\u0442\u0435\u043d\u044b \u0432 \u0438\u0442\u043e\u0433\u0435.</p>`:''}</div>
   <p class="small">\u042d\u0442\u043e \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u0435 \u043c\u043e\u0434\u0435\u043b\u044c\u043d\u043e\u0439 \u0440\u0430\u0437\u043d\u0438\u0446\u044b, \u043d\u0435 \u0437\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u043d\u044b\u0435 Sports.ru \u043e\u0447\u043a\u0438. \u0420\u0435\u0437\u0435\u0440\u0432 FP \u0437\u0430 \u0445\u043e\u0434 \u0432 \u0440\u0430\u0437\u0431\u0438\u0432\u043a\u0443 \u043d\u0435 \u0432\u0445\u043e\u0434\u0438\u0442.</p></details>`;
 }
+
+/* A separate read-only search envelope for the certified NBA Cup gap.
+ * The immutable optimizer still accepts standard horizons. In the safe mode
+ * all scoring and admissible NEW steps are clipped at the explicitly shown
+ * verified cutoff; never send these envelope results to the normal journal.
+ * In assigned mode totals are subtotals, never bounds or a claimed optimum.
+ */
+function cupPreviewSpecV629(start,days,mode,coverageFn=calendarCoverage){
+ const DAY=86400000;
+ if(!Number.isFinite(start)||![7,14,21,28].includes(days)||!['safe','assigned'].includes(mode))return null;
+ const coverage=coverageFn(start,days);
+ if(coverage.ok||coverage.knownFixturesUsable!==true||!Array.isArray(coverage.unresolvedTeams)||
+    !Number.isFinite(coverage.gapStart)||!Number.isFinite(coverage.gapEnd)||
+    coverage.gapStart>=coverage.gapEnd)return null;
+ const nominalEnd=start+days*DAY,end=mode==='safe'?Math.min(nominalEnd,coverage.gapStart):nominalEnd;
+ if(end<=start)return null;
+ if(mode==='safe'&&!coverageFn(start,(end-start)/DAY).ok)return null;
+ return {start,end,nominalEnd,mode,days,gapStart:coverage.gapStart,gapEnd:coverage.gapEnd,unresolvedTeams:coverage.unresolvedTeams};
+}
+function cupPreviewMoveAllowedV629(move,spec,players){
+ if(!move||!Number.isFinite(move.epoch)||move.epoch<spec.start||move.epoch>=spec.end||
+    !players[move.out]||!players[move.in_])return false;
+ const affected=[move.out,move.in_].some(id=>spec.unresolvedTeams.includes(players[id].team));
+ // Unknown tip-off might put either player in a lock. Avoid the entire
+ // possible interval plus the existing conservative postgame warning window.
+ return !affected||move.epoch<spec.gapStart-1800000||move.epoch>=spec.gapEnd+12*3600000;
+}
+function cupPreviewDeltaCoveredV629(moves,spec,players){
+ if(spec.mode==='safe')return true;
+ return moves.every(m=>m.epoch>=spec.gapEnd||
+  [m.out,m.in_].every(id=>players[id]&&!spec.unresolvedTeams.includes(players[id].team)));
+}
+function cupPreviewSearchV629(o){
+ const {spec,engine,roster,players,candidates,draft,tick,priceOf,validateDraft,scorePlayer,project,available,focusIds,maxMoves,penalty}=o;
+ if(!spec||!engine||!Array.isArray(draft))return null;
+ const clip=(a,b)=>[Math.max(spec.start,a),Math.min(spec.end,b)];
+ const score=(id,a,b)=>{
+  const [x,y]=clip(a,b);
+  if(a>=spec.end||!players[id])return NaN;
+  if(spec.unresolvedTeams.includes(players[id].team)&&a>=spec.gapStart-1800000&&a<spec.gapEnd+12*3600000)return NaN;
+  return y<=x?0:scorePlayer(id,x,y);
+ };
+ const sum=(moves,a,b)=>{const [x,y]=clip(a,b);return y<=x?0:project(moves,x,y,spec.mode==='assigned');};
+ const check=moves=>{
+  const valid=moves.slice(draft.length).every(m=>cupPreviewMoveAllowedV629(m,spec,players));
+  return valid?validateDraft(moves):{valid:false};
+ };
+ const result=engine.plan({roster,players,candidates,existingDraft:draft,nowEpoch:tick,whenEpoch:spec.start,
+  horizonDays:spec.days,opportunityPenalty:penalty,maxMoves,priceOf,validateDraft:check,
+  coverage:(a,d)=>({ok:a===spec.start&&d===spec.days,reason:'Explicit read-only Cup preview envelope'}),
+  scorePlayer:score,project:sum,isCandidateAvailable:available,focusIds});
+ if(!result?.ready)return result;
+ // Return only preview fields, not a normal optimizer or journal result.
+ return {ready:true,baseline:result.baseline,tested:result.tested,eligible:result.eligible,
+  routes:result.routes.map(r=>({kind:r.kind,moves:r.moves,gain:r.gain,net:r.net,cash:r.cash,
+   deltaCovered:cupPreviewDeltaCoveredV629(r.moves,spec,players)}))};
+}
+function cupPreviewPanelV629(when,readiness){
+ const usable=readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady;
+ const safe=usable?cupPreviewSpecV629(when,UI.multiDays,'safe'):null;
+ const assigned=usable?cupPreviewSpecV629(when,UI.multiDays,'assigned'):null;
+ if(!assigned)return '';
+ const p=UI.cupPreview, fresh=p&&p.signature===chainSignature()&&p.days===UI.multiDays&&
+  p.focus===UI.multiFocus&&p.maxMoves===UI.multiMoves&&p.penalty===UI.multiPenalty&&
+  Number.isFinite(p.at)&&now()-p.at>=0&&now()-p.at<=30*60000&&p.spec.start>=now()-60000&&
+  p.spec.start===when;
+ const fmt=n=>Number.isFinite(n)?(n>=0?'+':'')+round(n,1)+' FP':'н/д';
+ let html='';
+ if(fresh&&p.result?.ready){
+  const exact=p.spec.mode==='safe';
+  html='<div class="info '+(exact?'':'warning')+'" data-cup-preview-result="'+p.spec.mode+'"><b>'+
+   (exact?'Расчёт в полностью известном коротком окне':'Предварительный расчёт только по назначенным матчам')+
+   '</b><p class="small">Окно '+dateText(p.spec.start)+' — '+dateText(p.spec.end)+' МСК (конец не включён). KEEP: '+round(p.result.baseline,1)+' FP'+
+   (exact?'':' по назначенным играм, не итог периода и не нижняя граница')+'. Проверено вариантов: '+p.result.tested+'.</p><p class="small">'+(window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok?'Свежий матчевый срез доступен; для отдельных игр возможны резервные оценки.':'Свежий матчевый срез недоступен. Числа при наличии рассчитаны резервным методом; точность отличается и не подтверждена.')+'</p>'+
+   p.result.routes.map(r=>'<div class="multi-route" data-cup-route="'+esc(r.kind)+'"><b>'+esc(({keep:'KEEP · без замен',now:'NOW · заменить сейчас',later:'LATER · заменить позже',same_slot_chain:'Цепочка в одном слоте',multi_slot:'Несколько слотов'})[r.kind]||'Сценарий')+
+    '</b> <strong>'+fmt(r.gain)+'</strong><div class="small">После резерва: '+fmt(r.net)+' · касса '+round(r.cash)+
+    (r.deltaCovered?' · неназначенные игры не меняют состав сравниваемых событий Δ':' · Δ может измениться после назначения игр')+'</div>'+
+    r.moves.map(m=>'<div class="small">'+esc(P[m.out]?.name||m.out)+' → '+esc(P[m.in_]?.name||m.in_)+' · '+dateText(m.epoch)+' МСК</div>').join('')+
+    '</div>').join('')+'<p class="small">Ограниченный поиск, не доказанный оптимум. Цены и разблокировки сверить на Sports.ru. Предпросмотр не записывает журнал, черновик или состав.</p></div>';
+ }else if(fresh&&p.result&&!p.result.ready)html='<div class="info warning">'+esc(p.result.reason||'Нет сопоставимого прогноза')+'</div>';
+ return '<section class="card" data-cup-preview-panel><h3>Планирование при неполном календаре NBA Cup</h3>'+
+  '<p class="small">У '+assigned.unresolvedTeams.length+' клубов ещё по одной игре без точного времени. Можно сравнить полностью известное окно либо предварительно весь горизонт по назначенным матчам.</p><div class="toolbar">'+
+  (safe?'<button class="primary" data-action="cup-preview-safe">До '+dateText(safe.end)+' МСК · известное окно</button>':'')+
+  '<button class="button" data-action="cup-preview-assigned">Сравнить '+UI.multiDays+' дн. по назначенным играм</button></div>'+html+'</section>';
+}
+function calculateCupPreviewV629(mode){
+ const raw=document.getElementById('multi-when')?.value;
+ const tick=now(),start=raw?moscowEpoch(raw):Number.isFinite(UI.plannerWhen)?UI.plannerWhen:tick+20*60000;
+ const readiness=advicePreflight(UI.multiDays,start),spec=cupPreviewSpecV629(start,UI.multiDays,mode);
+ if(!spec||!readiness.rosterReady||!readiness.cashReady||!readiness.feedReady||!readiness.startReady)return showMsg('Для предпросмотра нет подтверждённого календаря, состава или свежих данных.');
+ UI.plannerWhen=start;
+ const focus=UI.multiFocus==='all'?[]:planResult(S.draft).roster.filter(id=>P[id]?.pos===UI.multiFocus);
+ const result=cupPreviewSearchV629({spec,engine:window.NBAMultiPlanner,roster:S.roster,players:P,candidates:BASE.players,
+  draft:S.draft,tick,priceOf:prices,validateDraft:planResult,scorePlayer:scenarioScorePlayer,
+  project:(moves,a,b,preview)=>rangeMean(S.roster,moves,a,b,preview),available:id=>S.medical[id]!=='out',
+  focusIds:focus,maxMoves:UI.multiMoves,penalty:UI.multiPenalty});
+ UI.cupPreview={spec,result,at:tick,signature:chainSignature(),days:UI.multiDays,focus:UI.multiFocus,maxMoves:UI.multiMoves,penalty:UI.multiPenalty};
+ view();
+}
+
 function multiPanel(){
  if(!window.NBAMultiPlanner||S.roster.length!==10)return '';
  const when=Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000;
  const readiness=advicePreflight(UI.multiDays,when);
+ const cupPreviewReady=!!(readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady&&cupPreviewSpecV629(when,UI.multiDays,'assigned'));
  const result=readiness.ready&&UI.multiResult?.signature===chainSignature()&&UI.multiCalculatedAt!=null&&now()-UI.multiCalculatedAt<=30*60000?UI.multiResult:null;
  const explanations=result?.ready?result.routes.map(route=>explainMulti(route,result)):[];
  const choices=['all',...POS].map(p=>`<option value="${p}" ${UI.multiFocus===p?'selected':''}>${p==='all'?'Вся десятка':p+' · '+POSRU[p]}</option>`).join('');
@@ -2286,15 +2403,15 @@ function multiPanel(){
    </div>`:'';
  return `<div class="card multi-panel" id="multi-panel"><div class="titledetail"><h2>Совет по составу</h2><span class="pill">Не совершает трансферы</span></div>
   <p>Сравним сохранение состава, замену сейчас, ожидание и цепочки. Сначала посмотрите результат; настройка модели и прочие расчёты доступны по запросу.</p>
-  ${!readiness.ready?`<div class="info warning" role="status"><b>Рекомендации пока недоступны.</b> ${esc(readiness.reasons.slice(0,2).join(' '))} Состав и календарь можно изучать без расчёта замен. ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
+  ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Планирование доступно в двух режимах ниже.</b> Полный прогноз на этот горизонт пока неизвестен из-за NBA Cup.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
   <div class="formgrid"><label>На какой срок смотрим<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
-  <div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>Сравнить варианты</button></div></div>
+  <div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>${cupPreviewReady?'Полный горизонт · пока неполный календарь':'Сравнить варианты'}</button></div></div>
   <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть параметры поиска':'Уточнить поиск'}</button></div>
   ${UI.multiOptions?`<div class="formgrid"><label>Какие слоты учитывать<select id="multi-focus">${choices}</select></label>
    <label>Максимум новых замен<select id="multi-moves">${[1,2,3,4].map(v=>`<option value="${v}" ${UI.multiMoves===v?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Условный резерв за каждый ход<select id="multi-penalty">${[0,4,8].map(v=>`<option value="${v}" ${UI.multiPenalty===v?'selected':''}>${v} FP</option>`).join('')}</select></label>
    <label>Начать анализ (МСК)<input id="multi-when" type="datetime-local" value="${moscowInput(Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000)}"></label></div>`:''}
-  ${decisionSummary}${detail?`<details class="planner-explain"><summary>Все варианты и подробные проверки (${result?.routes?.length||0})</summary>${detail}</details>`:''}<details class="planner-journal" ${UI.journalPanelOpen?'open':''}><summary>Мой журнал решений · ${decisionJournalCount()==null?'н/д':decisionJournalCount()}</summary><div class="toolbar"><button class="button" data-action="journal-export">Скачать журнал</button><button class="button" data-action="journal-clear">Очистить журнал</button></div><p class="small">Локальные наблюдения не синхронизируются с облаком. Для проверки пользы нужны результаты на Sports.ru. Условный резерв FP не является штрафом площадки.</p>${decisionJournalAuditHtml()}</details></div>`;
+  ${cupPreviewPanelV629(when,readiness)}${decisionSummary}${detail?`<details class="planner-explain"><summary>Все варианты и подробные проверки (${result?.routes?.length||0})</summary>${detail}</details>`:''}<details class="planner-journal" ${UI.journalPanelOpen?'open':''}><summary>Мой журнал решений · ${decisionJournalCount()==null?'н/д':decisionJournalCount()}</summary><div class="toolbar"><button class="button" data-action="journal-export">Скачать журнал</button><button class="button" data-action="journal-clear">Очистить журнал</button></div><p class="small">Локальные наблюдения не синхронизируются с облаком. Для проверки пользы нужны результаты на Sports.ru. Условный резерв FP не является штрафом площадки.</p>${decisionJournalAuditHtml()}</details></div>`;
 }
 function calculateMulti(){
  if(!window.NBAMultiPlanner)return showMsg('Модуль общего планировщика не загрузился.');
@@ -2371,17 +2488,16 @@ function applyChain(index){
  S.draft.push(...route.moves);save();view();showMsg('Цепочка добавлена в черновик. Проверьте будущие цены, доступность игроков и лимит замен перед реальными операциями.');
 }
 function planByWeeks(draft){
- const start=Date.parse(calendarMoscowWeek(now())+'T00:00:00+03:00');
- if(!calendarCoverage(now(),28).ok)return `<div class="card"><h2>Помесячный план по неделям</h2><div class="info warning">${esc(calendarCoverage(now(),28).reason)}. Не показываем ложные нулевые FP по неделям.</div></div>`;
+ const start=fantasyWeekStartV629(now());
  const result=planResult(draft);
  const spans=Array.from({length:4},(_,i)=>{
   const a=start+i*7*86400000,b=a+7*86400000;
   const base=rangeMean(S.roster,[],Math.max(now(),a),b);
   const withPlan=rangeMean(S.roster,draft,Math.max(now(),a),b);
-  return {a,base,withPlan,diff:withPlan-base,used:result.used[moscowWeek(a+15*3600000)]||0};
+  return {a,base,withPlan,diff:withPlan-base,used:(result.quotaUpperBounds?.monday15?.[moscowWeek(a)]||0)===(result.used[moscowWeek(a)]||0)?(result.used[moscowWeek(a)]||0):null};
  });
- const max=Math.max(1,...spans.map(z=>Math.max(z.base,z.withPlan)));
- return `<div class="card"><div class="titledetail"><h2>Что изменится по неделям</h2><span class="small">Прогноз, не начисленные FP</span></div><div class="weekrows">${spans.map((r,i)=>`<div class="weekrow"><div class="horizontal"><b>Неделя ${i+1}</b><span class="small">с ${justDay(r.a)} · оценка Пн 15: ${r.used}/3</span></div><div class="weekbar" aria-hidden="true"><span style="width:${Math.round(r.base/max*100)}%"></span></div><div class="weekbar planned" aria-hidden="true"><span style="width:${Math.round(r.withPlan/max*100)}%"></span></div><div class="horizontal"><span class="small">Без плана ${round(r.base)} → с планом <b>${round(r.withPlan)}</b></span><b class="${r.diff>=0?'delta-plus':'delta-minus'}">${r.diff>=0?'+':''}${round(r.diff,1)} FP</b></div></div>`).join('')}</div><p class="small">Рассчитаны только игры, уже присутствующие в календаре. Штраф за использованный трансфер не переводится в FP: решение оценивается отдельно.</p></div>`;
+ const max=Math.max(1,...spans.flatMap(z=>[z.base,z.withPlan]).filter(Number.isFinite));
+ return `<div class="card"><div class="titledetail"><h2>Что изменится по неделям</h2><span class="small">Прогноз, не начисленные FP</span></div><div class="weekrows">${spans.map((r,i)=>`<div class="weekrow"><div class="horizontal"><b>Неделя ${i+1}</b><span class="small">с ${justDay(r.a)} 15:00 · оценка Пн 15: ${r.used===null?'н/д':r.used+'/3'}</span></div><div class="weekbar" aria-hidden="true"><span style="width:${Number.isFinite(r.base)?Math.max(0,Math.round(r.base/max*100)):0}%"></span></div><div class="weekbar planned" aria-hidden="true"><span style="width:${Number.isFinite(r.withPlan)?Math.max(0,Math.round(r.withPlan/max*100)):0}%"></span></div><div class="horizontal"><span class="small">Без плана ${Number.isFinite(r.base)?round(r.base):'н/д'} → с планом <b>${Number.isFinite(r.withPlan)?round(r.withPlan):'н/д'}</b></span><b class="${r.diff>=0?'delta-plus':'delta-minus'}">${Number.isFinite(r.diff)?(r.diff>=0?'+':'')+round(r.diff,1)+' FP':'н/д · календарь/оценка'}</b></div></div>`).join('')}</div><p class="small">Каждая неделя проверяется отдельно: Пн 15:00 → следующий Пн 15:00 МСК (конец не включён). Неполная неделя не блокирует другие. Штраф за использованный трансфер не переводится в FP: решение оценивается отдельно.</p></div>`;
 }
 function retroBlank(){return {when:'',out:'',in_:'',sell:'',buy:''};}
 function retroInput(){return {
@@ -2556,7 +2672,7 @@ function plannerTaskNav(){
 function plannerStateBar(){
  const checked=planResult(S.draft);
  const quota=quotaSnapshotForStateV629();
- const quotaText=quota?.known?`${quota.used15}/3 или ${quota.used00}/3`:'н/д';
+ const quotaText=quota?.known?`${quota.used15}/3`:'н/д';
  const quotaHint=S.rosterOrigin==='current_snapshot'?'Ручной остаток + записанные операции; сверяй счётчик Sports.ru.':quota?.known?'Число замен только по журналу; остаток и границу сброса проверь на Sports.ru.':
   'Недавние замены записаны только по датам: точный недельный расход неизвестен. Проверь на Sports.ru.';
  return `<div class="planner-statebar" role="status">
@@ -2636,7 +2752,7 @@ function plannerPage(){
  return header('Моя команда','Замены','Выберите задачу — сервис покажет только нужные действия. Ни один сценарий сам не совершает трансферы.')+
   plannerStateBar()+plannerTaskNav()+content+
   `<div class="planner-reveal"><button type="button" class="ghost" data-action="planner-advanced-toggle" aria-expanded="${UI.plannerAdvanced}">${UI.plannerAdvanced?'Скрыть настройки расчётов':'Настройки модели и ограничения'}</button></div>`+
-  (UI.plannerAdvanced?planningControls()+`<div class="card"><h2>Что важно знать</h2><p>Прогнозы и вероятности участия пока не доказаны для всей совокупности игроков. Цены кроме ручных подтверждений — оценки. Две границы сброса квоты (Пн 00:00 и Пн 15:00 МСК) — гипотезы, а не две отдельные квоты.</p><button class="button" data-tabto="data">Проверить данные и цены</button></div>`:'');
+  (UI.plannerAdvanced?planningControls()+`<div class="card"><h2>Что важно знать</h2><p>Прогнозы и вероятности участия пока не доказаны для всей совокупности игроков. Цены кроме ручных подтверждений — оценки. Рабочая граница недель и квоты — Пн 15:00 МСК. Счётчик Sports.ru нужно сверять вручную.</p><button class="button" data-tabto="data">Проверить данные и цены</button></div>`:'');
 }
 function sourceHealth(){
  const h=NBA_HISTORY,news=TG_NEWS,m=MODEL_REPORT;
@@ -2841,7 +2957,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-action],[
  }case 'planner-task-toggle':UI.plannerTaskListOpen=!UI.plannerTaskListOpen;view();break;case 'today-review':{UI.plannerTask='advice';UI.multiDays=7;UI.multiFocus='all';
   const cached=freshDecision(UI.todayResult,UI.todayCalculatedAt,7);
   if(cached){UI.multiResult=cached;UI.multiCalculatedAt=UI.todayCalculatedAt;UI.plannerWhen=cached.start;tab='planner';view();}
-  else{UI.plannerWhen=null;tab='planner';view();calculateMulti();}break;}case 'sports-check-toggle':UI.sportsOpen=!UI.sportsOpen;view();break;case 'sports-check-run':sportsCheckRun();break;case 'owner-checkpoint-save':ownerCheckpointSave();break;case 'owner-checkpoint-delete':ownerCheckpointDelete(el.dataset.day||'');break;case 'owner-reconcile-export':ownerReconciliationExport();break;case 'owner-economics-export':ownerEconomicsExport();break;case 'today-freeze-best':freezeTodayDecision('best');break;case 'today-freeze-keep':freezeTodayDecision('keep');break;case 'today-evidence-export':ownerEconomicsExport();break;case 'journal-evidence-export':decisionJournalEvidenceExport();break;case 'journal-credit-save':decisionJournalCreditAction('save');break;case 'journal-credit-export':decisionJournalCreditAction('export');break;case 'journal-credit-clear':decisionJournalCreditAction('clear');break;case 'journal-credit-page-prev':creditReviewPage(-1);break;case 'journal-credit-page-next':creditReviewPage(1);break;case 'dismiss':notice='';view();break;case 'create-roster':createRoster();break;case 'snapshot-quota-save':saveSnapshotQuotaV629();break;case 'reset-roster':resetRoster();break;case 'close-modal':MODAL=null;renderModal();break;case 'compare':if(UI.compare.length>=2){MODAL='compare';renderModal();}else showMsg('Выберите хотя бы двух игроков.');break;case 'cal-prev-tours':UI.calendarTour=Math.max(1,(UI.calendarTour||window.NBACalendarTours.tourNumber(now()))-UI.calendarTourCount);view();break;case 'cal-next-tours':UI.calendarTour=Math.min(Math.max(1,window.NBACalendarTours.seasonTourCount()-UI.calendarTourCount+1),(UI.calendarTour||window.NBACalendarTours.tourNumber(now()))+UI.calendarTourCount);view();break;case 'cal-current-tours':UI.calendarTour=window.NBACalendarTours.tourNumber(now());view();break;case 'cal-prev-window':{const T=window.NBACalendarTours,n=Math.min(UI.calendarDays,T.daysBetween(T.FIRST_DATE,UI.calendarStart));UI.calendarStart=T.addDays(UI.calendarStart,-n);UI.calendarEnd=T.addDays(UI.calendarStart,UI.calendarDays-1);view();break;}case 'cal-next-window':{const T=window.NBACalendarTours,n=Math.min(UI.calendarDays,T.daysBetween(UI.calendarEnd,T.LAST_DATE));UI.calendarStart=T.addDays(UI.calendarStart,n);UI.calendarEnd=T.addDays(UI.calendarStart,UI.calendarDays-1);view();break;}case 'market-advanced':UI.marketAdvanced=!UI.marketAdvanced;view();break;case 'market-more':UI.marketLimit=Math.min(BASE.players.length,UI.marketLimit+50);view();break;case 'planner-advanced-toggle':UI.plannerAdvanced=!UI.plannerAdvanced;view();break;case 'planner-detail-toggle':UI.plannerDetail=!UI.plannerDetail;view();break;case 'planner-manual-toggle':UI.plannerManualOpen=!UI.plannerManualOpen;view();break;case 'multi-options-toggle':UI.multiOptions=!UI.multiOptions;view();break;case 'calculate-chains':calculateChains();break;case 'calculate-multi':calculateMulti();break;case 'calculate-budget':calculateBudget();break;case 'retro-toggle':UI.retroOpen=!UI.retroOpen;UI.retroPreview=null;view();break;case 'retro-add':UI.retroRows.push(retroBlank());UI.retroPreview=null;view();break;case 'retro-remove':if(UI.retroRows.length>1){UI.retroRows.splice(Number(el.dataset.idx),1);UI.retroPreview=null;view();}break;case 'retro-preview':retroPreviewHistory();break;case 'retro-save':retroCommitHistory();break;case 'add-draft':addDraft();break;case 'preview-transfer':previewTransfer();break;case 'clear-draft':S.draft=[];save();view();break;case 'confirm-draft':confirmDraft();break;case 'refresh':remoteRefresh();break;case 'history-more':UI.histLimit=Math.min(10000,UI.histLimit+100);view();break;case 'retry-history':{const pid=UI.playerId||S.roster[0];if(HISTORY_INDEX){const file=HISTORY_INDEX.player_shards?.[pid];if(file)HISTORY_SHARD_ERRORS.delete(file);scheduleHistory(pid);}else loadAux();break;}case 'journal-export':decisionJournalExport();break;case 'journal-clear':decisionJournalClear();break;case 'price-proof-save':privatePriceCapture();break;case 'price-proof-export':privatePriceExport();break;case 'price-proof-delete':privatePriceDelete();break;case 'export-state':download('nba-season-lab-backup.json',S);break;case 'set-cash':{const val=num(document.getElementById('cash')?.value);if(!Number.isFinite(val)||val<0)return showMsg('Некорректная касса');S.cash=val;save();view();break;}}});
+  else{UI.plannerWhen=null;tab='planner';view();calculateMulti();}break;}case 'sports-check-toggle':UI.sportsOpen=!UI.sportsOpen;view();break;case 'sports-check-run':sportsCheckRun();break;case 'owner-checkpoint-save':ownerCheckpointSave();break;case 'owner-checkpoint-delete':ownerCheckpointDelete(el.dataset.day||'');break;case 'owner-reconcile-export':ownerReconciliationExport();break;case 'owner-economics-export':ownerEconomicsExport();break;case 'today-freeze-best':freezeTodayDecision('best');break;case 'today-freeze-keep':freezeTodayDecision('keep');break;case 'today-evidence-export':ownerEconomicsExport();break;case 'journal-evidence-export':decisionJournalEvidenceExport();break;case 'journal-credit-save':decisionJournalCreditAction('save');break;case 'journal-credit-export':decisionJournalCreditAction('export');break;case 'journal-credit-clear':decisionJournalCreditAction('clear');break;case 'journal-credit-page-prev':creditReviewPage(-1);break;case 'journal-credit-page-next':creditReviewPage(1);break;case 'dismiss':notice='';view();break;case 'create-roster':createRoster();break;case 'snapshot-quota-save':saveSnapshotQuotaV629();break;case 'reset-roster':resetRoster();break;case 'close-modal':MODAL=null;renderModal();break;case 'compare':if(UI.compare.length>=2){MODAL='compare';renderModal();}else showMsg('Выберите хотя бы двух игроков.');break;case 'cal-prev-tours':UI.calendarTour=Math.max(1,(UI.calendarTour||window.NBACalendarTours.tourNumber(now()))-UI.calendarTourCount);view();break;case 'cal-next-tours':UI.calendarTour=Math.min(Math.max(1,window.NBACalendarTours.seasonTourCount()-UI.calendarTourCount+1),(UI.calendarTour||window.NBACalendarTours.tourNumber(now()))+UI.calendarTourCount);view();break;case 'cal-current-tours':UI.calendarTour=window.NBACalendarTours.tourNumber(now());view();break;case 'cal-prev-window':{const T=window.NBACalendarTours,n=Math.min(UI.calendarDays,T.daysBetween(T.FIRST_DATE,UI.calendarStart));UI.calendarStart=T.addDays(UI.calendarStart,-n);UI.calendarEnd=T.addDays(UI.calendarStart,UI.calendarDays-1);view();break;}case 'cal-next-window':{const T=window.NBACalendarTours,n=Math.min(UI.calendarDays,T.daysBetween(UI.calendarEnd,T.LAST_DATE));UI.calendarStart=T.addDays(UI.calendarStart,n);UI.calendarEnd=T.addDays(UI.calendarStart,UI.calendarDays-1);view();break;}case 'market-advanced':UI.marketAdvanced=!UI.marketAdvanced;view();break;case 'market-more':UI.marketLimit=Math.min(BASE.players.length,UI.marketLimit+50);view();break;case 'planner-advanced-toggle':UI.plannerAdvanced=!UI.plannerAdvanced;view();break;case 'planner-detail-toggle':UI.plannerDetail=!UI.plannerDetail;view();break;case 'planner-manual-toggle':UI.plannerManualOpen=!UI.plannerManualOpen;view();break;case 'multi-options-toggle':UI.multiOptions=!UI.multiOptions;view();break;case 'calculate-chains':calculateChains();break;case 'cup-preview-safe':calculateCupPreviewV629('safe');break;case 'cup-preview-assigned':calculateCupPreviewV629('assigned');break;case 'calculate-multi':calculateMulti();break;case 'calculate-budget':calculateBudget();break;case 'retro-toggle':UI.retroOpen=!UI.retroOpen;UI.retroPreview=null;view();break;case 'retro-add':UI.retroRows.push(retroBlank());UI.retroPreview=null;view();break;case 'retro-remove':if(UI.retroRows.length>1){UI.retroRows.splice(Number(el.dataset.idx),1);UI.retroPreview=null;view();}break;case 'retro-preview':retroPreviewHistory();break;case 'retro-save':retroCommitHistory();break;case 'add-draft':addDraft();break;case 'preview-transfer':previewTransfer();break;case 'clear-draft':S.draft=[];save();view();break;case 'confirm-draft':confirmDraft();break;case 'refresh':remoteRefresh();break;case 'history-more':UI.histLimit=Math.min(10000,UI.histLimit+100);view();break;case 'retry-history':{const pid=UI.playerId||S.roster[0];if(HISTORY_INDEX){const file=HISTORY_INDEX.player_shards?.[pid];if(file)HISTORY_SHARD_ERRORS.delete(file);scheduleHistory(pid);}else loadAux();break;}case 'journal-export':decisionJournalExport();break;case 'journal-clear':decisionJournalClear();break;case 'price-proof-save':privatePriceCapture();break;case 'price-proof-export':privatePriceExport();break;case 'price-proof-delete':privatePriceDelete();break;case 'export-state':download('nba-season-lab-backup.json',S);break;case 'set-cash':{const val=num(document.getElementById('cash')?.value);if(!Number.isFinite(val)||val<0)return showMsg('Некорректная касса');S.cash=val;save();view();break;}}});
 document.getElementById('navigation').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab);});
 document.addEventListener('change',e=>{const el=e.target;if(!el)return;
  if(rememberRosterSetupV629(el)){if(el.id==='roster-mode')view();else updateRosterSetupSummaryV629();return;}
