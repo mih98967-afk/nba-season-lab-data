@@ -88,6 +88,7 @@ def espn_signatures(payload,g):
     if set(scores)!={'home','away'} or min(scores.values())<=0 or scores['home']==scores['away']:
         raise ValueError('PAGE_ESPN_SCORE_INVALID')
     out={}
+    unknown=[]
     labels_required={'MIN','PTS','FG','3PT','FT','REB','AST','TO','STL','BLK','OREB','DREB','PF','+/-'}
     seen_ids=set()
     for team in payload['boxscore']['players']:
@@ -108,12 +109,24 @@ def espn_signatures(payload,g):
                 v=dict(zip(labels,a['stats']))
                 pm=str(v['+/-'])
                 if not re.fullmatch(r'[+-]?\d+',pm):raise ValueError('PAGE_ESPN_PLUS_MINUS_INVALID')
-                counts[(number(v['PTS']),*pair(v['FG']),*pair(v['3PT']),*pair(v['FT']),
-                        *(number(v[k]) for k in ('REB','AST','TO','STL','BLK','OREB','DREB','PF')),int(pm))]+=1
+                sig=(number(v['PTS']),*pair(v['FG']),*pair(v['3PT']),*pair(v['FT']),
+                     *(number(v[k]) for k in ('REB','AST','TO','STL','BLK','OREB','DREB','PF')),int(pm))
+                # Actual NOP-POR 0022600309: active=false, didNotPlay=false,
+                # MIN='--', all stats zero. This is NOT a confirmed played
+                # row and NOT an independent DNP label. NBA keeps its own
+                # literal zero-time row. Never skip a nonzero stat signature.
+                if v['MIN']=='--':
+                    if a.get('active') is not False or any(sig):
+                        raise ValueError('PAGE_ESPN_UNCONFIRMED_MINUTES_CONFLICT')
+                    unknown.append({'team':code,'espn_person_id':pid,
+                                    'minutes_literal':'--','active':False,'didNotPlay':False,
+                                    'all_counting_stats_zero':True,'classification':'UNKNOWN'})
+                    continue
+                counts[sig]+=1
         if sum(counts.values())<5:raise ValueError('PAGE_ESPN_PLAYED_POPULATION_INCOMPLETE')
         out[code]=counts
     if set(out)!={g['home'],g['away']}:raise ValueError('PAGE_ESPN_MISSING_TEAM')
-    return scores,out
+    return scores,out,unknown
 
 def archive_gap_reasons(row,game_box):
     """A score is not a complete final. Match both team totals and minute sums.
@@ -141,7 +154,7 @@ def archive_gap_reasons(row,game_box):
     if any(not math.isfinite(m) or abs(m-target)>20 for m in mins):reasons.append('INCOMPLETE_OR_INCONSISTENT_TEAM_MINUTES')
     return reasons
 
-def normalize_page(game,match,g,old,espn):
+def normalize_page(game,match,g,old,espn,audit=None):
     gid=match['id']
     if str(game['gameId'])!=gid or game['gameStatus']!=3 or game['gameTimeUTC']!=g['utc'] or game['gameTimeUTC']!=match['utc']:
         raise ValueError('PAGE_EXACT_FINAL_FIXTURE_MISMATCH')
@@ -152,7 +165,7 @@ def normalize_page(game,match,g,old,espn):
     period=integer(game['period'])
     if not 4<=period<=12:raise ValueError('PAGE_FINAL_PERIOD_INVALID')
     team_seconds=14400+1500*(period-4)
-    independent,espn_lines=espn_signatures(espn,g)
+    independent,espn_lines,espn_unknown=espn_signatures(espn,g)
     result=[];inactive=[];box_ids={};inactive_ids=set()
     schedule=dict(old)
     for side in ('home','away'):
@@ -217,6 +230,9 @@ def normalize_page(game,match,g,old,espn):
                                  jersey_num=string(p,'jerseyNum'),team_abbreviation=code))
     # A player listed inactive for the first team cannot appear for the other.
     if len(box_ids)!=len(result):raise ValueError('PAGE_DUPLICATE_FINAL_BOX')
+    if audit is not None:
+        audit.update(espn_unknown_zero_stat_rows=espn_unknown,
+                     unknown_assumed_DNP=False, all_positive_nba_counting_lines_matched=True)
     return result,inactive,schedule
 
 def reconcile_page(gid,box,rosters,br,ir):

@@ -146,7 +146,8 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                 sources.append(fetcher(page_url,page_path,8_000_000))
                 espn_path=direct/(gid+'-espn.json')
                 sources.append(fetcher(espn_url,espn_path,5_000_000))
-                br,ir,sr=normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()))
+                independent_audit={}
+                br,ir,sr=normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()),audit=independent_audit)
                 new_box,new_inactive,box_reconciliation,inactive_reconciliation=reconcile_page(gid,box,rosters,br,ir)
             except Exception as exc:
                 (direct/'SUPPLEMENT_FAILURE.json').write_text(json.dumps({
@@ -162,7 +163,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                           'box_rows':len(new_box),'official_box_rows':len(br),
                           'explicit_inactive_rows':len(new_inactive),'official_inactive_rows':len(ir),
                           'box_reconciliation':box_reconciliation,'inactive_reconciliation':inactive_reconciliation,
-                          'independent_counting_lines_match':True})
+                          'independent_counting_lines_match':True,'independent_audit':independent_audit})
     if added:
         write_csv(current/'player_boxscores_2027.csv',boxfields,box+newbox)
         # Preserve archive bytes and source clock when all official inactive

@@ -81,6 +81,28 @@ class TestPublicFinal(unittest.TestCase):
         with self.assertRaises(ValueError):archive_gap_reasons(self.old,archive)
         self.p['homeTeam']['players'][0]['statistics']['minutes']='47:60'
         with self.assertRaises(ValueError):self.normal()
+    def test_observed_espn_inactive_zero_placeholder_stays_unknown(self):
+        # Actual 0022600309 NOP row: inactive-looking, didNotPlay false,
+        # MIN '--', zero counts; NBA 0:00 with no reason. Preserve the
+        # official row, exclude only this non-confirmed ESPN signature.
+        p=self.p['homeTeam']['players'][5]
+        p['statistics']['minutes']='0:00';p['comment']=''
+        a=self.e['boxscore']['players'][0]['statistics'][0]['athletes'][5]
+        a.update(active=False,didNotPlay=False,stats=['--','0','0-0','0-0','0-0','0','0','0','0','0','0','0','0','0'])
+        audit={}
+        br,ir,sr=normalize_page(self.p,self.match,self.g,self.old,self.e,audit=audit)
+        self.assertEqual(br[5]['minutes'],'0:00')
+        self.assertEqual(br[5]['comment'],'')
+        self.assertNotIn(br[5]['person_id'],{x['player_id'] for x in ir})
+        self.assertEqual(len(audit['espn_unknown_zero_stat_rows']),1)
+        self.assertFalse(audit['unknown_assumed_DNP'])
+        # A nonzero line or an active row must never be silently ignored.
+        a['stats'][1]='1'
+        with self.assertRaisesRegex(ValueError,'PAGE_ESPN_UNCONFIRMED_MINUTES_CONFLICT'):self.normal()
+        a['stats'][1]='0';a['active']=True
+        with self.assertRaisesRegex(ValueError,'PAGE_ESPN_UNCONFIRMED_MINUTES_CONFLICT'):self.normal()
+        a['active']=False;a['stats'][0]='1'
+        with self.assertRaisesRegex(ValueError,'PAGE_INDEPENDENT_COUNTING_LINES_CONFLICT'):self.normal()
     def test_unknown_comment_not_inferred_DNP(self):
         self.p['homeTeam']['players'][5]['comment']=''
         br,ir,sr=self.normal()

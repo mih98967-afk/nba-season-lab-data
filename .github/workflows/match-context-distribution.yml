@@ -82,6 +82,14 @@ jobs:
       - name: Actual public final recovery and historical parity (P0 branch only)
         if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
         run: python research_extension/production_20261118/check_public_final_recovery.py --work p0-page-recovery
+      - uses: actions/cache/restore@v4
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
+        with:
+          path: ${{ runner.temp }}/nba-model-history-cache
+          key: nba-frozen-history-${{ hashFiles('research_extension/production_20261118/HISTORICAL_SOURCE_MANIFEST.json') }}
+      - name: Frozen candidate inference, difficulty and parity without publication
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
+        run: python research_extension/production_20261118/check_frozen_recovery.py --work p0-page-recovery --history-cache "$RUNNER_TEMP/nba-model-history-cache"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'fix/p0-public-final-page-20261130' }}
         with:
