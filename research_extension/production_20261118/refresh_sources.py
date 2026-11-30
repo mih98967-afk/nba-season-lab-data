@@ -1,8 +1,8 @@
 """Free, bounded daily source intake with a strict official-NBA lag supplement.
 
 Historical twelve files are hash pinned and cacheable. Four current archives are
-fetched once. If a fresh public final is absent from the slow archive, at most18
-recent official NBA boxscores are added with exact fixture and team-stat checks.
+fetched once. Up to 18 recent incomplete finals use the official public NBA game
+page with independent ESPN final/counting-line verification; no denied CDN retry.
 """
 from __future__ import annotations
 import argparse
@@ -19,6 +19,8 @@ from pathlib import Path
 import shutil
 import sys
 import urllib.request
+from urllib.parse import urlsplit
+from collections import defaultdict
 from model_store import HERE,ROOT,add_research_path,sha256
 from export_feed import utc,iso,schedule_key,finite,effective_public_games,FINAL_STATES
 add_research_path()
@@ -28,14 +30,20 @@ HELPER=ROOT/'research_extension/prospective_20261118'
 sys.path.insert(0,str(HELPER))
 from derive_current_supplement import normalize,official_schedule,fixture_match,read_csv,write_csv
 from supplement_reconciliation import reconcile_official_inactive,reconcile_official_box
+from public_final_page import archive_gap_reasons, extract_page, normalize_page, reconcile_page
 
 
 def fetch(url,path,limit=80_000_000):
     allowed=url.startswith('https://github.com/sportsdataverse/sportsdataverse-data/releases/download/') or url.startswith('https://cdn.nba.com/static/json/')
-    if not allowed:raise ValueError('UNSUPPORTED_PUBLIC_SOURCE')
+    page=bool(re.fullmatch(r'https://www\.nba\.com/game/[a-z]{3}-vs-[a-z]{3}-00226\d{5}/box-score',url))
+    espn=bool(re.fullmatch(r'https://site\.api\.espn\.com/apis/site/v2/sports/basketball/nba/summary\?event=\d+',url))
+    if not (allowed or page or espn):raise ValueError('UNSUPPORTED_PUBLIC_SOURCE')
     req=urllib.request.Request(url,headers={'User-Agent':'NBA-Season-Lab/free-reproducible-inference','Referer':'https://www.nba.com/','Accept':'application/json,*/*'})
     started=iso(dt.datetime.now(dt.timezone.utc))
-    with urllib.request.urlopen(req,timeout=45) as response:blob=response.read(limit+1)
+    with urllib.request.urlopen(req,timeout=45) as response:
+        if (page or espn) and (urlsplit(response.geturl()).scheme!='https' or urlsplit(response.geturl()).hostname!=urlsplit(url).hostname):
+            raise ValueError('PUBLIC_FINAL_SOURCE_REDIRECT_REJECTED')
+        blob=response.read(limit+1)
     if len(blob)>limit:raise ValueError('SOURCE_SIZE_LIMIT')
     Path(path).write_bytes(blob)
     return {'url':url,'file':Path(path).name,'started_at_utc':started,'fetched_at_utc':iso(dt.datetime.now(dt.timezone.utc)),
@@ -101,79 +109,61 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
     boxfields,box=read_csv(current/'player_boxscores_2027.csv')
     rosterfields,rosters=read_csv(current/'game_rosters_2027.csv')
     scfields,sc=read_csv(current/'nba_schedule_2027.csv.gz')
-    scored={(r['game_date'][:10],r['home_team_abbreviation'],r['away_team_abbreviation']) for r in sc
-            if finite(r['home_pts']) and finite(r['away_pts']) and float(r['home_pts'])!=float(r['away_pts'])}
-    missing=[g for g in games if g.get('status') in FINAL_STATES and schedule_key(g)[0]<asof and schedule_key(g) not in scored]
+    scidx={r['game_id']:i for i,r in enumerate(sc)}
+    if len(scidx)!=len(sc):raise ValueError('SUPPLEMENT_DUPLICATE_ARCHIVE_GAME_ID')
+    by_game=defaultdict(list)
+    for row in box:by_game[row['game_id']].append(row)
+    missing=[]
+    for g in games:
+        if g.get('status') not in FINAL_STATES or schedule_key(g)[0]>=asof:continue
+        match=archive_fixture_candidate(g,sc)
+        reasons=archive_gap_reasons(sc[scidx[match['id']]],by_game[match['id']])
+        if reasons:missing.append((g,match,reasons))
     if len(missing)>18:raise ValueError('OFFICIAL_SUPPLEMENT_GAME_LIMIT')
-    if any((dt.date.fromisoformat(asof)-dt.date.fromisoformat(schedule_key(g)[0])).days>3 for g in missing):
+    if any((dt.date.fromisoformat(asof)-dt.date.fromisoformat(schedule_key(g)[0])).days>3 for g,_,_ in missing):
         raise ValueError('OFFICIAL_SUPPLEMENT_TOO_OLD')
     direct=out/'direct_nba';direct.mkdir()
     sources=[];added=[];newbox=[];newrosters=[]
     schedule_resolution={'mode':'not_needed'}
     if missing:
-        ordered=sorted(missing,key=lambda v:(v['utc'],v['id']))
-        # Preserve evidence even if either public endpoint refuses access.
-        requests=[{'calendar_game_id':g['id'],'game_utc':g['utc'],'date_et':schedule_key(g)[0],
-                   'home':g['home'],'away':g['away']} for g in ordered]
+        ordered=sorted(missing,key=lambda v:(v[0]['utc'],v[0]['id']))
+        requests=[{'calendar_game_id':g['id'],'nba_game_id':match['id'],'game_utc':g['utc'],
+                   'date_et':schedule_key(g)[0],'home':g['home'],'away':g['away'],'gap_reasons':reasons}
+                  for g,match,reasons in ordered]
         (direct/'SUPPLEMENT_REQUESTS.json').write_text(json.dumps({'missing_games':requests},indent=2)+'\n')
-        path=direct/'scheduleLeagueV2_1.json'
-        schedule_url='https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json'
-        try:
-            sources.append(fetcher(schedule_url,path,14_000_000))
-        except HTTPError as exc:
-            if exc.code!=403:raise
-            # Do not retry or evade the forbidden calendar endpoint. A separate,
-            # already-used official final-box endpoint can independently verify
-            # an exact archive ID against the public fixture. If it too is
-            # unavailable, this run fails; no ESPN box substitution or omission.
-            official=None
-            schedule_resolution={'mode':'unique_archive_id_verified_by_official_final_box',
-                                 'unavailable_schedule_url':schedule_url,'http_status':403,
-                                 'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc))}
-        else:
-            official=official_schedule(json.loads(path.read_text()))
-            schedule_resolution={'mode':'official_season_schedule_and_final_box'}
+        schedule_resolution={'mode':'unique_archive_id_verified_by_official_public_page_and_independent_ESPN',
+                             'mandatory_CDN_requested':False}
         (direct/'SCHEDULE_RESOLUTION.json').write_text(json.dumps(schedule_resolution,indent=2)+'\n')
-        scidx={r['game_id']:i for i,r in enumerate(sc)}
-        if len(scidx)!=len(sc):raise ValueError('SUPPLEMENT_DUPLICATE_ARCHIVE_GAME_ID')
-        for g in ordered:
-            if official is None:
-                match=archive_fixture_candidate(g,sc)
-            else:
-                match,error=fixture_match(g,official)
-                if error or not match:raise ValueError('OFFICIAL_SUPPLEMENT_FIXTURE_MISMATCH')
-            gid=match['id'];path=direct/(gid+'.json')
-            box_url='https://cdn.nba.com/static/json/liveData/boxscore/boxscore_'+gid+'.json'
+        for g,match,reasons in ordered:
+            gid=match['id'];old=sc[scidx[gid]]
+            eid=g.get('espn_id')
+            if not isinstance(eid,str) or not eid.isdigit() or g['id']!='espn_'+eid:
+                raise ValueError('SUPPLEMENT_ESPN_ID_NOT_EXACT')
+            page_url='https://www.nba.com/game/'+g['away'].lower()+'-vs-'+g['home'].lower()+'-'+gid+'/box-score'
+            espn_url='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+eid
             try:
-                sources.append(fetcher(box_url,path,5_000_000))
-            except HTTPError as exc:
+                page_path=direct/(gid+'-public.html')
+                sources.append(fetcher(page_url,page_path,8_000_000))
+                espn_path=direct/(gid+'-espn.json')
+                sources.append(fetcher(espn_url,espn_path,5_000_000))
+                independent_audit={}
+                br,ir,sr=normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()),audit=independent_audit)
+                new_box,new_inactive,box_reconciliation,inactive_reconciliation=reconcile_page(gid,box,rosters,br,ir)
+            except Exception as exc:
                 (direct/'SUPPLEMENT_FAILURE.json').write_text(json.dumps({
-                    'nba_game_id':gid,'calendar_game_id':g['id'],'url':box_url,
-                    'http_status':exc.code,'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc)),
+                    'nba_game_id':gid,'calendar_game_id':g['id'],'page_url':page_url,'espn_url':espn_url,
+                    'http_status':getattr(exc,'code',None),'reason':str(exc)[:400],
+                    'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc)),
+                    'successful_sources_before_failure':sources,
                     'no_unverified_substitution':True},indent=2)+'\n')
                 raise
-            br,ir,sr=normalize(json.loads(path.read_text()),match,g)
-            if gid not in scidx:raise ValueError('SUPPLEMENT_NOT_IN_ARCHIVE_CALENDAR')
-            old=sc[scidx[gid]]
-            for key in ('game_date','home_team_id','away_team_id','home_team_abbreviation','away_team_abbreviation'):
-                if old[key]!=sr[key]:raise ValueError('SUPPLEMENT_ARCHIVE_IDENTITY_CONFLICT')
-            # NBA archive feeds advance independently. The inactive roster can
-            # already be complete while the game score and player boxscore lag.
-            # Verify exact identities before keeping archived inactive entries;
-            # never duplicate them, and never replace archived boxscore rows.
-            # The archive can have a partial player boxscore but no final score.
-            # Validate every existing row against the official final before
-            # appending only absent NBA player-game IDs; no silent replacement.
-            new_box,box_reconciliation=reconcile_official_box(gid,box,br)
-            new_inactive,inactive_reconciliation=reconcile_official_inactive(gid,box,rosters,br,ir)
             newbox.extend(new_box);newrosters.extend(new_inactive);sc[scidx[gid]]=sr
             added.append({'nba_game_id':gid,'calendar_game_id':g['id'],'game_utc':g['utc'],
-                          'fixture_evidence':schedule_resolution['mode'],
+                          'fixture_evidence':schedule_resolution['mode'],'gap_reasons':reasons,
                           'box_rows':len(new_box),'official_box_rows':len(br),
-                          'explicit_inactive_rows':len(new_inactive),
-                          'official_inactive_rows':len(ir),
-                          'box_reconciliation':box_reconciliation,
-                          'inactive_reconciliation':inactive_reconciliation})
+                          'explicit_inactive_rows':len(new_inactive),'official_inactive_rows':len(ir),
+                          'box_reconciliation':box_reconciliation,'inactive_reconciliation':inactive_reconciliation,
+                          'independent_counting_lines_match':True,'independent_audit':independent_audit})
     if added:
         write_csv(current/'player_boxscores_2027.csv',boxfields,box+newbox)
         # Preserve archive bytes and source clock when all official inactive
@@ -196,7 +186,8 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                 'built_at_utc':iso(dt.datetime.now(dt.timezone.utc)),'raw_archive_manifest_sha256':sha256((raw_current/'manifest.json').read_bytes()),
                 'direct_sources':sources,'schedule_resolution':schedule_resolution,'added_games':added,'original_sources_modified':False,'UNKNOWN_is_DNP':False,
                 'injury_source_unchanged':True,'injury_source_freshness_not_upgraded':True,'fit_or_tuning_performed':False,
-                'normalizer_sha256':sha256((HELPER/'derive_current_supplement.py').read_bytes())}
+                'normalizer_sha256':sha256((HERE/'public_final_page.py').read_bytes()),
+                'legacy_normalizer_sha256':sha256((HELPER/'derive_current_supplement.py').read_bytes())}
     (out/'DERIVATION.json').write_text(json.dumps(provenance,indent=2)+'\n')
     capture={'completed_at_utc':availability,'derivation_sha256':sha256((out/'DERIVATION.json').read_bytes()),
              'availability_bound_is_latest_captured_input':True}

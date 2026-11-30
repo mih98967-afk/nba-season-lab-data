@@ -105,6 +105,19 @@ def _minute_seconds(value):
     return number * 60
 
 
+def archive_minute_seconds(value):
+    """Observed SDV rounding boundary: 32:60 has the same value as 33:00.
+
+    Accept only the literal whole-minute :60 archive representation, consistent
+    with the existing frozen feature parser (m + s/60). Do not mutate the row
+    or accept :61 or a malformed official-page value.
+    """
+    import re
+    if isinstance(value,str) and re.fullmatch(r'\d{1,3}:60',value):
+        return (int(value.split(':')[0])+1)*60.0
+    return _minute_seconds(value)
+
+
 def reconcile_official_box(game_id, archive_box, official_box):
     """Keep verified archival player-games, append only genuinely missing IDs.
 
@@ -138,7 +151,7 @@ def reconcile_official_box(game_id, archive_box, official_box):
         official_jersey = str(other.get('jersey_num') or '').strip()
         if jersey and official_jersey and jersey.lstrip('0') != official_jersey.lstrip('0'):
             raise ValueError('SUPPLEMENT_ARCHIVE_BOXSCORE_CONFLICT:JERSEY')
-        if abs(_minute_seconds(row.get('minutes')) - _minute_seconds(other.get('minutes'))) > 0.02:
+        if abs(archive_minute_seconds(row.get('minutes')) - _minute_seconds(other.get('minutes'))) > 0.02:
             raise ValueError('SUPPLEMENT_ARCHIVE_BOXSCORE_CONFLICT:MINUTES')
         for field in BOX_NUMERIC_FIELDS:
             a, b = _numeric(row.get(field)), _numeric(other.get(field))
