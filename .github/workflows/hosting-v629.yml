@@ -84,7 +84,7 @@ jobs:
       - name: Check comparison, player card, Today and planner with fixture and real public data
         run: |
           python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-fixture --mode fixture
-          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-actual --mode actual
+          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-actual --mode actual --clock wall
       - uses: actions/upload-artifact@v4
         if: always()
         with:

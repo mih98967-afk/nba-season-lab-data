@@ -4,8 +4,9 @@
 This script neither contacts Firebase nor writes an owner account. Every public
 data request is served from the selected local snapshot. Fixture mode generates
 explicitly synthetic data and proves UI behavior only. Actual mode uses the
-canonical generated feeds, with the browser clock fixed at issuance + 60 s;
-the release builder separately checks real wall-clock data freshness.
+canonical generated feeds. The default replay clock follows the source
+timestamps; --clock wall samples the current UTC time at test start and holds
+it fixed for deterministic UI assertions. Neither mode contacts live Hosting.
 """
 from __future__ import annotations
 
@@ -158,8 +159,12 @@ def main():
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["fixture", "actual"], required=True)
+    parser.add_argument("--clock", choices=["replay", "wall"], default="replay",
+                        help="For actual data, use a replay clock or the real UTC test-start clock")
     parser.add_argument("--browser-executable", type=Path, help="Optional normally installed Chromium; no security flags are changed")
     args = parser.parse_args()
+    if args.mode == "fixture" and args.clock == "wall":
+        parser.error("--clock wall requires --mode actual")
     site, data_root, output = args.site_dir.resolve(), args.data_root.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     report = {"schema": "nba_hosting_browser_qa_v1", "status": "FAIL", "mode": args.mode, "owner_profile": "synthetic local guest only",
@@ -170,12 +175,24 @@ def main():
         base = json.loads((site / "data/base.json").read_text())
         if args.mode == "fixture":
             data, tick = make_fixture(base)
+            payloads = {name: encoded(value) for name, value in data.items()}
+            clock_purpose = "Synthetic fixture clock"
         else:
-            data = {name: json.loads((data_root / name).read_text()) for name in DATA_NAMES}
-            tick = max(parse_time(data[DATA_NAMES[0]]["issued_at_utc"]),
-                       parse_time(data[DATA_NAMES[1]]["as_of_utc"]),
-                       parse_time(data[DATA_NAMES[2]]["updated_at_utc"]),
-                       parse_time(data[DATA_NAMES[3]]["updated_at_utc"])) + timedelta(seconds=60)
+            # Parse and serve the exact same immutable bytes that are hashed
+            # in the report; do not reserialize actual production snapshots.
+            payloads = {name: (data_root / name).read_bytes() for name in DATA_NAMES}
+            data = {name: json.loads(raw) for name, raw in payloads.items()}
+            source_times = [parse_time(data[DATA_NAMES[0]]["issued_at_utc"]),
+                            parse_time(data[DATA_NAMES[1]]["as_of_utc"]),
+                            parse_time(data[DATA_NAMES[2]]["updated_at_utc"]),
+                            parse_time(data[DATA_NAMES[3]]["updated_at_utc"])]
+            if args.clock == "wall":
+                tick = datetime.now(UTC)
+                assert max(source_times) <= tick, "PUBLIC_SNAPSHOT_FROM_FUTURE"
+                clock_purpose = "Real UTC wall clock at QA start; fixed for deterministic browser assertions (local replay, not live Hosting)"
+            else:
+                tick = max(source_times) + timedelta(seconds=60)
+                clock_purpose = "UI replay at latest source timestamp + 60 seconds; real freshness is a separate release gate"
         forecast, difficulty, schedule, live = (data[name] for name in DATA_NAMES)
         assert forecast["schema_version"] == 1 and forecast["kind"] == "nba_per_game_model_forecasts"
         assert forecast["status"] == "ready" and forecast["model_policy"]["site_default"] is True
@@ -193,9 +210,9 @@ def main():
         # verification clock; the release builder checks it independently.
         assert difficulty_snapshot_is_fresh(difficulty["as_of_utc"], tick, args.mode == "actual"), "DIFFICULTY_SNAPSHOT_NOT_FRESH"
         state = guest_state(base, forecast, tick)
-        payloads = {name: encoded(value) for name, value in data.items()}
-        report.update({"clock_utc": stamp(tick), "clock_purpose": "UI replay at issuance + 60 seconds; real freshness is a separate release gate",
-                       "data_sha256": {name: hashlib.sha256((data_root / name).read_bytes() if args.mode == "actual" else payloads[name]).hexdigest() for name in DATA_NAMES},
+        report.update({"clock_utc": stamp(tick), "clock_mode": args.clock if args.mode == "actual" else "fixture",
+                       "clock_purpose": clock_purpose,
+                       "data_sha256": {name: hashlib.sha256(payloads[name]).hexdigest() for name in DATA_NAMES},
                        "source_sha256": {name: hashlib.sha256((site / name).read_bytes()).hexdigest() for name in ["index.html", "styles.css", "app.js", "forecast_runtime.js", "schedule_difficulty.js", "forecast_styles.css"]},
                        "forecast_rows": len(forecast["rows"]), "schedule_games": len(schedule["games"]),
                        "position_ratings": sum(len(row) for row in difficulty["opponents"].values()),
