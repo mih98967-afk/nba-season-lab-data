@@ -14,7 +14,7 @@ from pathlib import Path
 from derive_current_supplement import STAT
 from src.espn_adapter import club, pair, number
 from src.official_nba_gameday_status_research import utc
-from supplement_reconciliation import reconcile_official_box, reconcile_official_inactive, _minute_seconds
+from supplement_reconciliation import reconcile_official_box, reconcile_official_inactive, archive_minute_seconds
 
 class _Next(HTMLParser):
     def __init__(self):
@@ -132,8 +132,8 @@ def archive_gap_reasons(row,game_box):
     mins=[]
     for i,side in enumerate(('home','away')):
         rows=[r for r in game_box if r['team_id']==row[side+'_team_id'] and r['team_tricode']==row[side+'_team_abbreviation']]
-        played=[r for r in rows if _minute_seconds(r['minutes'])>0]
-        m=sum(_minute_seconds(r['minutes']) for r in played)
+        played=[r for r in rows if archive_minute_seconds(r['minutes'])>0]
+        m=sum(archive_minute_seconds(r['minutes']) for r in played)
         p=sum(float(r['points']) for r in played)
         mins.append(m)
         if len(played)<5 or not math.isfinite(p) or abs(p-scores[i])>.01:reasons.append(side.upper()+'_INCOMPLETE_PLAYER_POINTS')

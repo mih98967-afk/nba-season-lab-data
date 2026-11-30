@@ -70,6 +70,17 @@ class TestPublicFinal(unittest.TestCase):
         html='<script id="__NEXT_DATA__">'+json.dumps({'props':{'pageProps':{'game':self.p,'other':{'gameId':self.p['gameId']}}}})+'</script>'
         self.assertEqual(extract_page(html.encode()),self.p)
         with self.assertRaises(ValueError):extract_page((html+html).encode())
+    def test_observed_sdv_sixty_second_boundary_preserved(self):
+        br,ir,sr=self.normal()
+        archive=copy.deepcopy(br)
+        archive[0]['minutes']='47:60'
+        self.assertEqual(archive_gap_reasons(self.old,archive),[])
+        self.assertEqual(reconcile_page(self.match['id'],archive,ir,br,ir)[:2],([],[]))
+        self.assertEqual(archive[0]['minutes'],'47:60')
+        archive[0]['minutes']='47:61'
+        with self.assertRaises(ValueError):archive_gap_reasons(self.old,archive)
+        self.p['homeTeam']['players'][0]['statistics']['minutes']='47:60'
+        with self.assertRaises(ValueError):self.normal()
     def test_unknown_comment_not_inferred_DNP(self):
         self.p['homeTeam']['players'][5]['comment']=''
         br,ir,sr=self.normal()
