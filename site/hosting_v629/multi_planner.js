@@ -34,11 +34,12 @@
      const at=d.getTime()-3*HOUR;
      if(at>start+DAY&&at<end-DAY)moments.add(at);
    }
-   for(let week=1;week<=4;week++){
-     const at=mondayStart(start)+week*7*DAY+15*HOUR;
-     if(at>start+DAY&&at<end-DAY)moments.add(at);
-   }
-   return [...moments].sort((a,b)=>a-b).slice(0,10);
+   // Preserve all primary weekly resets inside the horizon, including today.
+   const resets=[];
+   for(let at=mondayStart(start-15*HOUR)+7*DAY+15*HOUR;at<end;at+=7*DAY)
+     if(at>start)resets.push(at);
+   const mandatory=new Set([start,...resets]);
+   return [...mandatory,...[...moments].filter(at=>!mandatory.has(at)).sort((a,b)=>a-b).slice(0,Math.max(0,10-mandatory.size))].sort((a,b)=>a-b);
  }
  function plan(options){
    const o=options||{};
@@ -117,8 +118,9 @@
      const children=[];
      for(let k=parent.lastTimeIndex;k<moments.length;k++){
        const stamp=moments[k],week=weekKey(stamp);
-       // Two competing quota windows: never prune using only Mon 15:00.
-       // The final read-only transfer guard validates both hypotheses.
+       // Primary Mon 15:00 cap: prune definitely exhausted weeks before beam selection.
+       // The final guard still checks uncertain history, prices and locks.
+       if((parent.weekCounts[week]||0)>=3)continue;
        for(const out of parent.roster){
          const root=parent.origins.get(out);
          if(!attention.has(root))continue;
@@ -221,22 +223,17 @@
    const withWeeks=routes.map(route=>{
      const weeks=[];
      for(let t=whenEpoch;t<end;){
-       // Split gains at BOTH possible reset instants. From Monday 00 to
-       // Monday 15, primary and alternate keys point to DIFFERENT weeks.
+       // Half-open primary Sports.ru gameweek: Monday 15:00 MSK.
        const end15=mondayStart(t-15*HOUR)+7*DAY+15*HOUR;
-       const end00=mondayStart(t)+7*DAY;
-       const b=Math.min(end,end00,end15);
+       const b=Math.min(end,end15);
        if(b<=t)throw Error('Немонотонная московская неделя');
        const prev=project(existingDraft,t,b);
        const current=project([...existingDraft,...route.moves],t,b);
        const key15=weekKey(t);
-       const key00=weekKey(t+15*HOUR);
        const used15=route.usedByWeek?.[key15];
-       const used00=route.alternateQuotaWeeks?.[key00];
-       weeks.push({week:key15,weekIf00:key00,startEpoch:t,endEpoch:b,
+       weeks.push({week:key15,startEpoch:t,endEpoch:b,
          gain:finite(prev)&&finite(current)?current-prev:null,
          used:finite(used15)?used15:null,
-         usedIf00:finite(used00)?used00:null,
          quotaResetVerified:route.quotaResetVerified===true});
        t=b;
      }
@@ -268,7 +265,7 @@
      tested,eligible,routes:withWeeks,
      coverage:covered.reason,kind:'bounded_scenario_not_validated',
      quotaResetVerified:false,
-     disclaimer:'Два недельных счётчика — гипотезы сброса Пн 15:00 и Пн 00:00 МСК, а не две доступные квоты. Планы ограничены выбранными моментами и кандидатами. Сравнение сейчас/позже использует одинаковые гипотетические будущие цены и текущий прогноз, а не доказанную выгоду. Участие и разблокировка не гарантированы. Перед ходом проверьте реальный лимит Sports.ru. Резерв FP за ход — эвристика, не штраф Sports.ru.'};
+     disclaimer:'Игровая неделя: Пн 15:00 МСК; фактический остаток замен необходимо сверить на Sports.ru. Планы ограничены выбранными моментами и кандидатами. Сравнение сейчас/позже использует одинаковые гипотетические будущие цены и текущий прогноз, а не доказанную выгоду. Участие и разблокировка не гарантированы. Перед ходом проверьте реальный лимит Sports.ru. Резерв FP за ход — эвристика, не штраф Sports.ru.'};
  }
  return {plan,decisionMoments,mondayStart,weekKey};
 });
