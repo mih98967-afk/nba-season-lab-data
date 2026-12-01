@@ -2,15 +2,15 @@
   "schema_version": 1,
   "status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-01T09:34:48Z",
+  "updated_at_utc": "2026-12-01T10:40:20Z",
   "prediction_target": "player_positive_minutes_with_verified_explicit_DNP_if_available",
   "reference_population": "first_issued_prelock_predictions_with_completed_checked_NBA_games",
   "total_issued_predictions": 6241,
-  "finished_checked": 5816,
-  "verified_postgame_results": 4640,
-  "unknown_postgame_results": 1176,
-  "future_or_not_checked": 425,
-  "distinct_finished_ET_dates": 30,
+  "finished_checked": 6005,
+  "verified_postgame_results": 4786,
+  "unknown_postgame_results": 1219,
+  "future_or_not_checked": 236,
+  "distinct_finished_ET_dates": 31,
   "by_first_observed_official_status": {
     "available": {
       "finished_checked": 9,
@@ -22,10 +22,10 @@
       "outcome_UNKNOWN": 6
     },
     "no_observed_official_status": {
-      "finished_checked": 5535,
-      "verified_played": 4037,
-      "explicit_DNP": 531,
-      "outcome_UNKNOWN": 967
+      "finished_checked": 5724,
+      "verified_played": 4164,
+      "explicit_DNP": 550,
+      "outcome_UNKNOWN": 1010
     },
     "out": {
       "finished_checked": 189,
@@ -1304,6 +1304,48 @@
       "outcome_UNKNOWN": 8,
       "verified_played": 16,
       "explicit_DNP": 2
+    },
+    "espn_401910061": {
+      "finished_checked": 28,
+      "verified_played": 18,
+      "outcome_UNKNOWN": 7,
+      "explicit_DNP": 3
+    },
+    "espn_401910062": {
+      "finished_checked": 27,
+      "verified_played": 17,
+      "outcome_UNKNOWN": 9,
+      "explicit_DNP": 1
+    },
+    "espn_401910063": {
+      "finished_checked": 26,
+      "verified_played": 15,
+      "outcome_UNKNOWN": 7,
+      "explicit_DNP": 4
+    },
+    "espn_401910064": {
+      "finished_checked": 29,
+      "verified_played": 19,
+      "explicit_DNP": 8,
+      "outcome_UNKNOWN": 2
+    },
+    "espn_401910065": {
+      "finished_checked": 28,
+      "verified_played": 23,
+      "explicit_DNP": 1,
+      "outcome_UNKNOWN": 4
+    },
+    "espn_401910066": {
+      "finished_checked": 25,
+      "outcome_UNKNOWN": 6,
+      "verified_played": 18,
+      "explicit_DNP": 1
+    },
+    "espn_401910067": {
+      "finished_checked": 26,
+      "verified_played": 17,
+      "outcome_UNKNOWN": 8,
+      "explicit_DNP": 1
     }
   },
   "out_status_missing_review_queue": [
@@ -3650,37 +3692,37 @@
   ],
   "official_OUT_unknown_review_priority_count": 180,
   "selected_verified_only": {
-    "n": 4640,
-    "verified": 4640,
+    "n": 4786,
+    "verified": 4786,
     "missing": 0,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.103866,
-          0.103866
+          0.104154,
+          0.104154
         ],
         "candidate_range": [
-          0.083286,
-          0.083286
+          0.083787,
+          0.083787
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.02058,
-          0.02058
+          0.020366,
+          0.020366
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.362704,
-          0.362704
+          0.363447,
+          0.363447
         ],
         "candidate_range": [
-          0.283346,
-          0.283346
+          0.284934,
+          0.284934
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.079357,
-          0.079357
+          0.078513,
+          0.078513
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
@@ -3689,37 +3731,37 @@
     "not_a_population_estimate": true
   },
   "all_finished_with_unknown_binary_sensitivity": {
-    "n": 5816,
-    "verified": 4640,
-    "missing": 1176,
+    "n": 6005,
+    "verified": 4786,
+    "missing": 1219,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.086099,
-          0.237274
+          0.086248,
+          0.238097
         ],
         "candidate_range": [
-          0.071536,
-          0.2189
+          0.071933,
+          0.219888
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.006631,
-          0.026307
+          0.006182,
+          0.026341
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.316648,
-          0.708387
+          0.317013,
+          0.710642
         ],
         "candidate_range": [
-          0.256592,
-          0.657716
+          0.257783,
+          0.661438
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.013984,
-          0.096743
+          0.011736,
+          0.096699
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
@@ -3728,37 +3770,37 @@
     "not_a_population_estimate": true
   },
   "high_confidence_ESPN_ID_subset_binary_sensitivity": {
-    "n": 5342,
-    "verified": 4566,
-    "missing": 776,
+    "n": 5525,
+    "verified": 4712,
+    "missing": 813,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.087303,
-          0.196384
+          0.087502,
+          0.19805
         ],
         "candidate_range": [
-          0.072633,
-          0.178285
+          0.073082,
+          0.18014
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.006034,
-          0.026735
+          0.005581,
+          0.02675
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.319817,
-          0.603309
+          0.320313,
+          0.607713
         ],
         "candidate_range": [
-          0.257945,
-          0.554201
+          0.259305,
+          0.560222
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.011712,
-          0.099267
+          0.009387,
+          0.099112
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
