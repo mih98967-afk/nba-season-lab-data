@@ -2301,6 +2301,31 @@ function cupPreviewSearchV629(o){
   routes:result.routes.map(r=>({kind:r.kind,moves:r.moves,gain:r.gain,net:r.net,cash:r.cash,
    deltaCovered:cupPreviewDeltaCoveredV629(r.moves,spec,players)}))};
 }
+/* Presentation only: use exactly the existing route values and ranking.
+ * KEEP is the common baseline, not a competing card at the end of the list.
+ * Assigned-only numbers are explicitly not a full-period total or bound.
+ */
+function renderCupPreviewResultV629(p,players,{dateText,round,esc,modelFresh}){
+ const exact=p.spec.mode==='safe',res=p.result;
+ const num=n=>Number.isFinite(n)?round(n,1):'н/д';
+ const fmt=n=>Number.isFinite(n)?(n>0?'+':'')+num(n)+' FP':'н/д';
+ const kinds={now:'Заменить сейчас',later:'Заменить позже',same_slot_chain:'Цепочка в одном слоте',multi_slot:'Несколько слотов'};
+ const routes=res.routes.filter(r=>r.kind!=='keep');
+ const keep=res.routes.find(r=>r.kind==='keep');
+ const routeHtml=routes.map(r=>{
+  const n=r.moves.length,per=n&&Number.isFinite(r.gain)?fmt(r.gain/n):'н/д';
+  return '<article class="cup-route-card" data-cup-route="'+esc(r.kind)+'"><div class="cup-route-head"><span>'+esc(kinds[r.kind]||'Сценарий')+'</span><strong>'+fmt(r.gain)+'</strong></div>'+
+   '<div class="cup-route-steps">'+r.moves.map((m,i)=>'<div class="cup-route-step"><span>'+ (i+1)+'. '+esc(players[m.out]?.name||m.out)+' → <b>'+esc(players[m.in_]?.name||m.in_)+'</b></span><small>'+esc(dateText(m.epoch))+' МСК</small></div>').join('')+'</div>'+
+   '<div class="cup-route-metrics"><span>После резерва <b>'+fmt(r.net)+'</b></span><span>На ход <b>'+per+'</b></span><span>Касса <b>'+ (Number.isFinite(r.cash)?round(r.cash):'н/д')+'</b></span></div>'+
+   (!exact?'<p class="cup-route-coverage">'+(r.deltaCovered?'Неназначенные игры не входят в сравниваемую разницу.':'Разница может измениться после назначения игр.')+'</p>':'')+'</article>';
+ }).join('');
+ return '<div class="cup-preview-results" data-cup-preview-result="'+esc(p.spec.mode)+'"><div class="cup-result-title"><b>'+(exact?'Сравнение в известном окне':'Сравнение по назначенным матчам')+'</b><span>'+esc(dateText(p.spec.start))+' — '+esc(dateText(p.spec.end))+' МСК · конец не включён</span></div>'+
+  (!exact?'<div class="cup-result-caveat">Только назначенные матчи: не итог периода и не нижняя граница.</div>':'')+
+  '<div class="cup-keep" data-cup-route="keep"><div><b>KEEP: оставить состав</b><span>База сравнения · без новых замен</span></div><strong>'+num(res.baseline)+' FP</strong></div>'+
+  (routes.length?'<div class="cup-routes-label">Сценарии замен · разница относительно KEEP</div><div class="cup-route-grid">'+routeHtml+'</div>':'<p class="small">В этом поиске нет сопоставимых сценариев новых замен.</p>')+
+  '<details class="cup-preview-method"><summary>Источники и ограничения · проверено '+(Number.isFinite(res.tested)?res.tested:'н/д')+' вариантов</summary><p class="small">'+(modelFresh?'Свежий матчевый срез доступен; отдельные игры могут использовать резервные оценки.':'Свежий матчевый срез недоступен. Числа при наличии рассчитаны резервным методом; точность отличается и не подтверждена.')+'</p><p class="small">Порядок сценариев учитывает условный резерв FP за каждый ход, не штраф Sports.ru. Ограниченный поиск, не доказанный оптимум. Цены и разблокировки сверить на Sports.ru. Предпросмотр не записывает журнал, черновик или состав.</p></details>'+
+  '<p class="cup-preview-note">'+(modelFresh?'Свежий срез · возможен резерв':'Резервные оценки · точность не подтверждена')+' · не доказанный оптимум · без записи состава</p></div>';
+}
 function cupPreviewPanelV629(when,readiness){
  const usable=readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady;
  const safe=usable?cupPreviewSpecV629(when,UI.multiDays,'safe'):null;
@@ -2310,24 +2335,14 @@ function cupPreviewPanelV629(when,readiness){
   p.focus===UI.multiFocus&&p.maxMoves===UI.multiMoves&&p.penalty===UI.multiPenalty&&
   Number.isFinite(p.at)&&now()-p.at>=0&&now()-p.at<=30*60000&&p.spec.start>=now()-60000&&
   p.spec.start===when;
- const fmt=n=>Number.isFinite(n)?(n>=0?'+':'')+round(n,1)+' FP':'н/д';
  let html='';
- if(fresh&&p.result?.ready){
-  const exact=p.spec.mode==='safe';
-  html='<div class="info '+(exact?'':'warning')+'" data-cup-preview-result="'+p.spec.mode+'"><b>'+
-   (exact?'Расчёт в полностью известном коротком окне':'Предварительный расчёт только по назначенным матчам')+
-   '</b><p class="small">Окно '+dateText(p.spec.start)+' — '+dateText(p.spec.end)+' МСК (конец не включён). KEEP: '+round(p.result.baseline,1)+' FP'+
-   (exact?'':' по назначенным играм, не итог периода и не нижняя граница')+'. Проверено вариантов: '+p.result.tested+'.</p><p class="small">'+(window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok?'Свежий матчевый срез доступен; для отдельных игр возможны резервные оценки.':'Свежий матчевый срез недоступен. Числа при наличии рассчитаны резервным методом; точность отличается и не подтверждена.')+'</p>'+
-   p.result.routes.map(r=>'<div class="multi-route" data-cup-route="'+esc(r.kind)+'"><b>'+esc(({keep:'KEEP · без замен',now:'NOW · заменить сейчас',later:'LATER · заменить позже',same_slot_chain:'Цепочка в одном слоте',multi_slot:'Несколько слотов'})[r.kind]||'Сценарий')+
-    '</b> <strong>'+fmt(r.gain)+'</strong><div class="small">После резерва: '+fmt(r.net)+' · касса '+round(r.cash)+
-    (r.deltaCovered?' · неназначенные игры не меняют состав сравниваемых событий Δ':' · Δ может измениться после назначения игр')+'</div>'+
-    r.moves.map(m=>'<div class="small">'+esc(P[m.out]?.name||m.out)+' → '+esc(P[m.in_]?.name||m.in_)+' · '+dateText(m.epoch)+' МСК</div>').join('')+
-    '</div>').join('')+'<p class="small">Ограниченный поиск, не доказанный оптимум. Цены и разблокировки сверить на Sports.ru. Предпросмотр не записывает журнал, черновик или состав.</p></div>';
- }else if(fresh&&p.result&&!p.result.ready)html='<div class="info warning">'+esc(p.result.reason||'Нет сопоставимого прогноза')+'</div>';
- return '<section class="card" data-cup-preview-panel><h3>Планирование при неполном календаре NBA Cup</h3>'+
-  '<p class="small">У '+assigned.unresolvedTeams.length+' клубов ещё по одной игре без точного времени. Можно сравнить полностью известное окно либо предварительно весь горизонт по назначенным матчам.</p><div class="toolbar">'+
-  (safe?'<button class="primary" data-action="cup-preview-safe">До '+dateText(safe.end)+' МСК · известное окно</button>':'')+
-  '<button class="button" data-action="cup-preview-assigned">Сравнить '+UI.multiDays+' дн. по назначенным играм</button></div>'+html+'</section>';
+ if(fresh&&p.result?.ready)html=renderCupPreviewResultV629(p,P,{dateText,round,esc,modelFresh:!!window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok});
+ else if(fresh&&p.result&&!p.result.ready)html='<div class="info warning">'+esc(p.result.reason||'Нет сопоставимого прогноза')+'</div>';
+ const active=fresh&&p.result?.ready?p.spec.mode:null;
+ return '<section class="cup-preview-panel" data-cup-preview-panel><h3>Планирование при неполном календаре NBA Cup</h3>'+
+  '<p class="small">У '+assigned.unresolvedTeams.length+' клубов ещё по одной неназначенной игре. Выберите окно сравнения.</p><div class="cup-preview-controls">'+
+  (safe?'<button class="'+(active==='assigned'?'button':'primary')+'" data-action="cup-preview-safe" aria-pressed="'+(active==='safe')+'">Известное окно <span>до '+dateText(safe.end)+' МСК</span></button>':'')+
+  '<button class="'+(active==='assigned'?'primary':'button')+'" data-action="cup-preview-assigned" aria-pressed="'+(active==='assigned')+'">'+UI.multiDays+' дн. <span>по назначенным играм</span></button></div>'+html+'</section>';
 }
 function calculateCupPreviewV629(mode){
  const raw=document.getElementById('multi-when')?.value;
@@ -2405,7 +2420,7 @@ function multiPanel(){
   <p>Сравним сохранение состава, замену сейчас, ожидание и цепочки. Сначала посмотрите результат; настройка модели и прочие расчёты доступны по запросу.</p>
   ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Планирование доступно в двух режимах ниже.</b> Полный прогноз на этот горизонт пока неизвестен из-за NBA Cup.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
   <div class="formgrid"><label>На какой срок смотрим<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
-  <div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>${cupPreviewReady?'Полный горизонт · пока неполный календарь':'Сравнить варианты'}</button></div></div>
+  ${cupPreviewReady?'':`<div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>Сравнить варианты</button></div>`}</div>
   <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть параметры поиска':'Уточнить поиск'}</button></div>
   ${UI.multiOptions?`<div class="formgrid"><label>Какие слоты учитывать<select id="multi-focus">${choices}</select></label>
    <label>Максимум новых замен<select id="multi-moves">${[1,2,3,4].map(v=>`<option value="${v}" ${UI.multiMoves===v?'selected':''}>${v}</option>`).join('')}</select></label>

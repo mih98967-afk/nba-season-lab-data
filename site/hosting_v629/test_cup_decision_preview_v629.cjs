@@ -55,3 +55,32 @@ const long=context.cupPreviewSearchV629({...args,spec:assigned});
 assert(long.ready&&long.routes.some(r=>r.moves.some(m=>m.in_==='x')&&!r.deltaCovered));
 assert.equal(JSON.stringify({pp,roster,events}),sourceState);
 console.log('PASS certified Cup preview cutoff, real optimizer/guard, uncertainty lock guard, negative subtotal, read-only route isolation');
+
+const htmlEscape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const renderOpts={dateText:n=>new Date(n).toISOString(),round:(n,d=0)=>Number(n.toFixed(d)),esc:htmlEscape,modelFresh:false};
+const model={spec:assigned,result:{ready:true,baseline:-5,tested:7,routes:[
+ {kind:'now',gain:16,net:8,cash:100,moves:[other,{...other,epoch:start+DAY}],deltaCovered:false},
+ {kind:'later',gain:-2,net:-6,cash:95,moves:[move],deltaCovered:true},
+ {kind:'keep',gain:0,net:0,cash:90,moves:[],deltaCovered:true}
+]}};
+const snapshot=JSON.stringify(model);
+const display=context.renderCupPreviewResultV629(model,{a:{name:'<unsafe>'},b:{name:'B'},c:{name:'C'}},renderOpts);
+assert.equal(JSON.stringify(model),snapshot);
+assert.equal((display.match(/data-cup-route="keep"/g)||[]).length,1);
+assert(display.indexOf('KEEP: оставить состав')<display.indexOf('Заменить сейчас'));
+assert.match(display,/-5 FP/);
+assert.match(display,/\+16 FP/);
+assert.match(display,/На ход <b>\+8 FP/);
+assert.match(display,/-2 FP/);
+assert.match(display,/не итог периода и не нижняя граница/);
+assert.match(display,/Разница может измениться/);
+assert.match(display,/Неназначенные игры не входят/);
+assert.match(display,/Резервные оценки/);
+assert.match(display,/&lt;unsafe&gt;/);
+assert.doesNotMatch(display,/<unsafe>|data-multi-apply|data-journal-freeze|NaN|undefined/);
+const safeDisplay=context.renderCupPreviewResultV629({...model,spec:safe},{}, {...renderOpts,modelFresh:true});
+assert.doesNotMatch(safeDisplay,/не итог периода|Разница может измениться/);
+assert.match(safeDisplay,/Свежий срез/);
+const keepOnly=context.renderCupPreviewResultV629({...model,result:{...model.result,routes:[model.result.routes[2]]}},{},renderOpts);
+assert.match(keepOnly,/нет сопоставимых сценариев/);
+console.log('PASS compact Cup presentation, shared KEEP baseline, signed per-move gain, reserve, uncertainty, no state mutation');
