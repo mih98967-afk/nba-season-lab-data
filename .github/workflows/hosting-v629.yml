@@ -41,14 +41,27 @@ jobs:
           from pathlib import Path
           import hashlib
           old=Path('site/hosting_v628'); new=Path('site/hosting_v629')
-          # Only presentation and calendar freshness checks may change.
-          # Immutable: production prediction/transfer/credit engines.
+          # Immutable by default. The only reviewed candidate exceptions are the
+          # three exact before/after Git blobs in PR #209 (Mon 15 MSK calendar).
+          # Do not allow arbitrary edits to these engines or change frozen weights.
+          # An owner review of this PR is still required before merge / deployment.
+          exact_calendar_pairs = {
+              'chain_planner.js': ('eb340f05cae55bab3c446d54e5e26e17fc78d0f6', '580ac600896943392ec807431b47fd09c995f9fd'),
+              'multi_planner.js': ('1139f6950be9901212b0cf6980982d35ea20f7dd', 'a08fb856909a27cbe16f368993dded2852309591'),
+              'transfer_guard.js': ('a872a2aeff317465282719199ae77c914e57da25', '86f62c0dce4dcc1439ff2f5889c621e83277cd33'),
+          }
+          def git_blob_id(content):
+              return hashlib.sha1(b'blob '+str(len(content)).encode('ascii')+b'\0'+content).hexdigest()
           for f in ('forecast_runtime.js','multi_planner.js','chain_planner.js',
                     'transfer_guard.js','schedule_difficulty.js','decision_breakdown.js',
                     'decision_journal.js','price_evidence.js','sports_reconciliation.js',
                     'score_audit.js','official_status.js','budget_package.js'):
-              assert hashlib.sha256((old/f).read_bytes()).digest()==hashlib.sha256((new/f).read_bytes()).digest(),f
-          print('PASS computational engines immutable vs owner-published v6.28')
+              previous, candidate = (old/f).read_bytes(), (new/f).read_bytes()
+              if f in exact_calendar_pairs:
+                  assert (git_blob_id(previous),git_blob_id(candidate)) == exact_calendar_pairs[f], f
+              else:
+                  assert hashlib.sha256(previous).digest()==hashlib.sha256(candidate).digest(), f
+          print('PASS immutable engines and exact PR209 calendar blob pairs vs v6.28')
           PY
       - name: Full JavaScript regressions and static source integrity
         run: |
