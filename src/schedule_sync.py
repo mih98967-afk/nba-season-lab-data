@@ -34,6 +34,13 @@ def moscow_week(utc):
     local=value.astimezone(MSK).date()
     return (local-dt.timedelta(days=local.weekday())).isoformat()
 
+def fantasy_moscow_week(utc):
+    """Sports.ru gameweek starts Monday 15:00 MSK, half-open [start, end)."""
+    value=dt.datetime.fromisoformat(utc.replace("Z","+00:00"))
+    if value.utcoffset()!=dt.timedelta(0):raise ValueError("Expected UTC game time")
+    shifted=(value.astimezone(MSK)-dt.timedelta(hours=15)).date()
+    return (shifted-dt.timedelta(days=shifted.weekday())).isoformat()
+
 def parse_events(payload):
     if not isinstance(payload.get("events"),list):raise ValueError("Missing ESPN events")
     out=[]
@@ -65,7 +72,7 @@ def parse_events(payload):
                     "home":clubs["home"],"away":clubs["away"],"status":status,
                     "source":"ESPN public scoreboard","url":ESPN+"?dates="+east.strftime("%Y%m%d"),
                     "msk_date":start.astimezone(MSK).date().isoformat(),
-                    "msk_week":moscow_week(iso),"et_date":east.isoformat()})
+                    "msk_week":moscow_week(iso),"fantasy_week_msk":fantasy_moscow_week(iso),"et_date":east.isoformat()})
     return out
 
 def segments(first=FIRST,last=LAST,length=12):
@@ -113,7 +120,11 @@ def assemble(batches,now=None):
         "last_known_game_utc":active[-1]["utc"] if active else None,
         "utc_timestamps":all(g["utc"].endswith("Z") for g in games),
         "week_timezone":"Europe/Moscow","week_starts":"Monday 00:00 MSK",
-        "transfer_deadline":"Monday 15:00 MSK (not calendar week boundary)",
+        "msk_week_semantics":"legacy civil calendar week, not Sports.ru gameweek",
+        "fantasy_week_field":"fantasy_week_msk",
+        "fantasy_week_starts":"Monday 15:00 MSK",
+        "fantasy_week_interval":"half-open [start, end)",
+        "transfer_deadline":"Monday 15:00 MSK",
         "cup_window_requires_review":"2026-12-04..2026-12-10",
         "coverage":"Some NBA Cup games have unassigned opponents until group play ends"}
     if len(active)<1100 or len(counts)!=30 or min(counts.values())<70 or len(active)>1230:

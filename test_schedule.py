@@ -1,7 +1,7 @@
 """Deterministic offline tests for UTC/Moscow NBA calendar."""
 import datetime as dt
 import unittest
-from src.schedule_sync import UTC, TEAMS, assemble, moscow_week, parse_events, segments
+from src.schedule_sync import UTC, TEAMS, assemble, fantasy_moscow_week, moscow_week, parse_events, segments
 
 def event(i,stamp,home="BOS",away="NYK",season=2):
     return {"id":str(i),"date":stamp,"season":{"type":season},
@@ -17,6 +17,16 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(moscow_week("2026-10-26T11:59:00Z"),"2026-10-26")
         self.assertEqual(moscow_week("2026-10-26T12:00:00Z"),"2026-10-26")
         self.assertEqual(moscow_week("2027-03-14T22:30:00Z"),"2027-03-15")
+    def test_fantasy_week_half_open_and_dst(self):
+        for before,at,old,new in [
+            ("2026-10-26T11:59:59Z","2026-10-26T12:00:00Z","2026-10-19","2026-10-26"),
+            ("2026-11-30T11:59:59Z","2026-11-30T12:00:00Z","2026-11-23","2026-11-30"),
+            ("2027-03-15T11:59:59Z","2027-03-15T12:00:00Z","2027-03-08","2027-03-15"),
+        ]:
+            self.assertEqual(fantasy_moscow_week(before),old)
+            self.assertEqual(fantasy_moscow_week(at),new)
+            self.assertEqual(moscow_week(before),new)
+        with self.assertRaises(ValueError):fantasy_moscow_week("2026-11-30T15:00:00+03:00")
     def test_parse_season_and_zone_offsets(self):
         a=event(101,"2026-10-25T21:15:00Z")
         b=event(102,"2026-10-26T01:00:00-04:00")
@@ -25,6 +35,8 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(len(got),2)
         self.assertEqual(got[0]["msk_date"],"2026-10-26")
         self.assertEqual(got[1]["utc"],"2026-10-26T05:00:00Z")
+        self.assertEqual([g["msk_week"] for g in got],["2026-10-26"]*2)
+        self.assertEqual([g["fantasy_week_msk"] for g in got],["2026-10-19"]*2)
     def test_segments_no_missing_days(self):
         chunks=list(segments(length=12))
         self.assertEqual(chunks[0][0],dt.date(2026,10,20))
@@ -44,5 +56,11 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(len(result["games"]),1200)
         self.assertEqual(result["completeness"]["teams"],30)
         self.assertEqual(result["completeness"]["unassigned_or_unavailable_games"],30)
+        self.assertEqual(result["completeness"]["fantasy_week_field"],"fantasy_week_msk")
+        self.assertEqual(result["completeness"]["fantasy_week_starts"],"Monday 15:00 MSK")
+        self.assertEqual(result["completeness"]["week_starts"],"Monday 00:00 MSK")
+        for game in result["games"]:
+            self.assertEqual(game["fantasy_week_msk"],fantasy_moscow_week(game["utc"]))
+            self.assertEqual(game["msk_week"],moscow_week(game["utc"]))
 
 if __name__=="__main__":unittest.main()
