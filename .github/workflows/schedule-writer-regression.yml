@@ -2,6 +2,12 @@ name: NBA schedule writer regression
 on:
   push:
     branches: [fix/single-writer-schedule-20261025]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/schedule_sync.py'
+      - 'test_schedule.py'
+      - '.github/workflows/schedule-writer-regression.yml'
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
