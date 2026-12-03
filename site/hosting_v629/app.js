@@ -1048,17 +1048,17 @@ function todayPage(){
    :brief.state==='blocked'?'<button type="button" class="button" data-tabto="planner">Открыть планировщик</button>'
    :'<button type="button" class="button" data-tabto="overview">Моя команда</button>';
  const displayWindow=days=>complete?displayRosterSummaryV629(S.roster,tick,tick+days*86400000,valid.feedReady):{fp:null,games:null,partial:false};
- const fact=(s,days)=>`<section class="today-window" data-today-forecast-days="${days}" data-partial-calendar="${s.partial}"><div class="today-window-head"><b>${days} ${days===21?'день':'дней'}</b><span data-today-games>${s.games===null?'Матчи: н/д':s.games+' игроко-матчей'+(s.partial?' назначено':'')}</span></div><strong data-today-fp>${s.fp===null?'н/д':round(s.fp,1)+' FP'}</strong><p>${s.partial?'Только назначенные матчи. У '+s.missingPlayerSlots+' игроков остаётся неназначенная игра; итог за период неизвестен.':s.fp===null?'Нет проверенного прогноза':'Ожидаемые очки текущей десятки без новых замен'}${s.fp===null&&s.partial?' Для известных игр тоже нет полной оценки.':''}</p>${s.fp!==null?`<p class="small">${s.modelGames} модель · ${s.fallbackGames} резерв</p>`:''}</section>`;
+ const fact=(s,days)=>`<section class="today-window" data-today-forecast-days="${days}" data-partial-calendar="${s.partial}"><div class="today-window-head"><b>${days} ${days===21?'день':'дней'}</b><span data-today-games>${s.games===null?'Матчи: н/д':s.games+' игроко-матчей'+(s.partial?' назначено':'')}</span></div><strong data-today-fp>${s.fp===null?'н/д':round(s.fp,1)+' FP'}</strong><p>${s.partial?'Только назначенные матчи. У '+s.missingPlayerSlots+' игроков календарь неполный.':s.fp===null?'Нет проверенного прогноза':'Без замен'}${s.fp===null&&s.partial?' Для известных игр тоже нет полной оценки.':''}</p>${s.fp!==null?`<p class="small">${s.modelGames} модель · ${s.fallbackGames} резерв</p>`:''}</section>`;
  const reasons=brief.reasons.map((r,i)=>`<li><span aria-hidden="true">${i+1}</span><p>${esc(r)}</p></li>`).join(''); 
  const quickRoute=best&&verifiedExplanation&&['scenario','market'].includes(brief.state)?
   '<div class="today-quick-route" role="group" aria-label="Предлагаемый сценарий">'+
-  '<div class="today-quick-head"><span>Быстрый анализ · 7 дней · до 2 замен</span><strong>'+
+  '<div class="today-quick-head"><span>7 дней · до 2 замен</span><strong>'+
   (best.net>=0?'+':'')+round(best.net,1)+' FP</strong></div>'+
   (best.moves.length?best.moves.slice(0,2).map(m=>
    '<div class="today-quick-step"><b>'+esc(P[m.out]?.name||m.out)+' → '+
    esc(P[m.in_]?.name||m.in_)+'</b><span>'+dateText(m.epoch)+' МСК</span></div>').join(''):
-   '<b>KEEP: оставить десятку без новых замен</b>')+
-  '<div class="today-quick-foot">После условного резерва за ходы. Цены и участие требуют проверки.'+
+   '<b>Оставить состав</b>')+
+  '<div class="today-quick-foot">После резерва за замены. Цены и статусы нужно проверить.'+
   (planCoverage?.available&&planCoverage.fallback>0?
    ' В плане '+planCoverage.fallback+' из '+planCoverage.total+
    ' игроко-матчей рассчитаны резервной формулой, а не свежим матчевым прогнозом.':'')+
@@ -1093,24 +1093,24 @@ function todayPage(){
  const quota15=quota?.known?quota.used15:null;
  const quotaText=quota15===null?(S.rosterOrigin==='current_snapshot'?'н/д · нужна сверка остатка':'н/д · неизвестны часы замен'):Math.max(0,3-quota15)+'/3 осталось · Пн 15:00';
  const rows=topGames.map(g=>`<div class="today-game"><span><b>${esc(g.away)} @ ${esc(g.home)}</b><small>${esc(S.roster.filter(id=>P[id]?.team===g.home||P[id]?.team===g.away).map(id=>P[id]?.name).filter(Boolean).join(', '))}</small></span><time>${dateText(g.epoch)} МСК</time></div>`).join('');
- if(brief.state==='onboarding'||brief.state==='fix_roster')return `<header class="today-heading"><div><div class="eyebrow">Твой ежедневный обзор</div><h1>Нужна ли замена сегодня?</h1><p class="sub">Для начала внеси десятку с Sports.ru.</p></div></header><section class="card today-decision today-onboarding"><div class="today-kicker">ПЕРВЫЙ ШАГ</div><h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p><div class="today-actions">${primary}</div><p class="today-disclaimer">После этого будут доступны календарь, риски и сравнение вариантов. Сервис не делает трансферы сам.</p></section>`;
- return `<header class="today-heading"><div><div class="eyebrow">Твой ежедневный обзор</div><h1>Нужна ли замена сегодня?</h1><p class="sub">Сначала решение. Подробные расчёты — только если понадобятся.</p></div></header>
- <div class="today-main"><section class="card today-decision today-decision--${esc(brief.state)}"><div class="today-kicker">ЧТО ДЕЛАТЬ</div>
+ if(brief.state==='onboarding'||brief.state==='fix_roster')return `<header class="today-heading"><div><h1>Сегодня</h1></div></header><section class="card today-decision today-onboarding"><h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p><div class="today-actions">${primary}</div></section>`;
+ return `<header class="today-heading"><div><h1>Сегодня</h1></div></header>
+ <div class="today-main"><section class="card today-decision today-decision--${esc(brief.state)}">
  <h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p>
  ${quickRoute}
  ${best&&verifiedExplanation&&['scenario','market'].includes(brief.state)?decisionImpactV629(bestExplanation,best,tick):''}
- ${shortDays?`<section class="short-window-summary" aria-label="Проверенный короткий период"><div class="today-kicker">ДОСТУПНО БЕЗ ПОЛНОЙ НЕДЕЛИ</div>
+ ${shortDays?`<section class="short-window-summary" aria-label="Проверенный короткий период">
  <h3>Ближайшие ${shortDays*24} ч · до ${dateText(tick+shortDays*86400000)} МСК</h3>
  <div class="short-window-numbers"><span><b data-short-games>${shortCount===null?'н/д':shortCount}</b> игроко-матчей</span><span><b data-short-fp>${shortFP===null?'н/д':round(shortFP,1)+' FP'}</b> текущая десятка</span></div>
  ${shortSummary.coverage?`<p class="small" data-short-coverage>Покрытие: ${shortSummary.coverage.model} модель · ${shortSummary.coverage.fallback} резерв · ${shortSummary.coverage.unavailable} матчей н/д. ${shortFP===null?'Суммарные FP не подтверждены.':''}</p>`:''}
- <p class="small">Полный календарь только на этот короткий период. Это не прогноз на неделю и не совет о трансфере. ${esc(short.reason)}.</p>
+ <p class="small">Календарь полный только в этом окне. ${esc(short.reason)}.</p>
  ${nextLock?`<p class="small">Следующая блокировка: <b>${dateText(nextLock.lockAt)} МСК</b> · ${esc(nextLock.playerIds.map(id=>P[id]?.name||id).join(', '))}. Проверь Sports.ru.</p>`:''}
  <div class="toolbar">${shortWindowButtonV629(tick)}<button type="button" class="ghost" data-tabto="overview">Моя команда</button></div></section>`:''}
  <ol class="today-reasons">${reasons}</ol>
  <div class="today-actions">${primary}${secondary}</div>
- <p class="today-disclaimer">Сценарный совет не доказывает реальную выгоду. Трансферы выполняются только на Sports.ru.</p></section>
+ <p class="today-disclaimer">Трансферы — на Sports.ru.</p></section>
  <aside class="today-aside"><section class="card today-why"><h3>Надёжность данных</h3><div class="today-proof"><span>Статистика NBA</span><b>${valid.feedReady?'Проверена · '+Math.floor(valid.feedAgeHours)+' ч назад':'Не подтверждена'}</b></div><div class="today-proof"><span>Игры последнего ET дня</span><b>${(()=>{const n=marketNightStatus(tick);return n?n.confirmed+'/'+n.expected+' · '+(n.complete?'полный':'неполный'):'нет сверенного дня';})()}</b></div><div class="today-proof"><span>Свежесть прогноза</span><b>${esc(window.NBAForecastRuntime?.freshness(FORECAST_STORE,tick)?.ok?'Действует до '+dateText(FORECAST_STORE.until)+' МСК':'Нет свежего модельного среза')}</b></div><div class="today-proof"><span>Матчевая модель · 7 дней</span><b>${esc(coverageDescription)}</b></div><p class="small">Это покрытие точными матчевыми прогнозами, не показатель их точности. Резерв — численная оценка прежнего метода; н/д — оценки нет.</p><div class="today-proof"><span>Статусы NBA</span><b>${officialFeedReady?'Свежий отчёт':'Нет свежего отчёта'}</b></div><div class="today-proof"><span>Календарь · 7 дней</span><b>${short.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Календарь · 21 день</span><b>${long.ok?'Доступен':'Не подтверждён'}</b></div><div class="today-proof"><span>Модель FP</span><b>Точность решений не доказана</b></div><div class="today-proof"><span>Замены ${S.rosterOrigin==='current_snapshot'?'по отметке и журналу':'по журналу'}</span><b>${quotaText}</b></div><p>Рабочая граница Пн 15:00 МСК; фактический остаток сверить на Sports.ru.</p></section></aside></div>
- <details class="today-research-toggle"><summary>Зафиксировать решение для последующей проверки</summary>${evidencePanel}</details>
+ <details class="today-research-toggle"><summary>Журнал решений</summary>${evidencePanel}</details>
  <section class="today-section" aria-label="Короткий и длинный горизонт"><div class="today-section-title"><h2>Ближайшая неделя и три недели</h2><span>FP — очки в Fantasy NBA</span></div><div class="today-windows">${fact(displayWindow(7),7)}${fact(displayWindow(21),21)}</div><p class="today-footnote">Это модельные ожидания по текущему составу, а не очки, начисленные Sports.ru. Сложность соперников пока не оценена достоверно: число матчей не равно их качеству.</p></section>
  ${official.length?'<section class="card today-alerts" aria-label="Статусы перед матчем">'+
  '<div class="titledetail"><h2>Проверить участие</h2><button class="ghost" data-tabto="news">Все статусы</button></div>'+
@@ -1369,10 +1369,10 @@ function playerModal(id){const p=P[id];if(!p)return '';const tick=now(),recent=p
  ${futures[0]?'<div class="player-next-fixture"><span>Ближайшая известная игра</span><b>'+esc(futures[0].home===p.team?futures[0].away+' дома':'@ '+futures[0].home)+' · '+dateText(futures[0].epoch)+' МСК</b><small>Блокировка: '+dateText(futures[0].epoch-30*60000)+' МСК'+(tick>=futures[0].epoch-30*60000?' · уже наступила':'')+'</small></div>':'<p class="small">Ближайшая игра не подтверждена.</p>'}
  <div class="player-decision-actions" role="group" aria-label="Действия с игроком">${S.roster.includes(id)?`<button type="button" class="primary" data-player-intent="replace" data-intent-player="${esc(id)}">Подобрать замену</button>`:`<button type="button" class="primary" data-player-intent="players" data-intent-player="${esc(id)}">Похожие кандидаты</button>`}<button type="button" class="button" data-player-intent="calendar" data-intent-player="${esc(id)}">Ближайшие игры</button></div>
  ${playerModelPanel(p,futures)}
- <details class="player-modal-deep"><summary>Статистика, история и полный календарь</summary><div class="player-modal-deep-content"><h3>История fantasy за три сезона</h3>${p.history_identity_note?`<p class="info warning">${esc(p.history_identity_note)}</p>`:''}<div class="tablewrap"><table><thead><tr><th>Сезон</th><th>Клуб</th><th class="num">Игры</th><th class="num">Всего FP</th><th class="num">FP/матч</th><th>Поматчевые</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${h.season}</td><td>${esc(h.team)}</td><td class="num">${h.games}</td><td class="num">${round(h.total)}</td><td class="num">${h.fp_avg??'—'}</td><td>${h.log_valid?'<span class="pill good">полный ряд</span>':'<span class="pill warn">частично</span>'}</td></tr>`).join('')||'<tr><td colspan="6">История отсутствует</td></tr>'}</tbody></table></div>
+ <details class="player-modal-deep"><summary>Статистика и календарь</summary><div class="player-modal-deep-content"><h3>История fantasy за три сезона</h3>${p.history_identity_note?`<p class="info warning">${esc(p.history_identity_note)}</p>`:''}<div class="tablewrap"><table><thead><tr><th>Сезон</th><th>Клуб</th><th class="num">Игры</th><th class="num">Всего FP</th><th class="num">FP/матч</th><th>Поматчевые</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${h.season}</td><td>${esc(h.team)}</td><td class="num">${h.games}</td><td class="num">${round(h.total)}</td><td class="num">${h.fp_avg??'—'}</td><td>${h.log_valid?'<span class="pill good">полный ряд</span>':'<span class="pill warn">частично</span>'}</td></tr>`).join('')||'<tr><td colspan="6">История отсутствует</td></tr>'}</tbody></table></div>
  <h3 class="subheading">Текущий сезон · реальные матчи</h3>${recent.length?`<div class="tablewrap"><table><thead><tr><th>Дата МСК</th><th>Мин.</th><th class="num">PTS</th><th class="num">REB</th><th class="num">AST</th><th class="num">FP</th></tr></thead><tbody>${recent.slice(-10).reverse().map(r=>`<tr><td>${dateText(r.utc)}</td><td>${round(r.minutes,0)}</td><td class="num">${r.box?.pts??'—'}</td><td class="num">${r.box?.reb??'—'}</td><td class="num">${r.box?.ast??'—'}</td><td class="num"><b>${round(r.fp)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="info">В загруженной NBA-статистике ещё нет сыгранных матчей. Это не подтверждение отсутствия игр.</div>'}
  <h3 class="subheading">Ближайший календарь</h3>${futures.length?futures.map(g=>`<div class="lined">${dateText(g.epoch)} · <b>${g.home===p.team?g.away+' дома':'@'+g.home+' в гостях'}</b> · ${approx(learnedMean(p,g))} FP при выходе · вероятность участия (модель) ${round(probability(p,g)*100)}%</div>`).join(''):'<p>Пока нет загруженного расписания на следующие 14 дней.</p>'}
- </div></details><details class="player-modal-medical"><summary>Ручной медицинский сценарий</summary><div class="player-modal-medical-content"><h3 class="subheading">Медицинский сценарий</h3><div class="toolbar"><label>Ручной статус<select id="medical" data-id="${p.id}"><option value="default" ${(S.medical[id]||'default')==='default'?'selected':''}>Без подтверждённой поправки</option><option value="available" ${S.medical[id]==='available'?'selected':''}>Могу подтвердить готовность</option><option value="questionable" ${S.medical[id]==='questionable'?'selected':''}>Сомнительный / сниженный шанс</option><option value="out" ${S.medical[id]==='out'?'selected':''}>Подтверждён OUT</option></select></label></div><div class="info warning">Этот переключатель меняет только ваш сценарный расчёт. Статус не устанавливается автоматически из Telegram.</div>${p.news?`<details><summary>Ранний контекст (${esc(p.news_date||'дата неизвестна')})</summary><p>${esc(p.news)}</p></details>`:''}</div></details>`;
+ </div></details><details class="player-modal-medical"><summary>Статус игрока вручную</summary><div class="player-modal-medical-content"><div class="toolbar"><label>Ручной статус<select id="medical" data-id="${p.id}"><option value="default" ${(S.medical[id]||'default')==='default'?'selected':''}>Без подтверждённой поправки</option><option value="available" ${S.medical[id]==='available'?'selected':''}>Могу подтвердить готовность</option><option value="questionable" ${S.medical[id]==='questionable'?'selected':''}>Сомнительный / сниженный шанс</option><option value="out" ${S.medical[id]==='out'?'selected':''}>Подтверждён OUT</option></select></label></div><div class="info warning">Влияет только на ваш расчёт. Telegram не меняет статус автоматически.</div>${p.news?`<details><summary>Ранний контекст (${esc(p.news_date||'дата неизвестна')})</summary><p>${esc(p.news)}</p></details>`:''}</div></details>`;
 }
 // Same selected window and calendar guard as the player market.
 function forecastCoverageLabelV629(f){
@@ -2309,22 +2309,21 @@ function renderCupPreviewResultV629(p,players,{dateText,round,esc,modelFresh}){
  const exact=p.spec.mode==='safe',res=p.result;
  const num=n=>Number.isFinite(n)?round(n,1):'н/д';
  const fmt=n=>Number.isFinite(n)?(n>0?'+':'')+num(n)+' FP':'н/д';
- const kinds={now:'Заменить сейчас',later:'Заменить позже',same_slot_chain:'Цепочка в одном слоте',multi_slot:'Несколько слотов'};
+ const kinds={now:'Заменить сейчас',later:'Заменить позже',same_slot_chain:'Цепочка замен',multi_slot:'Несколько слотов'};
  const routes=res.routes.filter(r=>r.kind!=='keep');
- const keep=res.routes.find(r=>r.kind==='keep');
  const routeHtml=routes.map(r=>{
   const n=r.moves.length,per=n&&Number.isFinite(r.gain)?fmt(r.gain/n):'н/д';
   return '<article class="cup-route-card" data-cup-route="'+esc(r.kind)+'"><div class="cup-route-head"><span>'+esc(kinds[r.kind]||'Сценарий')+'</span><strong>'+fmt(r.gain)+'</strong></div>'+
    '<div class="cup-route-steps">'+r.moves.map((m,i)=>'<div class="cup-route-step"><span>'+ (i+1)+'. '+esc(players[m.out]?.name||m.out)+' → <b>'+esc(players[m.in_]?.name||m.in_)+'</b></span><small>'+esc(dateText(m.epoch))+' МСК</small></div>').join('')+'</div>'+
-   '<div class="cup-route-metrics"><span>После резерва <b>'+fmt(r.net)+'</b></span><span>На ход <b>'+per+'</b></span><span>Касса <b>'+ (Number.isFinite(r.cash)?round(r.cash):'н/д')+'</b></span></div>'+
-   (!exact?'<p class="cup-route-coverage">'+(r.deltaCovered?'Неназначенные игры не входят в сравниваемую разницу.':'Разница может измениться после назначения игр.')+'</p>':'')+'</article>';
+   '<div class="cup-route-metrics"><span>После резерва <b>'+fmt(r.net)+'</b></span><span>FP/замена <b>'+per+'</b></span><span>Бюджет <b>'+ (Number.isFinite(r.cash)?round(r.cash):'н/д')+'</b></span></div>'+
+   (!exact&&!r.deltaCovered?'<p class="cup-route-coverage">Прирост может измениться: неполный календарь.</p>':'')+'</article>';
  }).join('');
- return '<div class="cup-preview-results" data-cup-preview-result="'+esc(p.spec.mode)+'"><div class="cup-result-title"><b>'+(exact?'Сравнение в известном окне':'Сравнение по назначенным матчам')+'</b><span>'+esc(dateText(p.spec.start))+' — '+esc(dateText(p.spec.end))+' МСК · конец не включён</span></div>'+
+ return '<div class="cup-preview-results" data-cup-preview-result="'+esc(p.spec.mode)+'"><div class="cup-result-title"><b>'+(exact?'Полный календарь окна':'Назначенные матчи')+'</b><span>'+esc(dateText(p.spec.start))+' — '+esc(dateText(p.spec.end))+' МСК · конец не включён</span></div>'+
   (!exact?'<div class="cup-result-caveat">Только назначенные матчи: не итог периода и не нижняя граница.</div>':'')+
-  '<div class="cup-keep" data-cup-route="keep"><div><b>KEEP: оставить состав</b><span>База сравнения · без новых замен</span></div><strong>'+num(res.baseline)+' FP</strong></div>'+
-  (routes.length?'<div class="cup-routes-label">Сценарии замен · разница относительно KEEP</div><div class="cup-route-grid">'+routeHtml+'</div>':'<p class="small">В этом поиске нет сопоставимых сценариев новых замен.</p>')+
-  '<details class="cup-preview-method"><summary>Источники и ограничения · проверено '+(Number.isFinite(res.tested)?res.tested:'н/д')+' вариантов</summary><p class="small">'+(modelFresh?'Свежий матчевый срез доступен; отдельные игры могут использовать резервные оценки.':'Свежий матчевый срез недоступен. Числа при наличии рассчитаны резервным методом; точность отличается и не подтверждена.')+'</p><p class="small">Порядок сценариев учитывает условный резерв FP за каждый ход, не штраф Sports.ru. Ограниченный поиск, не доказанный оптимум. Цены и разблокировки сверить на Sports.ru. Предпросмотр не записывает журнал, черновик или состав.</p></details>'+
-  '<p class="cup-preview-note">'+(modelFresh?'Свежий срез · возможен резерв':'Резервные оценки · точность не подтверждена')+' · не доказанный оптимум · без записи состава</p></div>';
+  '<div class="cup-keep" data-cup-route="keep"><div><b>Оставить состав</b></div><strong>'+num(res.baseline)+' FP</strong></div>'+
+  (routes.length?'<div class="cup-routes-label">Прирост к текущему составу</div><div class="cup-route-grid">'+routeHtml+'</div>':'<p class="small">Нет сопоставимых замен.</p>')+
+  '<details class="cup-preview-method"><summary>Методика · '+(Number.isFinite(res.tested)?res.tested:'н/д')+' вариантов</summary><p class="small">'+(modelFresh?'Есть матчевые прогнозы; возможны резервные оценки.':'Свежего матчевого прогноза нет. Резервные оценки не прошли проверку точности.')+'</p><p class="small">Резерв FP — условная цена замены, не штраф Sports.ru. Поиск ограничен. Сверьте цены и блокировки на Sports.ru. Состав, черновик и журнал не меняются.</p></details>'+
+  '<p class="cup-preview-note">'+(modelFresh?'Матчевые и резервные оценки':'Резервные оценки · точность не подтверждена')+' · ограниченный поиск</p></div>';
 }
 function cupPreviewPanelV629(when,readiness){
  const usable=readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady;
@@ -2336,11 +2335,11 @@ function cupPreviewPanelV629(when,readiness){
   Number.isFinite(p.at)&&now()-p.at>=0&&now()-p.at<=30*60000&&p.spec.start>=now()-60000&&
   p.spec.start===when;
  let html='';
- if(fresh&&p.result?.ready)html=renderCupPreviewResultV629(p,P,{dateText,round,esc,modelFresh:!!window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok});
+ if(fresh&&p.result?.ready)html=renderCupPreviewResultV629(p,P,{dateText,round,esc,modelFresh:researchRequested()&&!!window.NBAForecastRuntime?.freshness(FORECAST_STORE,now())?.ok});
  else if(fresh&&p.result&&!p.result.ready)html='<div class="info warning">'+esc(p.result.reason||'Нет сопоставимого прогноза')+'</div>';
  const active=fresh&&p.result?.ready?p.spec.mode:null;
- return '<section class="cup-preview-panel" data-cup-preview-panel><h3>Планирование при неполном календаре NBA Cup</h3>'+
-  '<p class="small">У '+assigned.unresolvedTeams.length+' клубов ещё по одной неназначенной игре. Выберите окно сравнения.</p><div class="cup-preview-controls">'+
+ return '<section class="cup-preview-panel" data-cup-preview-panel><h3>NBA Cup</h3>'+
+  '<p class="small">Неназначенные игры: '+assigned.unresolvedTeams.length+' клубов.</p><div class="cup-preview-controls">'+
   (safe?'<button class="'+(active==='assigned'?'button':'primary')+'" data-action="cup-preview-safe" aria-pressed="'+(active==='safe')+'">Известное окно <span>до '+dateText(safe.end)+' МСК</span></button>':'')+
   '<button class="'+(active==='assigned'?'primary':'button')+'" data-action="cup-preview-assigned" aria-pressed="'+(active==='assigned')+'">'+UI.multiDays+' дн. <span>по назначенным играм</span></button></div>'+html+'</section>';
 }
@@ -2368,7 +2367,7 @@ function multiPanel(){
  const explanations=result?.ready?result.routes.map(route=>explainMulti(route,result)):[];
  const choices=['all',...POS].map(p=>`<option value="${p}" ${UI.multiFocus===p?'selected':''}>${p==='all'?'Вся десятка':p+' · '+POSRU[p]}</option>`).join('');
  const gain=n=>`<strong class="${n>=0?'delta-plus':'delta-minus'}">${n>=0?'+':''}${round(n,1)} FP</strong>`;
- const types={keep:'KEEP · не менять',multi_slot:'Несколько слотов',same_slot_chain:'Цепочка в одном слоте',later:'Отложить замену',now:'Заменить сейчас'};
+ const types={keep:'KEEP · не менять',multi_slot:'Несколько слотов',same_slot_chain:'Цепочка замен',later:'Отложить замену',now:'Заменить сейчас'};
  let detail='';
  if(result&&!result.ready)detail=`<div class="info warning" role="status">${esc(result.reason)}</div>`;
  else if(result?.ready){
@@ -2385,8 +2384,8 @@ function multiPanel(){
     ${route.warnings?.length?`<p class="small warntext">Проверить перед покупкой: ${esc(route.warnings.slice(0,2).join(' · '))}</p>`:''}
     ${multiEvidenceHtml(route)}
     ${route.moves.length?explainMultiHtml(explanations[i]):''}
-    <button class="button" data-journal-freeze="${i}" ${explanations[i]?.ready?'':'disabled'}>Запомнить сравнение на момент решения (локально)</button>
-    ${route.moves.length?`<button class="button" data-multi-apply="${i}" ${explanations[i]?.ready?'':'disabled'}>Добавить ${route.moves.length} шаг(а) только в черновик</button>`:''}</div>`).join('')}
+    <button class="button" data-journal-freeze="${i}" ${explanations[i]?.ready?'':'disabled'}>Сохранить в журнал</button>
+    ${route.moves.length?`<button class="button" data-multi-apply="${i}" ${explanations[i]?.ready?'':'disabled'}>В черновик (${route.moves.length})</button>`:''}</div>`).join('')}
    <p class="small">Результаты планов — сценарные FP, а не фактически измеренная выгода. Будущие цены и разблокировки неизвестны; при необходимости проверьте официальный статус NBA. Сигналы Telegram не повышают вероятность участия автоматически.</p></div>`;
  }
  const best=result?.ready?result.routes?.[0]:null;
@@ -2404,24 +2403,23 @@ function multiPanel(){
   'Реальные цены, остаток замен и разблокировки обязательно проверь на Sports.ru.'
  ]:[];
  const decisionSummary=best?`<div class="planner-outcome" role="status">
-   <div class="planner-outcome-main"><div><span class="small">Лучший из найденных сценариев · ${result.horizonDays} дней</span>
-   <h3>${best.kind==='keep'?'Пока оставить состав':best.kind==='later'?'Предпочтительнее рассмотреть замену позже':best.kind==='now'?'Есть вариант замены сейчас':'Есть вариант плана в несколько шагов'}</h3></div>
+   <div class="planner-outcome-main"><div><span class="small">Лучший найденный вариант · ${result.horizonDays} дней</span>
+   <h3>${best.kind==='keep'?'Пока оставить состав':best.kind==='later'?'Заменить позже':best.kind==='now'?'Заменить сейчас':'Цепочка замен'}</h3></div>
    <div class="planner-outcome-value">${bestExplanation?.ready?gain(best.net):'н/д'}<span>с учётом условного резерва за ходы</span></div></div>
-   ${best.moves.length?best.moves.map((m,i)=>`<div class="planner-best-step"><b>${i+1}.</b> ${esc(P[m.out]?.name||m.out)} → <b>${esc(P[m.in_]?.name||m.in_)}</b> · ${dateText(m.epoch)} МСК</div>`).join(''):'<p>Не тратить трансфер — тоже полноценное решение.</p>'}
+   ${best.moves.length?best.moves.map((m,i)=>`<div class="planner-best-step"><b>${i+1}.</b> ${esc(P[m.out]?.name||m.out)} → <b>${esc(P[m.in_]?.name||m.in_)}</b> · ${dateText(m.epoch)} МСК</div>`).join(''):''}
    <ol class="planner-best-reasons">${bestReasons.map((s,i)=>`<li><span>${i+1}</span>${esc(s)}</li>`).join('')}</ol>
    ${bestMarket?`<div class="info ${bestMarket.ready?'':'warning'}" role="status"><b>${bestMarket.ready?'Цены и лимит сверены вручную недавно':'Для реального хода нужна сверка Sports.ru'}</b><p class="small">${esc(bestMarket.ready?'Пары цен, касса и оставшиеся ходы совпадают с ручной отметкой за последний час. Это не независимое подтверждение котировок или права на трансфер.':bestMarket.reasons.slice(0,2).join(' '))}</p>${bestMarket.ready?'':`<button class="button" data-action="market-review-best">Проверить цены первой пары</button>`}</div>`:''}
    <p class="small">Это ограниченный сценарный поиск, не доказанная выгода или гарантия оптимума.</p>
    ${best.moves.length?decisionImpactV629(bestExplanation,best)+explainMultiHtml(bestExplanation):''}
    ${!fresh?'<div class="info warning">Расчёт старше 30 минут; обновите варианты перед реальной заменой.</div>':''}
-   <div class="toolbar"><button class="button" data-journal-freeze="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>Сохранить сравнение локально</button>
-   ${best.moves.length?`<button class="primary" data-multi-apply="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>Добавить шаги в черновик</button>`:''}</div>
+   <div class="toolbar"><button class="button" data-journal-freeze="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>Сохранить в журнал</button>
+   ${best.moves.length?`<button class="primary" data-multi-apply="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>В черновик</button>`:''}</div>
    </div>`:'';
- return `<div class="card multi-panel" id="multi-panel"><div class="titledetail"><h2>Совет по составу</h2><span class="pill">Не совершает трансферы</span></div>
-  <p>Сравним сохранение состава, замену сейчас, ожидание и цепочки. Сначала посмотрите результат; настройка модели и прочие расчёты доступны по запросу.</p>
-  ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Планирование доступно в двух режимах ниже.</b> Полный прогноз на этот горизонт пока неизвестен из-за NBA Cup.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
-  <div class="formgrid"><label>На какой срок смотрим<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
+ return `<div class="card multi-panel" id="multi-panel"><div class="titledetail"><h2>План замен</h2></div>
+  ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Неполный календарь NBA Cup.</b> Полный расчёт недоступен.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
+  <div class="formgrid"><label>Период<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
   ${cupPreviewReady?'':`<div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>Сравнить варианты</button></div>`}</div>
-  <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть параметры поиска':'Уточнить поиск'}</button></div>
+  <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть настройки':'Настройки'}</button></div>
   ${UI.multiOptions?`<div class="formgrid"><label>Какие слоты учитывать<select id="multi-focus">${choices}</select></label>
    <label>Максимум новых замен<select id="multi-moves">${[1,2,3,4].map(v=>`<option value="${v}" ${UI.multiMoves===v?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Условный резерв за каждый ход<select id="multi-penalty">${[0,4,8].map(v=>`<option value="${v}" ${UI.multiPenalty===v?'selected':''}>${v} FP</option>`).join('')}</select></label>

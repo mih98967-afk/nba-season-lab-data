@@ -339,22 +339,31 @@ def main():
                 page.select_option("#multi-days", "14")
                 before_preview = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
                 journal_before = page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')")
-                assert page.locator('[data-action="calculate-multi"]').is_disabled()
-                assert "Планирование доступно в двух режимах ниже" in page.locator("#multi-panel").inner_text()
-                assert "Полный горизонт" in page.locator('[data-action="calculate-multi"]').inner_text()
+                assert page.locator('[data-action="calculate-multi"]').count() == 0, "Do not show the duplicate unavailable full-period action"
+                assert "Полный расчёт недоступен" in page.locator("#multi-panel").inner_text()
+                assert page.locator('[data-action="cup-preview-safe"]').is_enabled()
+                assert page.locator('[data-action="cup-preview-assigned"]').is_enabled()
                 page.locator('[data-action="multi-options-toggle"]').click()
                 page.select_option("#multi-moves", "1")
                 page.locator('[data-action="cup-preview-safe"]').click(timeout=60000)
                 result = page.locator('[data-cup-preview-result="safe"]')
                 assert result.is_visible(), "Known Cup planning window was not calculated"
                 assert result.locator('[data-cup-route="keep"]').count() == 1
-                assert "KEEP:" in result.inner_text()
+                assert "Оставить состав" in result.inner_text()
+                assert result.locator(".cup-preview-method").get_attribute("open") is None
+                assert result.locator(".cup-keep").count() == 1
+                assert page.locator('[data-action="cup-preview-safe"]').get_attribute("aria-pressed") == "true"
                 check_page("certified short planning preview"); shot("18_cup_safe_preview.png")
                 page.locator('[data-action="cup-preview-assigned"]').click(timeout=60000)
                 partial_preview = page.locator('[data-cup-preview-result="assigned"]')
                 assert partial_preview.is_visible()
                 assert "не итог периода и не нижняя граница" in partial_preview.inner_text()
                 assert partial_preview.locator('[data-cup-route="keep"]').count() == 1
+                assert page.locator('[data-action="cup-preview-assigned"]').get_attribute("aria-pressed") == "true"
+                assert partial_preview.locator(".cup-preview-method").get_attribute("open") is None
+                partial_preview.locator(".cup-preview-method summary").click()
+                assert partial_preview.locator(".cup-preview-method").get_attribute("open") is not None
+                partial_preview.locator(".cup-preview-method summary").click()
                 assert not partial_preview.locator('[data-multi-apply], [data-journal-freeze]').count()
                 assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_preview
                 assert page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')") == journal_before
