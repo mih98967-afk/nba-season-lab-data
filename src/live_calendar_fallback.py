@@ -15,6 +15,12 @@ ET = ZoneInfo("America/New_York")
 MSK = ZoneInfo("Europe/Moscow")
 TEAMS = set("ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS".split())
 VALID_STATES = {"scheduled", "final", "live", "postponed", "canceled", "cancelled"}
+FANTASY_WEEK_METADATA = {
+    "fantasy_week_field": "fantasy_week_msk",
+    "fantasy_week_starts": "Monday 15:00 MSK",
+    "fantasy_week_interval": "half-open [start, end)",
+    "msk_week_semantics": "legacy civil calendar week, not Sports.ru gameweek",
+}
 
 
 def timestamp(value):
@@ -31,11 +37,19 @@ def moscow_week(moment):
     return (local - dt.timedelta(days=local.weekday())).isoformat()
 
 
+def fantasy_moscow_week(moment):
+    """Sports.ru gameweek label at Monday 15:00 MSK, not civil midnight."""
+    shifted = (moment.astimezone(MSK) - dt.timedelta(hours=15)).date()
+    return (shifted - dt.timedelta(days=shifted.weekday())).isoformat()
+
+
 def verified_fallback(blob, now=None):
     """Return (copy of valid games, objective quality), else fail closed.
 
     Staleness is visible, not silently rewritten as a fresh NBA.com success.
-    The 30 yet-unassigned NBA Cup games remain absent and never fabricated.
+    Unassigned NBA Cup games remain absent and never fabricated.
+    Legacy calendars without fantasy-week fields remain readable. A declared
+    or partially present new schema must be complete and correct.
     """
     now = now or dt.datetime.now(UTC)
     if now.utcoffset() is None:
@@ -46,6 +60,12 @@ def verified_fallback(blob, now=None):
     games = blob.get("games")
     if not isinstance(games, list) or not 1100 <= len(games) <= 1230:
         raise ValueError("Full-season coverage outside 1100..1230")
+    metadata = blob.get("completeness")
+    metadata = metadata if isinstance(metadata, dict) else {}
+    has_fantasy_week = (any(k in metadata for k in FANTASY_WEEK_METADATA)
+                        or any(isinstance(g, dict) and "fantasy_week_msk" in g for g in games))
+    if has_fantasy_week and any(metadata.get(k) != v for k, v in FANTASY_WEEK_METADATA.items()):
+        raise ValueError("Missing or incorrect fantasy-week metadata")
     updated = timestamp(blob.get("updated_at_utc"))
     age_hours = round((now - updated).total_seconds() / 3600, 2)
     if age_hours < -0.25:
@@ -73,6 +93,8 @@ def verified_fallback(blob, now=None):
             raise ValueError("Calendar day is not exact in ET/MSK")
         if g.get("msk_week") != moscow_week(moment):
             raise ValueError("Wrong Moscow Monday boundary")
+        if has_fantasy_week and g.get("fantasy_week_msk") != fantasy_moscow_week(moment):
+            raise ValueError("Wrong or missing Sports.ru Monday 15:00 boundary")
         key = (et_day, home, away)
         if key in unique_matchups:
             raise ValueError("Duplicated same-day NBA matchup")
