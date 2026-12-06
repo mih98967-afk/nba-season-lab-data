@@ -3,7 +3,7 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-06T03:16:34Z",
+  "updated_at_utc": "2026-12-06T13:32:31Z",
   "protocol_frozen_before_first_historical_paired_outcome": true,
   "model_selection_frozen_season": "2024/25",
   "historical_source_holdout": "2025/26",
@@ -16,13 +16,13 @@
   "overlap_fraction_of_issued": 0.535823,
   "paired_cohort": {
     "issued": 3702,
-    "awaiting_finished_checked_game": 116,
-    "final_game_not_independently_DNP_checked": 34,
-    "finished_checked": 3552,
+    "awaiting_finished_checked_game": 104,
+    "final_game_not_independently_DNP_checked": 13,
+    "finished_checked": 3585,
     "verified_pairs": 3084,
-    "outcome_UNKNOWN": 468,
-    "waiting_historical_reconciliation": 0,
-    "label_missing_or_waiting_fraction": 0.131757,
+    "outcome_UNKNOWN": 472,
+    "waiting_historical_reconciliation": 29,
+    "label_missing_or_waiting_fraction": 0.139749,
     "known_positive": 2797,
     "known_explicit_DNP": 287
   },
@@ -53,13 +53,13 @@
     },
     "no_observed_official_status": {
       "issued": 3575,
-      "awaiting_finished_checked_game": 116,
-      "final_game_not_independently_DNP_checked": 34,
-      "finished_checked": 3425,
+      "awaiting_finished_checked_game": 104,
+      "final_game_not_independently_DNP_checked": 13,
+      "finished_checked": 3458,
       "verified_pairs": 3043,
-      "outcome_UNKNOWN": 382,
-      "waiting_historical_reconciliation": 0,
-      "label_missing_or_waiting_fraction": 0.111533,
+      "outcome_UNKNOWN": 386,
+      "waiting_historical_reconciliation": 29,
+      "label_missing_or_waiting_fraction": 0.120012,
       "known_positive": 2759,
       "known_explicit_DNP": 284
     },
@@ -1191,13 +1191,13 @@
     },
     "2026-12-05": {
       "issued": 33,
-      "awaiting_finished_checked_game": 12,
-      "final_game_not_independently_DNP_checked": 21,
-      "finished_checked": 0,
+      "awaiting_finished_checked_game": 0,
+      "final_game_not_independently_DNP_checked": 0,
+      "finished_checked": 33,
       "verified_pairs": 0,
-      "outcome_UNKNOWN": 0,
-      "waiting_historical_reconciliation": 0,
-      "label_missing_or_waiting_fraction": null,
+      "outcome_UNKNOWN": 4,
+      "waiting_historical_reconciliation": 29,
+      "label_missing_or_waiting_fraction": 1.0,
       "known_positive": 0,
       "known_explicit_DNP": 0,
       "verified_only_loss": null
@@ -1237,46 +1237,46 @@
     "cannot_ignore_unknown_for_adoption": true
   },
   "sharp_unknown_label_sensitivity": {
-    "completed_checked_pair_denominator": 3552,
+    "completed_checked_pair_denominator": 3585,
     "verified_pairs": 3084,
-    "unknown_or_pending_labels": 468,
+    "unknown_or_pending_labels": 501,
     "sharp_missing_label_gain_range": {
       "Brier": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": 0.005141,
-          "upper_gain": 0.020887,
+          "lower_gain": 0.004057,
+          "upper_gain": 0.021107,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.088021,
-          "upper_gain": -0.022563,
+          "lower_gain": -0.087944,
+          "upper_gain": -0.020393,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.072169,
-          "upper_gain": -0.012388,
+          "lower_gain": -0.072538,
+          "upper_gain": -0.010635,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
       },
       "logloss": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": 0.009014,
-          "upper_gain": 0.082568,
+          "lower_gain": 0.002204,
+          "upper_gain": 0.08339,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.24275,
-          "upper_gain": -0.034613,
+          "lower_gain": -0.242752,
+          "upper_gain": -0.026173,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.179888,
-          "upper_gain": -0.005892,
+          "lower_gain": -0.182431,
+          "upper_gain": -0.0009,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
