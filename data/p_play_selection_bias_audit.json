@@ -2,14 +2,14 @@
   "schema_version": 1,
   "status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-07T08:44:18Z",
+  "updated_at_utc": "2026-12-07T15:24:53Z",
   "prediction_target": "player_positive_minutes_with_verified_explicit_DNP_if_available",
   "reference_population": "first_issued_prelock_predictions_with_completed_checked_NBA_games",
   "total_issued_predictions": 7018,
-  "finished_checked": 6804,
-  "verified_postgame_results": 5407,
-  "unknown_postgame_results": 1397,
-  "future_or_not_checked": 214,
+  "finished_checked": 6886,
+  "verified_postgame_results": 5470,
+  "unknown_postgame_results": 1416,
+  "future_or_not_checked": 132,
   "distinct_finished_ET_dates": 37,
   "by_first_observed_official_status": {
     "available": {
@@ -22,10 +22,10 @@
       "outcome_UNKNOWN": 7
     },
     "no_observed_official_status": {
-      "finished_checked": 6486,
-      "verified_played": 4693,
-      "explicit_DNP": 633,
-      "outcome_UNKNOWN": 1160
+      "finished_checked": 6568,
+      "verified_played": 4746,
+      "explicit_DNP": 643,
+      "outcome_UNKNOWN": 1179
     },
     "out": {
       "finished_checked": 213,
@@ -1523,6 +1523,24 @@
       "verified_played": 18,
       "outcome_UNKNOWN": 5,
       "explicit_DNP": 5
+    },
+    "espn_401937100": {
+      "finished_checked": 30,
+      "outcome_UNKNOWN": 8,
+      "verified_played": 19,
+      "explicit_DNP": 3
+    },
+    "espn_401937101": {
+      "finished_checked": 27,
+      "verified_played": 17,
+      "outcome_UNKNOWN": 6,
+      "explicit_DNP": 4
+    },
+    "espn_401937102": {
+      "finished_checked": 25,
+      "verified_played": 17,
+      "outcome_UNKNOWN": 5,
+      "explicit_DNP": 3
     }
   },
   "out_status_missing_review_queue": [
@@ -4181,37 +4199,37 @@
   ],
   "official_OUT_unknown_review_priority_count": 204,
   "selected_verified_only": {
-    "n": 5407,
-    "verified": 5407,
+    "n": 5470,
+    "verified": 5470,
     "missing": 0,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.105511,
-          0.105511
+          0.105848,
+          0.105848
         ],
         "candidate_range": [
-          0.08456,
-          0.08456
+          0.084647,
+          0.084647
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.020951,
-          0.020951
+          0.021201,
+          0.021201
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.366966,
-          0.366966
+          0.367841,
+          0.367841
         ],
         "candidate_range": [
-          0.286172,
-          0.286172
+          0.286361,
+          0.286361
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.080794,
-          0.080794
+          0.08148,
+          0.08148
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
@@ -4220,37 +4238,37 @@
     "not_a_population_estimate": true
   },
   "all_finished_with_unknown_binary_sensitivity": {
-    "n": 6804,
-    "verified": 5407,
-    "missing": 1397,
+    "n": 6886,
+    "verified": 5470,
+    "missing": 1416,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.087093,
-          0.240894
+          0.087331,
+          0.241379
         ],
         "candidate_range": [
-          0.072548,
-          0.222013
+          0.072622,
+          0.222195
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.006012,
-          0.027414
+          0.006183,
+          0.027709
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.319155,
-          0.718223
+          0.31977,
+          0.719497
         ],
         "candidate_range": [
-          0.258654,
-          0.668244
+          0.258837,
+          0.668613
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.010086,
-          0.100394
+          0.010578,
+          0.101239
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
@@ -4259,37 +4277,37 @@
     "not_a_population_estimate": true
   },
   "high_confidence_ESPN_ID_subset_binary_sensitivity": {
-    "n": 6283,
-    "verified": 5331,
-    "missing": 952,
+    "n": 6361,
+    "verified": 5394,
+    "missing": 967,
     "bounds": {
       "brier": {
         "baseline_range": [
-          0.088611,
-          0.202553
+          0.088896,
+          0.203217
         ],
         "candidate_range": [
-          0.073834,
-          0.183866
+          0.073935,
+          0.184187
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.005536,
-          0.027928
+          0.005731,
+          0.028259
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       },
       "logloss": {
         "baseline_range": [
-          0.323139,
-          0.619557
+          0.323874,
+          0.621282
         ],
         "candidate_range": [
-          0.260499,
-          0.571053
+          0.260755,
+          0.571749
         ],
         "paired_baseline_minus_candidate_gain_range": [
-          0.008044,
-          0.103099
+          0.008608,
+          0.104044
         ],
         "all_unknown_are_binary_only_as_a_mathematical_sensitivity": true
       }
