@@ -2,28 +2,28 @@
   "schema_version": 1,
   "status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-06T21:54:24Z",
+  "updated_at_utc": "2026-12-07T03:31:54Z",
   "target": "short_minutes_given_verified_positive_minutes_only",
   "summary": {
     "issued": 4032,
-    "played_verified": 2995,
-    "explicit_DNP_excluded": 317,
-    "UNKNOWN_not_imputed": 522,
-    "awaiting_or_unchecked": 198,
-    "distinct_ET_dates_scored": 34,
-    "distinct_NBA_games_scored": 236
+    "played_verified": 3050,
+    "explicit_DNP_excluded": 323,
+    "UNKNOWN_not_imputed": 529,
+    "awaiting_or_unchecked": 130,
+    "distinct_ET_dates_scored": 35,
+    "distinct_NBA_games_scored": 240
   },
   "conditional_played_only_metrics": {
-    "n": 2995,
-    "Brier_global": 0.083559,
-    "Brier_group": 0.079539,
-    "logloss_global": 0.307672,
-    "logloss_group": 0.293427,
-    "band_coverage_global": 0.865442,
-    "band_coverage_group": 0.868447,
-    "actual_under_10": 275,
-    "paired_global_minus_group_Brier_gain": 0.004021,
-    "paired_global_minus_group_logloss_gain": 0.014245
+    "n": 3050,
+    "Brier_global": 0.084583,
+    "Brier_group": 0.080558,
+    "logloss_global": 0.310449,
+    "logloss_group": 0.296749,
+    "band_coverage_global": 0.864262,
+    "band_coverage_group": 0.866557,
+    "actual_under_10": 284,
+    "paired_global_minus_group_Brier_gain": 0.004025,
+    "paired_global_minus_group_logloss_gain": 0.013699
   },
   "by_ET_date": {
     "2026-10-28": {
@@ -433,56 +433,68 @@
       "actual_under_10": 7,
       "paired_global_minus_group_Brier_gain": 0.04352,
       "paired_global_minus_group_logloss_gain": 0.141325
+    },
+    "2026-12-06": {
+      "n": 55,
+      "Brier_global": 0.140312,
+      "Brier_group": 0.136074,
+      "logloss_global": 0.461656,
+      "logloss_group": 0.477668,
+      "band_coverage_global": 0.8,
+      "band_coverage_group": 0.763636,
+      "actual_under_10": 9,
+      "paired_global_minus_group_Brier_gain": 0.004238,
+      "paired_global_minus_group_logloss_gain": -0.016012
     }
   },
   "by_predicted_minutes": {
     "15_to_under_25": {
-      "n": 1007,
-      "Brier_global": 0.090259,
-      "Brier_group": 0.09074,
-      "logloss_global": 0.32585,
-      "logloss_group": 0.328958,
-      "band_coverage_global": 0.839126,
-      "band_coverage_group": 0.844091,
-      "actual_under_10": 101,
-      "paired_global_minus_group_Brier_gain": -0.00048,
-      "paired_global_minus_group_logloss_gain": -0.003108
+      "n": 1023,
+      "Brier_global": 0.092882,
+      "Brier_group": 0.093541,
+      "logloss_global": 0.332967,
+      "logloss_group": 0.337159,
+      "band_coverage_global": 0.8348,
+      "band_coverage_group": 0.839687,
+      "actual_under_10": 106,
+      "paired_global_minus_group_Brier_gain": -0.000659,
+      "paired_global_minus_group_logloss_gain": -0.004193
     },
     "25_to_under_35": {
-      "n": 1509,
-      "Brier_global": 0.046611,
-      "Brier_group": 0.044105,
-      "logloss_global": 0.20742,
-      "logloss_group": 0.209989,
-      "band_coverage_global": 0.890656,
-      "band_coverage_group": 0.866137,
-      "actual_under_10": 68,
-      "paired_global_minus_group_Brier_gain": 0.002505,
-      "paired_global_minus_group_logloss_gain": -0.002569
+      "n": 1539,
+      "Brier_global": 0.046943,
+      "Brier_group": 0.044516,
+      "logloss_global": 0.208323,
+      "logloss_group": 0.211836,
+      "band_coverage_global": 0.890188,
+      "band_coverage_group": 0.864847,
+      "actual_under_10": 70,
+      "paired_global_minus_group_Brier_gain": 0.002427,
+      "paired_global_minus_group_logloss_gain": -0.003513
     },
     "35_plus": {
-      "n": 131,
+      "n": 135,
       "Brier_global": 0.011,
       "Brier_group": 0.000542,
       "logloss_global": 0.110799,
       "logloss_group": 0.023557,
-      "band_coverage_global": 0.961832,
-      "band_coverage_group": 0.908397,
+      "band_coverage_global": 0.962963,
+      "band_coverage_group": 0.911111,
       "actual_under_10": 0,
       "paired_global_minus_group_Brier_gain": 0.010458,
       "paired_global_minus_group_logloss_gain": 0.087242
     },
     "under_15": {
-      "n": 348,
-      "Brier_global": 0.251705,
-      "Brier_group": 0.230511,
-      "logloss_global": 0.763895,
-      "logloss_group": 0.654004,
-      "band_coverage_global": 0.795977,
-      "band_coverage_group": 0.933908,
-      "actual_under_10": 106,
-      "paired_global_minus_group_Brier_gain": 0.021194,
-      "paired_global_minus_group_logloss_gain": 0.109891
+      "n": 353,
+      "Brier_global": 0.252772,
+      "Brier_group": 0.230669,
+      "logloss_global": 0.766793,
+      "logloss_group": 0.654323,
+      "band_coverage_global": 0.798867,
+      "band_coverage_group": 0.934844,
+      "actual_under_10": 108,
+      "paired_global_minus_group_Brier_gain": 0.022103,
+      "paired_global_minus_group_logloss_gain": 0.11247
     }
   },
   "outcome_audit": [
@@ -19729,342 +19741,342 @@
     {
       "game_id": "espn_401937096",
       "player_id": "n010",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n026",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n035",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n036",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n090",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n163",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n185",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n202",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n206",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n209",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n217",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n235",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n296",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n374",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937096",
       "player_id": "n405",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n050",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n080",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n094",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n098",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n133",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n153",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n220",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n234",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n264",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n276",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n284",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n339",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n358",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n395",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937097",
       "player_id": "n417",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n023",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n025",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n028",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n033",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n040",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n048",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n055",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n152",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n155",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n161",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n182",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n246",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n291",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n310",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n320",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n346",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n362",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937098",
       "player_id": "n442",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n012",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n021",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n072",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n086",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n088",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n116",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n167",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n172",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n215",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n222",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n223",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n237",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n240",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n253",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n254",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "UNKNOWN"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n263",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n312",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n388",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "played"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n452",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937099",
       "player_id": "n467",
-      "outcome": "awaiting_or_unchecked"
+      "outcome": "explicit_DNP"
     },
     {
       "game_id": "espn_401937100",
@@ -20660,16 +20672,16 @@
     "resampling_unit": "NBA_ET_date_with_all_verified_played_player_games",
     "fixed_seed": 20261028,
     "resamples": 2000,
-    "independent_ET_dates": 34,
-    "distinct_NBA_games": 236,
-    "scored_played_player_games": 2995,
+    "independent_ET_dates": 35,
+    "distinct_NBA_games": 240,
+    "scored_played_player_games": 3050,
     "paired_global_minus_group_Brier_gain_95pct_exploratory": [
-      0.0007,
-      0.007436
+      0.000827,
+      0.007283
     ],
     "paired_global_minus_group_logloss_gain_95pct_exploratory": [
-      -0.000113,
-      0.028589
+      -0.000832,
+      0.027324
     ],
     "positive_gain_favors_group_model": true,
     "descriptive_bootstrap_not_confirmatory_inference": true,
