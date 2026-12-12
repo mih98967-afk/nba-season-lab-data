@@ -38,3 +38,12 @@ assert(html.indexOf('Ожидаемые FP')<html.indexOf('FP при выход�
 assert.doesNotMatch(html,/NaN|undefined/);
 assert.equal(model.usable(model.prepare(feed),{id:'n1',team:'BOS'},game,tick).expected_fp,10,'Presentation must not change expected FP');
 console.log('PASS v6.22 UX hierarchy, compact game cards, honest minutes, and expanded difficulty');
+
+// Presentation regression: no decorative AI-style headings or duplicate empty CTA.
+assert.doesNotMatch(source,/Твой ежедневный обзор|Сначала решение\. Подробные расчёты|Не тратить трансфер — тоже полноценное решение|На какой срок смотрим|Планирование доступно в двух режимах ниже/);
+assert.match(source,/<h1>Сегодня<\/h1>/);
+assert.match(source,/<summary>Журнал решений<\/summary>/);
+assert.match(source,/<h2>План замен<\/h2>/);
+assert.match(source,/Полный расчёт недоступен/);
+assert.match(source,/не итог периода и не нижняя граница/);
+console.log('PASS concise navigation and decision copy; material coverage warnings preserved');
