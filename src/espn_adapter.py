@@ -6,6 +6,16 @@ A final game, score, complete named stat columns and both teams are required.
 from __future__ import annotations
 import datetime as dt
 import re
+from zoneinfo import ZoneInfo
+
+# Season-specific independently confirmed fixture, not a blanket Cup filter.
+# https://www.nba.com/news/nba-cup-frequently-asked-questions
+CUP_FINAL_2026_SOURCE = 'https://www.nba.com/news/nba-cup-frequently-asked-questions'
+
+def is_cup_final_2026(moment, home, away):
+    return (moment.tzinfo is not None and
+            moment.astimezone(ZoneInfo('America/New_York')).date() == dt.date(2026,12,11)
+            and {home, away} == {'BOS', 'SAS'})
 
 TEAM_MAP={"NY":"NYK","GS":"GSW","SA":"SAS","NO":"NOP","UTAH":"UTA","WSH":"WAS"}
 
@@ -121,6 +131,7 @@ def parse_scoreboard(payload):
             parsed=parsed.astimezone(dt.timezone.utc)
         except ValueError:continue
         if not event_id:continue
+        if is_cup_final_2026(parsed,pair_map['home'],pair_map['away']):continue
         completed=bool(((ev.get("status") or {}).get("type") or {}).get("completed"))
         in_progress=(((ev.get("status") or {}).get("type") or {}).get("state")=="in")
         utc=parsed.strftime("%Y-%m-%dT%H:%M:%SZ")
