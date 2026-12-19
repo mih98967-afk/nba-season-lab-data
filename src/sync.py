@@ -9,7 +9,7 @@ import re
 import unicodedata
 import urllib.request
 from zoneinfo import ZoneInfo
-from src.espn_adapter import parse_summary, parse_scoreboard
+from src.espn_adapter import parse_summary, parse_scoreboard, is_cup_final_2026
 from src.live_calendar_fallback import verified_fallback, TEAMS
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -83,6 +83,7 @@ def nba_schedule(payload):
             try:t=iso(g.get("gameDateTimeUTC") or g.get("gameDateTimeEst"))
             except Exception:continue
             if not START<=dt.date.fromisoformat(t[:10])<=dt.date(2027,5,10):continue
+            if is_cup_final_2026(dt.datetime.fromisoformat(t.replace("Z","+00:00")),h,a):continue
             status=int(g.get("gameStatus") or 1)
             out.append({"id":gid,"nba_game_id":gid,"utc":t,"epoch":epoch(t),
                         "home":h,"away":a,"status":"final" if status==3 else "live" if status==2 else "scheduled",
@@ -127,6 +128,7 @@ def scoreboard(payload):
         if not clubs.get("home") or not clubs.get("away"):continue
         try:t=iso(e["date"])
         except Exception:continue
+        if is_cup_final_2026(dt.datetime.fromisoformat(t.replace("Z","+00:00")),clubs["home"],clubs["away"]):continue
         out.append({"id":"espn_"+str(e.get("id")),"espn_id":str(e.get("id")),"utc":t,"epoch":epoch(t),
                     "home":clubs["home"],"away":clubs["away"],"status":"final","source":"ESPN scoreboard"})
     return out
