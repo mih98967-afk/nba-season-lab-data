@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
+from src.espn_adapter import is_cup_final_2026, CUP_FINAL_2026_SOURCE
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"data"/"schedule.json"
@@ -41,7 +42,7 @@ def fantasy_moscow_week(utc):
     shifted=(value.astimezone(MSK)-dt.timedelta(hours=15)).date()
     return (shifted-dt.timedelta(days=shifted.weekday())).isoformat()
 
-def parse_events(payload):
+def parse_events(payload, excluded=None):
     if not isinstance(payload.get("events"),list):raise ValueError("Missing ESPN events")
     out=[]
     for event in payload["events"]:
@@ -68,6 +69,12 @@ def parse_events(payload):
                 "final" if state.get("completed") else
                 "live" if state.get("state")=="in" else "scheduled")
         iso=start.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if is_cup_final_2026(start,clubs["home"],clubs["away"]):
+            if excluded is not None:
+                excluded.append({"id":"espn_"+ident,"utc":iso,"home":clubs["home"],"away":clubs["away"],
+                                 "et_date":east.isoformat(),"reason":"NBA Cup championship is outside regular season",
+                                 "evidence":CUP_FINAL_2026_SOURCE})
+            continue
         out.append({"id":"espn_"+ident,"espn_id":ident,"utc":iso,"epoch":int(start.timestamp()*1000),
                     "home":clubs["home"],"away":clubs["away"],"status":status,
                     "source":"ESPN public scoreboard","url":ESPN+"?dates="+east.strftime("%Y%m%d"),
@@ -84,13 +91,16 @@ def segments(first=FIRST,last=LAST,length=12):
 
 def assemble(batches,now=None):
     now=now or dt.datetime.now(UTC)
-    items={}
+    items={};excluded=[]
     for batch in batches:
-        for game in parse_events(batch):
+        for game in parse_events(batch,excluded=excluded):
             previous=items.get(game["id"])
             if previous and (previous["home"],previous["away"])!=(game["home"],game["away"]):
                 raise ValueError("ESPN event ID changed matchup: "+game["id"])
             items[game["id"]]=game
+    excluded_by_id={g['id']:g for g in excluded}
+    if len(excluded_by_id)>1 or set(excluded_by_id)&set(items):
+        raise ValueError('Ambiguous excluded NBA Cup championship identity')
     games=sorted(items.values(),key=lambda g:(g["epoch"],g["id"]))
     active=[g for g in games if g["status"]!="canceled"]
     counts=Counter(t for g in active for t in (g["home"],g["away"]))
@@ -126,8 +136,9 @@ def assemble(batches,now=None):
         "fantasy_week_interval":"half-open [start, end)",
         "transfer_deadline":"Monday 15:00 MSK",
         "cup_window_requires_review":"2026-12-04..2026-12-10",
-        "coverage":"Some NBA Cup games have unassigned opponents until group play ends"}
-    if len(active)<1100 or len(counts)!=30 or min(counts.values())<70 or len(active)>1230:
+        "excluded_non_regular_season":list(excluded_by_id.values()),
+        "coverage":"All regular-season games assigned" if len(active)==1230 and set(counts.values())=={82} else "Some NBA Cup games have unassigned opponents until group play ends"}
+    if len(active)<1100 or len(counts)!=30 or min(counts.values())<70 or max(counts.values())>82 or len(active)>1230:
         raise ValueError("ESPN full-calendar validation failed: "+json.dumps(quality))
     if not quality["utc_timestamps"]:raise ValueError("Non-UTC start time")
     return {"schema_version":1,"status":"verified_public_calendar_with_known_gaps",
