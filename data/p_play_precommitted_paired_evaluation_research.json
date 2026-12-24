@@ -3,7 +3,7 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-24T00:24:42Z",
+  "updated_at_utc": "2026-12-24T00:32:03Z",
   "protocol_frozen_before_first_historical_paired_outcome": true,
   "model_selection_frozen_season": "2024/25",
   "historical_source_holdout": "2025/26",
@@ -19,12 +19,12 @@
     "awaiting_finished_checked_game": 219,
     "final_game_not_independently_DNP_checked": 13,
     "finished_checked": 3975,
-    "verified_pairs": 3277,
+    "verified_pairs": 3443,
     "outcome_UNKNOWN": 532,
-    "waiting_historical_reconciliation": 166,
-    "label_missing_or_waiting_fraction": 0.175597,
-    "known_positive": 2976,
-    "known_explicit_DNP": 301
+    "waiting_historical_reconciliation": 0,
+    "label_missing_or_waiting_fraction": 0.133836,
+    "known_positive": 3124,
+    "known_explicit_DNP": 319
   },
   "by_first_issue_injury_status": {
     "available": {
@@ -56,12 +56,12 @@
       "awaiting_finished_checked_game": 184,
       "final_game_not_independently_DNP_checked": 13,
       "finished_checked": 3848,
-      "verified_pairs": 3236,
+      "verified_pairs": 3402,
       "outcome_UNKNOWN": 446,
-      "waiting_historical_reconciliation": 166,
-      "label_missing_or_waiting_fraction": 0.159044,
-      "known_positive": 2938,
-      "known_explicit_DNP": 298
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.115904,
+      "known_positive": 3086,
+      "known_explicit_DNP": 316
     },
     "out": {
       "issued": 97,
@@ -1322,13 +1322,32 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 0,
       "finished_checked": 195,
-      "verified_pairs": 0,
+      "verified_pairs": 166,
       "outcome_UNKNOWN": 29,
-      "waiting_historical_reconciliation": 166,
-      "label_missing_or_waiting_fraction": 1.0,
-      "known_positive": 0,
-      "known_explicit_DNP": 0,
-      "verified_only_loss": null
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.148718,
+      "known_positive": 148,
+      "known_explicit_DNP": 18,
+      "verified_only_loss": {
+        "scope": "strict_same_game_same_person_verified_selected_only",
+        "verified_player_games": 166,
+        "verified_ET_dates": 1,
+        "verified_NBA_games": 13,
+        "mean_proper_losses": {
+          "Brier": {
+            "current_baseline": 0.096865,
+            "current_candidate": 0.089983,
+            "frozen_historical_appearance_proxy": 0.165995
+          },
+          "logloss": {
+            "current_baseline": 0.344138,
+            "current_candidate": 0.305387,
+            "frozen_historical_appearance_proxy": 0.521846
+          }
+        },
+        "not_population_p_play_calibration": true,
+        "cannot_ignore_unknown_for_adoption": true
+      }
     },
     "2026-12-23": {
       "issued": 219,
@@ -1346,19 +1365,19 @@
   },
   "verified_only_matched_proper_scores": {
     "scope": "strict_same_game_same_person_verified_selected_only",
-    "verified_player_games": 3277,
-    "verified_ET_dates": 38,
-    "verified_NBA_games": 253,
+    "verified_player_games": 3443,
+    "verified_ET_dates": 39,
+    "verified_NBA_games": 266,
     "mean_proper_losses": {
       "Brier": {
-        "current_baseline": 0.084715,
-        "current_candidate": 0.068261,
-        "frozen_historical_appearance_proxy": 0.144292
+        "current_baseline": 0.085301,
+        "current_candidate": 0.069308,
+        "frozen_historical_appearance_proxy": 0.145338
       },
       "logloss": {
-        "current_baseline": 0.313093,
-        "current_candidate": 0.244511,
-        "frozen_historical_appearance_proxy": 0.450513
+        "current_baseline": 0.314589,
+        "current_candidate": 0.247446,
+        "frozen_historical_appearance_proxy": 0.453952
       }
     },
     "not_population_p_play_calibration": true,
@@ -1366,45 +1385,45 @@
   },
   "sharp_unknown_label_sensitivity": {
     "completed_checked_pair_denominator": 3975,
-    "verified_pairs": 3277,
-    "unknown_or_pending_labels": 698,
+    "verified_pairs": 3443,
+    "unknown_or_pending_labels": 532,
     "sharp_missing_label_gain_range": {
       "Brier": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": -0.000605,
-          "upper_gain": 0.023057,
+          "lower_gain": 0.004282,
+          "upper_gain": 0.020707,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.090203,
-          "upper_gain": -0.007758,
+          "lower_gain": -0.087961,
+          "upper_gain": -0.021759,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.075558,
-          "upper_gain": 4.9e-05,
+          "lower_gain": -0.072888,
+          "upper_gain": -0.011842,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
       },
       "logloss": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": -0.024016,
-          "upper_gain": 0.089989,
+          "lower_gain": 0.006164,
+          "upper_gain": 0.08218,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.250875,
-          "upper_gain": 0.01851,
+          "lower_gain": -0.242909,
+          "upper_gain": -0.033069,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.195422,
-          "upper_gain": 0.029031,
+          "lower_gain": -0.182578,
+          "upper_gain": -0.005056,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
@@ -1414,8 +1433,8 @@
     "does_not_correct_unissued_player_selection": true
   },
   "ET_date_cluster_bootstrap_if_sufficient": {
-    "ET_dates_resampled": 38,
-    "known_player_games": 3277,
+    "ET_dates_resampled": 39,
+    "known_player_games": 3443,
     "draws": 1000,
     "fixed_seed": 20261027,
     "resampling_unit": "entire_NBA_ET_date",
@@ -1424,22 +1443,22 @@
       "Brier": {
         "current_candidate_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            0.014098,
-            0.019104
+            0.013512,
+            0.018503
           ],
           "positive_favors": "current_candidate"
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
           "95pct_date_cluster_interval": [
-            -0.08208,
-            -0.069895
+            -0.082098,
+            -0.070319
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            -0.066107,
-            -0.052744
+            -0.066341,
+            -0.05317
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         }
@@ -1447,22 +1466,22 @@
       "logloss": {
         "current_candidate_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            0.059882,
-            0.077809
+            0.058318,
+            0.076492
           ],
           "positive_favors": "current_candidate"
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
           "95pct_date_cluster_interval": [
-            -0.221405,
-            -0.190954
+            -0.221326,
+            -0.190589
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            -0.155188,
-            -0.121934
+            -0.155942,
+            -0.123117
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         }
