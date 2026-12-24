@@ -3,7 +3,7 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-24T08:53:52Z",
+  "updated_at_utc": "2026-12-24T08:56:40Z",
   "protocol_frozen_before_first_historical_paired_outcome": true,
   "model_selection_frozen_season": "2024/25",
   "historical_source_holdout": "2025/26",
@@ -19,12 +19,12 @@
     "awaiting_finished_checked_game": 0,
     "final_game_not_independently_DNP_checked": 13,
     "finished_checked": 4194,
-    "verified_pairs": 3443,
+    "verified_pairs": 3619,
     "outcome_UNKNOWN": 575,
-    "waiting_historical_reconciliation": 176,
-    "label_missing_or_waiting_fraction": 0.179065,
-    "known_positive": 3124,
-    "known_explicit_DNP": 319
+    "waiting_historical_reconciliation": 0,
+    "label_missing_or_waiting_fraction": 0.137101,
+    "known_positive": 3287,
+    "known_explicit_DNP": 332
   },
   "by_first_issue_injury_status": {
     "available": {
@@ -32,11 +32,11 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 0,
       "finished_checked": 4,
-      "verified_pairs": 3,
+      "verified_pairs": 4,
       "outcome_UNKNOWN": 0,
-      "waiting_historical_reconciliation": 1,
-      "label_missing_or_waiting_fraction": 0.25,
-      "known_positive": 3,
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.0,
+      "known_positive": 4,
       "known_explicit_DNP": 0
     },
     "doubtful": {
@@ -56,12 +56,12 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 13,
       "finished_checked": 4032,
-      "verified_pairs": 3402,
+      "verified_pairs": 3570,
       "outcome_UNKNOWN": 462,
-      "waiting_historical_reconciliation": 168,
-      "label_missing_or_waiting_fraction": 0.15625,
-      "known_positive": 3086,
-      "known_explicit_DNP": 316
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.114583,
+      "known_positive": 3241,
+      "known_explicit_DNP": 329
     },
     "out": {
       "issued": 97,
@@ -80,11 +80,11 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 0,
       "finished_checked": 8,
-      "verified_pairs": 6,
+      "verified_pairs": 7,
       "outcome_UNKNOWN": 1,
-      "waiting_historical_reconciliation": 1,
-      "label_missing_or_waiting_fraction": 0.25,
-      "known_positive": 6,
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.125,
+      "known_positive": 7,
       "known_explicit_DNP": 0
     },
     "questionable": {
@@ -92,11 +92,11 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 0,
       "finished_checked": 52,
-      "verified_pairs": 30,
+      "verified_pairs": 36,
       "outcome_UNKNOWN": 16,
-      "waiting_historical_reconciliation": 6,
-      "label_missing_or_waiting_fraction": 0.423077,
-      "known_positive": 29,
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.307692,
+      "known_positive": 35,
       "known_explicit_DNP": 1
     }
   },
@@ -1354,30 +1354,49 @@
       "awaiting_finished_checked_game": 0,
       "final_game_not_independently_DNP_checked": 0,
       "finished_checked": 219,
-      "verified_pairs": 0,
+      "verified_pairs": 176,
       "outcome_UNKNOWN": 43,
-      "waiting_historical_reconciliation": 176,
-      "label_missing_or_waiting_fraction": 1.0,
-      "known_positive": 0,
-      "known_explicit_DNP": 0,
-      "verified_only_loss": null
+      "waiting_historical_reconciliation": 0,
+      "label_missing_or_waiting_fraction": 0.196347,
+      "known_positive": 163,
+      "known_explicit_DNP": 13,
+      "verified_only_loss": {
+        "scope": "strict_same_game_same_person_verified_selected_only",
+        "verified_player_games": 176,
+        "verified_ET_dates": 1,
+        "verified_NBA_games": 15,
+        "mean_proper_losses": {
+          "Brier": {
+            "current_baseline": 0.070741,
+            "current_candidate": 0.067005,
+            "frozen_historical_appearance_proxy": 0.14472
+          },
+          "logloss": {
+            "current_baseline": 0.275965,
+            "current_candidate": 0.24807,
+            "frozen_historical_appearance_proxy": 0.446149
+          }
+        },
+        "not_population_p_play_calibration": true,
+        "cannot_ignore_unknown_for_adoption": true
+      }
     }
   },
   "verified_only_matched_proper_scores": {
     "scope": "strict_same_game_same_person_verified_selected_only",
-    "verified_player_games": 3443,
-    "verified_ET_dates": 39,
-    "verified_NBA_games": 266,
+    "verified_player_games": 3619,
+    "verified_ET_dates": 40,
+    "verified_NBA_games": 281,
     "mean_proper_losses": {
       "Brier": {
-        "current_baseline": 0.085301,
-        "current_candidate": 0.069308,
-        "frozen_historical_appearance_proxy": 0.145338
+        "current_baseline": 0.084593,
+        "current_candidate": 0.069196,
+        "frozen_historical_appearance_proxy": 0.145308
       },
       "logloss": {
-        "current_baseline": 0.314589,
-        "current_candidate": 0.247446,
-        "frozen_historical_appearance_proxy": 0.453952
+        "current_baseline": 0.312711,
+        "current_candidate": 0.247477,
+        "frozen_historical_appearance_proxy": 0.453573
       }
     },
     "not_population_p_play_calibration": true,
@@ -1385,45 +1404,45 @@
   },
   "sharp_unknown_label_sensitivity": {
     "completed_checked_pair_denominator": 4194,
-    "verified_pairs": 3443,
-    "unknown_or_pending_labels": 751,
+    "verified_pairs": 3619,
+    "unknown_or_pending_labels": 575,
     "sharp_missing_label_gain_range": {
       "Brier": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": -0.001445,
-          "upper_gain": 0.022735,
+          "lower_gain": 0.003385,
+          "upper_gain": 0.020247,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.090028,
-          "upper_gain": -0.00672,
+          "lower_gain": -0.087921,
+          "upper_gain": -0.021024,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.075959,
-          "upper_gain": 0.000501,
+          "lower_gain": -0.073488,
+          "upper_gain": -0.011825,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
       },
       "logloss": {
         "current_candidate_over_current_baseline": {
-          "lower_gain": -0.028679,
-          "upper_gain": 0.089167,
+          "lower_gain": 0.001883,
+          "upper_gain": 0.080812,
           "positive_favors": "current_candidate",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
-          "lower_gain": -0.250896,
-          "upper_gain": 0.022998,
+          "lower_gain": -0.242552,
+          "upper_gain": -0.029132,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
-          "lower_gain": -0.197363,
-          "upper_gain": 0.029953,
+          "lower_gain": -0.184476,
+          "upper_gain": -0.004514,
           "positive_favors": "frozen_historical_appearance_proxy",
           "both_labels_allowed_for_each_UNKNOWN": true
         }
@@ -1433,8 +1452,8 @@
     "does_not_correct_unissued_player_selection": true
   },
   "ET_date_cluster_bootstrap_if_sufficient": {
-    "ET_dates_resampled": 39,
-    "known_player_games": 3443,
+    "ET_dates_resampled": 40,
+    "known_player_games": 3619,
     "draws": 1000,
     "fixed_seed": 20261027,
     "resampling_unit": "entire_NBA_ET_date",
@@ -1443,22 +1462,22 @@
       "Brier": {
         "current_candidate_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            0.013512,
-            0.018503
+            0.012925,
+            0.018084
           ],
           "positive_favors": "current_candidate"
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
           "95pct_date_cluster_interval": [
-            -0.082098,
-            -0.070319
+            -0.081449,
+            -0.070374
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            -0.066341,
-            -0.05317
+            -0.066955,
+            -0.054232
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         }
@@ -1466,22 +1485,22 @@
       "logloss": {
         "current_candidate_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            0.058318,
-            0.076492
+            0.056121,
+            0.074692
           ],
           "positive_favors": "current_candidate"
         },
         "frozen_historical_appearance_proxy_over_current_candidate": {
           "95pct_date_cluster_interval": [
-            -0.221326,
-            -0.190589
+            -0.220635,
+            -0.192341
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         },
         "frozen_historical_appearance_proxy_over_current_baseline": {
           "95pct_date_cluster_interval": [
-            -0.155942,
-            -0.123117
+            -0.158262,
+            -0.125399
           ],
           "positive_favors": "frozen_historical_appearance_proxy"
         }
