@@ -5,6 +5,7 @@ on:
     paths:
       - 'site/hosting_v629/**'
       - 'scripts/*v629.py'
+      - 'scripts/test_hosting_v629_browser.py'
       - 'docs/NBA_MINUTES_FUTURE_PREREG_20261120.json'
       - '.github/workflows/hosting-v629.yml'
   push:
@@ -12,6 +13,7 @@ on:
     paths:
       - 'site/hosting_v629/**'
       - 'scripts/*v629.py'
+      - 'scripts/test_hosting_v629_browser.py'
       - 'docs/NBA_MINUTES_FUTURE_PREREG_20261120.json'
       - '.github/workflows/hosting-v629.yml'
   workflow_dispatch:
@@ -35,6 +37,8 @@ jobs:
           python -m unittest -v scripts/test_audit_minutes_readiness_v623.py scripts/test_evaluate_minutes_prereg_v623.py
           python scripts/audit_minutes_readiness_v623.py --data-root data --output minutes-audit-v623.json
           python scripts/evaluate_minutes_prereg_v623.py --data-root data --output prereg-future-minutes-v623.json
+      - name: Reject expired, future and mixed browser snapshots
+        run: python -m unittest -v scripts/test_browser_clock_v629.py
       - name: Immutable prediction and transaction engines
         run: |
           python - <<'PY'
@@ -83,6 +87,10 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fixture, replay, actual]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,24 +102,34 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: 'playwright==1.62.0'
           python -m playwright install --with-deps chromium
-      - name: Check comparison, player card, Today and planner with fixture and real public data
+      - name: Read the original complete publication for the Cup regression
+        if: matrix.mode == 'replay'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ceb90a26eafb310b3d55d5f8db107594e007224d
+          path: cup-history
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/live.json
+            /data/schedule.json
+            /data/matchup_difficulty_v1.json
+            /data/model_forecasts_v1.json
+      - name: Test comparison, player card, Today and planner
+        env:
+          MODE: ${{ matrix.mode }}
         run: |
-          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-fixture --mode fixture
-          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-actual --mode actual
+          root=data
+          if [ "$MODE" = replay ]; then root=cup-history/data; fi
+          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 \
+            --data-root "$root" --output "browser-qa-v629-$MODE" --mode "$MODE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nba-v629-browser-actual
-          path: browser-qa-v629-actual/
+          name: nba-v629-browser-${{ matrix.mode }}
+          path: browser-qa-v629-${{ matrix.mode }}/
           retention-days: 3
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: nba-v629-browser-fixture
-          path: browser-qa-v629-fixture/
-          retention-days: 3
-          if-no-files-found: warn
+          if-no-files-found: error
   release:
     needs: [source,browser]
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}

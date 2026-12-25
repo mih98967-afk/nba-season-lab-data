@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Exercise the existing Hosting site with Chromium and an isolated fake guest.
 
-This script neither contacts Firebase nor writes an owner account. Every public
-data request is served from the selected local snapshot. Fixture mode generates
-explicitly synthetic data and proves UI behavior only. Actual mode uses the
-canonical generated feeds, with the browser clock fixed at issuance + 60 s;
-the release builder separately checks real wall-clock data freshness.
+This script neither contacts Firebase nor writes an owner account. Fixture mode uses synthetic data.
+Replay mode uses one hash-pinned public Cup snapshot at its historical time.
+Only actual mode uses current UTC and is eligible for release. The builder
+re-checks freshness independently before packaging.
 """
 from __future__ import annotations
 
@@ -35,16 +34,45 @@ def parse_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def difficulty_snapshot_is_fresh(as_of_utc, replay_tick, actual_mode, wall_now=None):
-    """Replayed forecast time and current wall time are distinct clocks.
+# Main publication ceb90a26eafb310b3d55d5f8db107594e007224d.
+# The archived four-file replay must exercise the Cup branch even after December.
+REPLAY_DIGESTS = {
+    "model_forecasts_v1.json": "a06428cfd00655f03d0baa827f793d96f551ee818b4cf492e741153b2e9e7206",
+    "matchup_difficulty_v1.json": "809774e0697a268ef43a52d3e381b890434996181a487b0dd06d3bc1fc0515d5",
+    "schedule.json": "df426ac65582d8f1543ae4c221f5f2565870c0d70820a54711b2927e640bfde2",
+    "live.json": "3524363632bca545c62e5c405fb2785d9e445f2a854066d58bca904220915173",
+}
 
-    The difficulty generator runs after issuing the forecast, so its timestamp
-    can legitimately be newer than the UI replay tick. Do not relax the 72 h
-    limit or permit future snapshots in actual mode.
-    """
-    reference = (wall_now or datetime.now(UTC)) if actual_mode else replay_tick
-    observed = parse_time(as_of_utc)
-    return reference - timedelta(hours=72) <= observed <= reference
+
+def check_snapshot_clock(data, tick):
+    forecast, difficulty, schedule, live = (data[name] for name in DATA_NAMES)
+    issued = parse_time(forecast["issued_at_utc"])
+    assert parse_time(forecast["source_capture_completed_at_utc"]) <= issued <= tick, "FUTURE_FORECAST_OR_CAPTURE"
+    assert tick < parse_time(forecast["valid_until_utc"]), "FORECAST_EXPIRED"
+    for label, value, hours in (("LIVE", live["updated_at_utc"], 24),
+                                ("SCHEDULE", schedule["updated_at_utc"], 72),
+                                ("DIFFICULTY", difficulty["as_of_utc"], 72)):
+        assert timedelta(0) <= tick - parse_time(value) <= timedelta(hours=hours), label + "_STALE_OR_FUTURE"
+
+
+def browser_inputs(mode, data_root, base):
+    if mode == "fixture":
+        data, tick = make_fixture(base)
+        payloads = {name: encoded(value) for name, value in data.items()}
+        purpose = "Synthetic UI test only"
+    else:
+        payloads = {name: (data_root / name).read_bytes() for name in DATA_NAMES}
+        data = {name: json.loads(value) for name, value in payloads.items()}
+        if mode == "replay":
+            assert {k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()} == REPLAY_DIGESTS, "CUP_REPLAY_HASH_MISMATCH"
+            tick = parse_time("2026-11-30T16:18:01Z")
+            purpose = "Historical Cup publication, UI regression only"
+        else:
+            assert mode == "actual"
+            tick = datetime.now(UTC)
+            purpose = "UTC wall clock at QA start"
+    check_snapshot_clock(data, tick)
+    return data, payloads, tick, purpose
 
 
 def encoded(value):
@@ -157,7 +185,7 @@ def main():
     parser.add_argument("--site-dir", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=["fixture", "actual"], required=True)
+    parser.add_argument("--mode", choices=["fixture", "replay", "actual"], required=True)
     parser.add_argument("--browser-executable", type=Path, help="Optional normally installed Chromium; no security flags are changed")
     args = parser.parse_args()
     site, data_root, output = args.site_dir.resolve(), args.data_root.resolve(), args.output.resolve()
@@ -168,34 +196,18 @@ def main():
     blocked_writes, blocked_external, reads, errors = [], [], [], []
     try:
         base = json.loads((site / "data/base.json").read_text())
-        if args.mode == "fixture":
-            data, tick = make_fixture(base)
-        else:
-            data = {name: json.loads((data_root / name).read_text()) for name in DATA_NAMES}
-            tick = max(parse_time(data[DATA_NAMES[0]]["issued_at_utc"]),
-                       parse_time(data[DATA_NAMES[1]]["as_of_utc"]),
-                       parse_time(data[DATA_NAMES[2]]["updated_at_utc"]),
-                       parse_time(data[DATA_NAMES[3]]["updated_at_utc"])) + timedelta(seconds=60)
+        data, payloads, tick, purpose = browser_inputs(args.mode, data_root, base)
         forecast, difficulty, schedule, live = (data[name] for name in DATA_NAMES)
         assert forecast["schema_version"] == 1 and forecast["kind"] == "nba_per_game_model_forecasts"
         assert forecast["status"] == "ready" and forecast["model_policy"]["site_default"] is True
-        assert parse_time(forecast["source_capture_completed_at_utc"]) <= parse_time(forecast["issued_at_utc"]) < tick < parse_time(forecast["valid_until_utc"])
         assert difficulty["schema"] == "nba_matchup_difficulty_v1" and len(difficulty["opponents"]) == 30
         assert difficulty["production_forecasts_adjusted"] is False
         assert all(set(["ALL", *POSITIONS]) <= set(row) for row in difficulty["opponents"].values())
         assert schedule["schema_version"] == 1 and 1100 <= len(schedule["games"]) <= 1230
         assert live["schema_version"] == 4 and live["mode"] == "live_sync"
-        # UI replay uses a clock fixed 60 s after forecast issuance. The
-        # difficulty snapshot is produced later in the same pipeline, so
-        # checking its wall-clock timestamp against that replay clock would
-        # reject a valid, fresh snapshot as "from the future".
-        # Keep the strict <=72 h freshness requirement against the actual
-        # verification clock; the release builder checks it independently.
-        assert difficulty_snapshot_is_fresh(difficulty["as_of_utc"], tick, args.mode == "actual"), "DIFFICULTY_SNAPSHOT_NOT_FRESH"
         state = guest_state(base, forecast, tick)
-        payloads = {name: encoded(value) for name, value in data.items()}
-        report.update({"clock_utc": stamp(tick), "clock_purpose": "UI replay at issuance + 60 seconds; real freshness is a separate release gate",
-                       "data_sha256": {name: hashlib.sha256((data_root / name).read_bytes() if args.mode == "actual" else payloads[name]).hexdigest() for name in DATA_NAMES},
+        report.update({"clock_utc": stamp(tick), "clock_purpose": purpose,
+                       "data_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
                        "source_sha256": {name: hashlib.sha256((site / name).read_bytes()).hexdigest() for name in ["index.html", "styles.css", "app.js", "forecast_runtime.js", "schedule_difficulty.js", "forecast_styles.css"]},
                        "forecast_rows": len(forecast["rows"]), "schedule_games": len(schedule["games"]),
                        "position_ratings": sum(len(row) for row in difficulty["opponents"].values()),
@@ -262,6 +274,11 @@ def main():
             assert page.locator(".model-mode-bar").count() == 1
             assert "Новая модель FP и участия" in page.locator(".model-mode-bar").inner_text()
             check_page("desktop new-model default"); shot("01_today_desktop.png")
+            for width, height in [(390, 844), (320, 700)]:
+                page.set_viewport_size({"width": width, "height": height})
+                check_page(f"Today default {width}px")
+                shot(f"today_{width}.png")
+            page.set_viewport_size({"width": 1440, "height": 1040})
             cup_start = datetime(2026, 12, 4, tzinfo=UTC)
             cup_end = datetime(2026, 12, 11, 12, tzinfo=UTC)
             unassigned = schedule.get("completeness", {}).get("unassigned_or_unavailable_games", 0)
@@ -334,27 +351,39 @@ def main():
                 page.locator('#navigation [data-tab="today"]').click()
             # PR206: exercise the real optimizer UI on certified actual Cup data.
             # A known short window must not be blocked by the league-wide gap.
-            if certified and tick < cup_start - timedelta(hours=1) and crosses_gap(14):
+            preview_available = certified and tick < cup_start - timedelta(hours=1) and crosses_gap(14)
+            if args.mode == "replay":
+                assert preview_available, "Pinned replay must exercise both Cup previews"
+            if preview_available:
                 page.locator('#navigation [data-tab="planner"]').click()
                 page.select_option("#multi-days", "14")
                 before_preview = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
                 journal_before = page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')")
-                assert page.locator('[data-action="calculate-multi"]').is_disabled()
-                assert "Планирование доступно в двух режимах ниже" in page.locator("#multi-panel").inner_text()
-                assert "Полный горизонт" in page.locator('[data-action="calculate-multi"]').inner_text()
+                assert page.locator('[data-action="calculate-multi"]').count() == 0, "Do not show the duplicate unavailable full-period action"
+                assert "Полный расчёт недоступен" in page.locator("#multi-panel").inner_text()
+                assert page.locator('[data-action="cup-preview-safe"]').is_enabled()
+                assert page.locator('[data-action="cup-preview-assigned"]').is_enabled()
                 page.locator('[data-action="multi-options-toggle"]').click()
                 page.select_option("#multi-moves", "1")
                 page.locator('[data-action="cup-preview-safe"]').click(timeout=60000)
                 result = page.locator('[data-cup-preview-result="safe"]')
                 assert result.is_visible(), "Known Cup planning window was not calculated"
                 assert result.locator('[data-cup-route="keep"]').count() == 1
-                assert "KEEP:" in result.inner_text()
+                assert "Оставить состав" in result.inner_text()
+                assert result.locator(".cup-preview-method").get_attribute("open") is None
+                assert result.locator(".cup-keep").count() == 1
+                assert page.locator('[data-action="cup-preview-safe"]').get_attribute("aria-pressed") == "true"
                 check_page("certified short planning preview"); shot("18_cup_safe_preview.png")
                 page.locator('[data-action="cup-preview-assigned"]').click(timeout=60000)
                 partial_preview = page.locator('[data-cup-preview-result="assigned"]')
                 assert partial_preview.is_visible()
                 assert "не итог периода и не нижняя граница" in partial_preview.inner_text()
                 assert partial_preview.locator('[data-cup-route="keep"]').count() == 1
+                assert page.locator('[data-action="cup-preview-assigned"]').get_attribute("aria-pressed") == "true"
+                assert partial_preview.locator(".cup-preview-method").get_attribute("open") is None
+                partial_preview.locator(".cup-preview-method summary").click()
+                assert partial_preview.locator(".cup-preview-method").get_attribute("open") is not None
+                partial_preview.locator(".cup-preview-method summary").click()
                 assert not partial_preview.locator('[data-multi-apply], [data-journal-freeze]').count()
                 assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_preview
                 assert page.evaluate("localStorage.getItem('nba-season-lab-local-decision-journal-v1')") == journal_before
@@ -362,7 +391,7 @@ def main():
                 check_page("320px assigned preview"); shot("19_cup_assigned_preview_320.png")
                 page.set_viewport_size({"width":1440,"height":1040})
                 page.locator('#navigation [data-tab="today"]').click()
-                report["checks"].append("actual Cup safe/assigned planner click, KEEP, partial label, no state/journal writes")
+                report["checks"].append("Cup safe/assigned planner click, KEEP, partial label, no state/journal writes")
             journal = page.locator(".today-research-toggle")
             assert journal.count() == 1 and journal.get_attribute("open") is None
             journal.locator("summary").click()
@@ -584,6 +613,8 @@ def main():
             assert not errors, errors
             assert not blocked_writes, blocked_writes
             report["checks"].append("no JS errors, no network writes, original guest roster/cash/history preserved")
+            if args.mode == "actual":
+                check_snapshot_clock(data, datetime.now(UTC))
             report["status"] = "PASS"
             browser.close(); browser = None
     except Exception as error:
