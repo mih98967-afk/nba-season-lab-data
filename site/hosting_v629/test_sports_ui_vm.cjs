@@ -25,7 +25,10 @@ const window={NBATransferGuard:require('./transfer_guard.js'),NBAScoreAudit:requ
 const ctx={window,document,localStorage,location:{protocol:'file:'},Date,Intl,Math,Number,String,Array,Map,Set,JSON,
  console,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},fetch:()=>Promise.reject(Error('Unexpected external fetch'))};
 vm.runInNewContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx,{timeout:10000,filename:'app.js'});
-assert.match(view.innerHTML,/Нужна ли замена сегодня/);
+const todayTitle=/<h1>Сегодня<\/h1>/;
+assert.match(view.innerHTML,todayTitle);
+assert.match(view.innerHTML,/class="[^"]*today-onboarding[^"]*"/);
+assert.match(view.innerHTML,/<button[^>]*data-tabto="overview"[^>]*>Добавить состав<\/button>/);
 let roster=[],teams={};const positions={};
 for(const pos of ['PG','SG','SF','PF','C']){
  for(const p of window.PythosNBA.base.players.filter(x=>x.pos===pos)){
@@ -37,7 +40,9 @@ for(const pos of ['PG','SG','SF','PF','C']){
 assert.equal(roster.length,10);
 let s=window.PythosNBA.getState();s.roster=roster;s.initialRoster=roster.slice();s.initialEpoch=Date.parse('2026-10-20T00:00:00Z');s.cash=100;s.executed=[];s.draft=[];
 window.PythosNBA.setState(s);
-assert.match(view.innerHTML,/Нужна ли замена сегодня/);
+assert.match(view.innerHTML,todayTitle);
+assert.doesNotMatch(view.innerHTML,/class="[^"]*today-onboarding[^"]*"/);
+assert.match(view.innerHTML,/class="today-main"/);
 handlers['nav:click']({target:{closest:()=>({dataset:{tab:'overview'}})}});
 assert.match(view.innerHTML,/Сверить со Sports.ru/);
 assert.match(view.innerHTML,/Осталось замен · Пн 15:00/);
