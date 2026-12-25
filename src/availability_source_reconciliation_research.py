@@ -175,7 +175,7 @@ def build(ledger, nonout, nba_out, nba_inactive, selection, shadow, now):
                                    tip, now, "NBA Stats InactivePlayers")
                 stats_reason = inactive.get("why_unknown")
                 stats_verified = inactive["outcome"] in SEPARATE_NONPLAY
-                if stats_verified and not inactive.get("matched_explicit_official_inactive"):
+                if stats_verified and inactive.get("matched_explicit_official_inactive") is not True:
                     raise ValueError("NBA inactive verified without explicit person row")
             else:
                 stats_reason, stats_verified = "pending_independent_inactive_review", False
@@ -207,8 +207,10 @@ def build(ledger, nonout, nba_out, nba_inactive, selection, shadow, now):
                 raise ValueError("Claimed observed NBA source lacks SHA256")
         elif src_sha is not None:
             raise ValueError("Source fingerprint without verified observation")
-        if src_verdict in SEPARATE_NONPLAY and not roster_member:
+        if src_verdict in SEPARATE_NONPLAY and roster_member is not True:
             raise ValueError("NBA nonplay requires game-specific matched same team athlete")
+        if src_verdict in SEPARATE_NONPLAY and (not sourced or src_why or conflict):
+            raise ValueError("NBA nonplay requires observed, unambiguous game evidence")
         if src_verdict == "UNKNOWN" and stats_verified and not is_out:
             raise ValueError("Inactive verification not attached to original OUT case")
         source_reason = source_class(src_verdict, src_why, conflict)
@@ -240,6 +242,11 @@ def build(ledger, nonout, nba_out, nba_inactive, selection, shadow, now):
             "p_play_result_still_UNKNOWN": True,
             "training_negative_created": False,
         })
+    # The independently emitted histogram distinguishes inactive from active
+    # nonplay even when both statuses have a verified same-team person.
+    verdicts = Counter(row["independent_NBA_verdict"] for row in non.values())
+    if dict(verdicts) != nonout.get("by_independent_NBA_verdict"):
+        raise ValueError("Independent non-OUT verdict totals disagree with source")
     if len(records) != len(unknown):
         raise ValueError("Incomplete evidence reconstruction")
     return {
