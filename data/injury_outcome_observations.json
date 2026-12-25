@@ -2,13 +2,13 @@
   "schema_version": 2,
   "status": "prospective_observation_only_no_model_adoption",
   "model_status": "research_only_not_deployed",
-  "updated_at_utc": "2026-12-25T16:02:18Z",
+  "updated_at_utc": "2026-12-25T21:40:42Z",
   "unit_of_analysis": "unique_sports_ru_player_id_x_verified_scheduled_game_id",
   "archive_report_events": 5087,
   "eligible_unique_player_games": 2498,
-  "verified_played": 444,
+  "verified_played": 445,
   "verified_dnp": 0,
-  "unlisted_unknown": 2008,
+  "unlisted_unknown": 2013,
   "qa": {
     "not_known_before_lock": 65,
     "schedule_tipoff_changed": 66,
@@ -16,8 +16,9 @@
     "player_games_with_multiple_reports": 1501,
     "not_known_at_monday_15_msk": 2402,
     "telegram_context_unverified": 1967,
-    "future_game": 33,
-    "missing_row_unknown": 2008,
+    "missing_row_unknown": 2013,
+    "not_verified_final": 2,
+    "future_game": 25,
     "player_games_with_status_revision": 142,
     "conflicting_player_team_or_fixture": 12,
     "known_at_monday_15_msk": 96,
@@ -25,7 +26,8 @@
   },
   "by_status": {
     "available": {
-      "future_game": 3,
+      "not_verified_final": 1,
+      "future_game": 2,
       "played_verified": 135,
       "missing_row_unknown": 16,
       "incomplete_active_boxscore": 1
@@ -35,8 +37,9 @@
       "incomplete_active_boxscore": 1
     },
     "out": {
-      "future_game": 23,
-      "missing_row_unknown": 1757,
+      "missing_row_unknown": 1762,
+      "not_verified_final": 1,
+      "future_game": 17,
       "incomplete_active_boxscore": 6,
       "played_verified": 1
     },
@@ -46,8 +49,8 @@
       "missing_row_unknown": 10
     },
     "questionable": {
-      "future_game": 4,
-      "played_verified": 223,
+      "played_verified": 224,
+      "future_game": 3,
       "missing_row_unknown": 176,
       "incomplete_active_boxscore": 5
     }
@@ -78,7 +81,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "future_game",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -106,7 +109,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "future_game",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -126,7 +129,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "future_game",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -154,8 +157,10 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "future_game",
-      "membership_evidence": "unknown"
+      "outcome": "played_verified",
+      "membership_evidence": "same_team_game_matched_active_boxscore",
+      "minutes": 15.0,
+      "sports_ru_fp": -2.0
     },
     {
       "game_id": "espn_401909097",
@@ -182,7 +187,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "future_game",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -210,7 +215,7 @@
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
-      "outcome": "future_game",
+      "outcome": "missing_row_unknown",
       "membership_evidence": "unknown"
     },
     {
@@ -230,7 +235,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "future_game",
+      "outcome": "not_verified_final",
       "membership_evidence": "unknown"
     },
     {
@@ -250,7 +255,7 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": null,
-      "outcome": "future_game",
+      "outcome": "not_verified_final",
       "membership_evidence": "unknown"
     },
     {
@@ -326,11 +331,11 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 1,
       "telegram_context": {
-        "signal_id": "nba_injurynews/54938:n030:6",
-        "status": "probable",
-        "published_at": "2026-12-25T15:00:36Z",
-        "first_seen_at": "2026-12-25T15:48:06Z",
-        "url": "https://t.me/nba_injurynews/54938",
+        "signal_id": "nba_injurynews/54951:n030:0",
+        "status": "injury_update",
+        "published_at": "2026-12-25T21:13:39Z",
+        "first_seen_at": "2026-12-25T21:21:43Z",
+        "url": "https://t.me/nba_injurynews/54951",
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
@@ -374,11 +379,11 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 1,
       "telegram_context": {
-        "signal_id": "nba_injurynews/54938:n292:7",
-        "status": "probable",
-        "published_at": "2026-12-25T15:00:36Z",
-        "first_seen_at": "2026-12-25T15:48:06Z",
-        "url": "https://t.me/nba_injurynews/54938",
+        "signal_id": "nba_injurynews/54948:n292:0",
+        "status": "injury_update",
+        "published_at": "2026-12-25T20:15:39Z",
+        "first_seen_at": "2026-12-25T21:21:43Z",
+        "url": "https://t.me/nba_injurynews/54948",
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
@@ -626,11 +631,11 @@
       "official_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_06_45AM.pdf",
       "official_versions_observed_before_lock": 2,
       "telegram_context": {
-        "signal_id": "nba_injurynews/54938:n198:20",
-        "status": "questionable",
-        "published_at": "2026-12-25T15:00:36Z",
-        "first_seen_at": "2026-12-25T15:48:06Z",
-        "url": "https://t.me/nba_injurynews/54938",
+        "signal_id": "nba_injurynews/54945:n198:0",
+        "status": "out",
+        "published_at": "2026-12-25T19:08:38Z",
+        "first_seen_at": "2026-12-25T21:21:43Z",
+        "url": "https://t.me/nba_injurynews/54945",
         "fixture_verified": false,
         "verification": "unconfirmed_player_context_only"
       },
