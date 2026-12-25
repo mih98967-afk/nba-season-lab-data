@@ -122,12 +122,42 @@ class AvailabilityProof(unittest.TestCase):
         data[1]["records"][0]["source_first_observed_at_utc"]="2030-01-01T00:00:00Z"
         with self.assertRaises(ValueError):self.evaluate(data)
     def test_forged_negative_and_inactive_same_team_checks(self):
+        # The leading record changes as games arrive and can already be a
+        # verified nonplay. Construct the exact contradiction being tested.
         data=deepcopy(self.sources)
-        data[3]["records"][0]["outcome"]="VERIFIED_OFFICIAL_NBA_INACTIVE_LIST"
-        with self.assertRaises(ValueError):self.evaluate(data)
+        data[3]["records"][0].update(outcome="VERIFIED_OFFICIAL_NBA_INACTIVE_LIST",
+                                     matched_explicit_official_inactive=False)
+        with self.assertRaisesRegex(ValueError, "without explicit person row"):
+            self.evaluate(data)
         data=deepcopy(self.sources)
-        data[1]["records"][0]["independent_NBA_verdict"]="VERIFIED_ACTIVE_NONPLAY"
-        with self.assertRaises(ValueError):self.evaluate(data)
+        data[1]["records"][0].update(independent_NBA_verdict="VERIFIED_ACTIVE_NONPLAY",
+                                     official_game_day_team_membership_verified=False)
+        with self.assertRaisesRegex(ValueError, "matched same team athlete"):
+            self.evaluate(data)
+
+    def test_even_same_team_nonplay_needs_unambiguous_evidence(self):
+        for change in ({"conflict_requires_review": True},
+                       {"why_unknown": "NBA_active_without_explicit_nonplay_reason"},
+                       {"source_first_observed_at_utc": None, "source_canonical_sha256": None}):
+            with self.subTest(change=change):
+                data=deepcopy(self.sources)
+                row=data[1]["records"][0]
+                row.update(independent_NBA_verdict="VERIFIED_ACTIVE_NONPLAY",
+                           official_game_day_team_membership_verified=True)
+                row.update(change)
+                with self.assertRaisesRegex(ValueError, "unambiguous game evidence"):
+                    self.evaluate(data)
+
+    def test_independent_verdict_totals_are_order_invariant(self):
+        data=deepcopy(self.sources)
+        data[1]["records"].reverse()
+        self.assertEqual(self.evaluate(data)["case_records"],self.evaluate()["case_records"])
+        totals=data[1]["by_independent_NBA_verdict"]
+        key="VERIFIED_ACTIVE_NONPLAY"
+        totals[key]=totals.get(key,0)+1
+        with self.assertRaisesRegex(ValueError, "verdict totals"):
+            self.evaluate(data)
+
     def test_stale_selection_denominator_abstains(self):
         data=deepcopy(self.sources)
         data[4]["unknown_postgame_results"]+=1
