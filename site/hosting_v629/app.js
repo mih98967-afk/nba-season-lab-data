@@ -980,6 +980,109 @@ function todayForecastCoverageV628(roster,players,games,start,days,modelCovers,m
  return {available:true,modelled,fallback:total-modelled-missing,missing,total,
   note:'Coverage is a count of usable exact player-game forecasts, not accuracy or confirmed Sports.ru credit.'};
 }
+// Today v4: exact fantasy-week boundaries, arena civil weekdays; display only.
+const TODAY_ARENA_ZONE_V4=Object.fromEntries([
+ ['America/New_York','ATL BOS BKN CHA CLE DET IND MIA NYK ORL PHI TOR WAS'],
+ ['America/Chicago','CHI DAL HOU MEM MIL MIN NOP OKC SAS'],
+ ['America/Denver','DEN UTA'],['America/Phoenix','PHX'],
+ ['America/Los_Angeles','GSW LAC LAL POR SAC']
+].flatMap(([zone,clubs])=>clubs.split(' ').map(club=>[club,zone])));
+const TODAY_CLUB_COLOR_V4={ATL:'#a43522',BOS:'#126345',BKN:'#494949',CHA:'#00656c',CHI:'#ad1935',CLE:'#793047',DAL:'#185678',DEN:'#25446d',DET:'#154b9b',GSW:'#245497',HOU:'#a3263a',IND:'#796020',LAC:'#a52a39',LAL:'#5d3182',MEM:'#375485',MIA:'#862b42',MIL:'#1f573d',MIN:'#1c5069',NOP:'#775221',NYK:'#155a9a',OKC:'#0f6394',ORL:'#095998',PHI:'#17518b',PHX:'#59378e',POR:'#902e27',SAC:'#59378e',SAS:'#4f5054',TOR:'#8e2639',UTA:'#56428b',WAS:'#803245'};
+function todayArenaDayV4(g){
+ const zone=TODAY_ARENA_ZONE_V4[g.home];
+ if(!zone||!Number.isFinite(g.epoch))return null;
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(g.epoch).map(x=>[x.type,x.value]));
+ const date=parts.year+'-'+parts.month+'-'+parts.day;
+ return {date,weekday:(new Date(date+'T12:00:00Z').getUTCDay()+6)%7,zone};
+}
+function todayGameFPV4(p,g,tick,feedReady,calendarReady,actuals){
+ const arena=todayArenaDayV4(g),past=g.epoch<tick||g.status==='final';
+ const matching=actuals.filter(r=>r.game_id===g.id&&(r.team===g.home||r.team===g.away));
+ const exact=matching.length===1?matching[0]:null;
+ const status=past?null:verifiedOfficialForGame(p,g);
+ let fp=null,source='Н/д',kind='unknown';
+ if(past){
+  if(publicFeedValidated&&g.status==='final'&&exact&&exact.played===true&&Number.isFinite(exact.fp)){
+   fp=exact.fp;source='Факт NBA (не начисление Sports.ru)';kind='actual';
+  }
+ }else if(calendarReady&&feedReady){
+  if(status?.status==='out'){fp=0;source='Подтверждённый NBA OUT';kind='out';}
+  else{
+   const mu=learnedMean(p,g),q=probability(p,g);
+   if(Number.isFinite(mu)&&Number.isFinite(q)){
+    fp=mu*q;kind=researchForGame(p,g)?'model':'fallback';
+    source=kind==='model'?'Матчевая модель FP':'Резервная оценка FP';
+   }
+  }
+ }
+ return {g,arena,past,fp,source,kind,status};
+}
+function todayPlayerWeeksV4(p,tick,feedReady,games,actuals){
+ const first=fantasyWeekStartV629(tick);
+ const relevant=games.filter(g=>Number.isFinite(g.epoch)&&g.epoch>=first&&g.epoch<first+21*86400000&&
+  (p.team===g.home||p.team===g.away||(g.epoch<tick&&actuals.some(r=>r.game_id===g.id&&(r.team===g.home||r.team===g.away)))));
+ return [0,1,2].map(i=>{
+  const start=first+i*7*86400000,end=start+7*86400000;
+  const covered=calendarCoverage(start,7).ok;
+  const entries=relevant.filter(g=>g.epoch>=start&&g.epoch<end).map(g=>todayGameFPV4(p,g,tick,feedReady,covered,actuals));
+  const slots=Array.from({length:7},()=>[]);
+  const unplaced=[];
+  for(const x of entries){if(x.arena)slots[x.arena.weekday].push(x);else unplaced.push(x);}
+  const sum=rows=>rows.length===0?0:rows.some(x=>x.fp===null)?null:rows.reduce((n,x)=>n+x.fp,0);
+  return {start,end,covered,entries,slots,unplaced,actual:covered&&publicFeedValidated?sum(entries.filter(x=>x.past)):null,forecast:covered&&feedReady?sum(entries.filter(x=>!x.past)):null,
+   total:covered&&feedReady?sum(entries):null};
+ });
+}
+function todayFPTextV4(x){return Number.isFinite(x)?round(x,1):'?';}
+function todayWeekRowV4(w,summary,tick){
+ const d=marketISO(w.start).slice(5).split('-').reverse().join('.');
+ const label=d+' · '+(w.covered?w.entries.length:'н/д')+' матчей';
+ if(summary)return '<span class="today-fp-week today-fp-summary" aria-label="'+esc(label)+'"><span class="today-fp-date">'+d+'</span>'+
+  [w.actual,w.forecast,w.total].map((x,i)=>'<span class="today-fp-cell '+(i===0?'is-past':'')+'" title="'+['Факт NBA','Прогноз','Сумма (факт NBA + прогноз)'][i]+'">'+todayFPTextV4(x)+'</span>').join('')+'</span>';
+ const cells=w.slots.map((xs,i)=>{
+  const day=w.start+i*86400000;
+  if(!xs.length)return '<span class="today-fp-cell is-empty '+(day+86400000<=tick?'is-past':'')+'" title="'+(w.covered?'Матч не назначен':'Календарь не подтверждён')+'">'+(w.covered?'·':'?')+'</span>';
+  return '<span class="today-fp-slot">'+xs.map(x=>{
+   const title=x.arena.date+' · '+x.g.away+' @ '+x.g.home+' · '+x.source+' · '+(x.fp===null?'н/д':todayFPTextV4(x.fp)+' FP');
+   return '<span class="today-fp-cell '+(x.past?'is-past ':'')+(todayFPTextV4(x.fp).length>4?'is-compact ':'')+'is-'+x.kind+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+todayFPTextV4(x.fp)+(x.kind==='fallback'?'<sup>*</sup>':'')+'</span>';
+  }).join('')+'</span>';
+ }).join('');
+ return '<span class="today-fp-week" aria-label="'+esc(label)+'"><span class="today-fp-date">'+d+'</span><span class="today-fp-count">'+(w.covered?w.entries.length:'?')+'</span>'+cells+'</span>'+
+  (w.unplaced.length?'<span class="today-fp-unplaced">? · '+w.unplaced.length+' матч(а) без civil date арены</span>':'');
+}
+function todayCardsV4(tick,valid,official,quotaText){
+ const grouped=window.NBATeamCourtLayout?.group(S.roster,P);
+ const byPosition=grouped?.byPosition||Object.fromEntries(POS.map(pos=>[pos,S.roster.filter(id=>P[id]?.pos===pos)]));
+ const games=normalizedGames(),actuals=actualByPlayer(),summary=UI.todayFPMode==='week';
+ const card=(id,pos)=>{
+  const p=P[id];if(!p)return '';
+  const weeks=todayPlayerWeeksV4(p,tick,valid.feedReady,games,actuals[id]||[]);
+  const next=games.find(g=>g.epoch>=tick&&g.status!=='final'&&(g.home===p.team||g.away===p.team));
+  const nextVerified=next&&calendarCoverage(tick,(next.epoch-tick+1)/86400000).ok;
+  const report=official.find(e=>e.playerId===id);
+  const manual=S.medical?.[id]==='out'?'OUT (ручн.)':S.medical?.[id]==='questionable'?'Под вопросом (ручн.)':'';
+  const risk=report?'NBA '+report.status.toUpperCase():manual;
+  const nextStatus=nextVerified?verifiedOfficialForGame(p,next):null;
+  const status=risk||(nextStatus?.status==='out'?'NBA OUT':'');
+  const lock=nextVerified?next.epoch-30*60000:null;
+  const nextText=nextVerified?(p.team===next.home?'vs '+next.away:'@ '+next.home):'Матч н/д';
+  const price=Number.isFinite(prices(id))?round(prices(id)):'н/д';
+  return '<button type="button" data-player="'+esc(id)+'" class="today-player-v4 '+(status?'has-risk ':'')+'today-position-'+pos.toLowerCase()+'" style="--club:'+ (TODAY_CLUB_COLOR_V4[p.team]||'#62574a')+'" aria-label="'+esc(p.name+', '+p.team+', '+pos+' — открыть игрока')+'">'+
+   '<span class="today-player-band"><span><b>'+esc(p.team)+'</b><span class="today-pos">'+esc(pos)+'</span></span><span title="Цена в сервисе, сверь Sports.ru">≈ '+esc(price)+'</span></span>'+
+   '<span class="today-player-identity"><strong title="'+esc(p.name)+'">'+esc(p.name)+'</strong>'+
+   '<span class="today-next-v4"><b>'+esc(nextText)+'</b><span title="Блокировка T−30 МСК">'+(lock===null?'':lock<=tick?'🔒 Закрыто':'🔒 '+dateText(lock))+'</span></span>'+
+   (status?'<span class="today-player-alert">'+esc(status)+'</span>':'')+'</span>'+
+   '<span class="today-matchgrid-v4 '+(summary?'is-summary':'')+'">'+(summary?'<span class="today-fp-week today-fp-summary today-fp-labels"><span>Неделя</span><span>Факт</span><span>Прогноз</span><span>Всего</span></span>':'')+weeks.map(w=>todayWeekRowV4(w,summary,tick)).join('')+'</span></button>';
+ };
+ const manualRisks=S.roster.filter(id=>['out','questionable'].includes(S.medical?.[id])&&!official.some(e=>e.playerId===id));
+ const signals=[...official.map(e=>({id:e.playerId,text:(P[e.playerId]?.name||e.playerName)+' · NBA '+e.status.toUpperCase()})),...manualRisks.map(id=>({id,text:P[id]?.name+' · '+(S.medical[id]==='out'?'OUT':'под вопросом')+' (ручн.)'}))];
+ return '<section class="today-roster-v4" aria-label="Состав, три недели"><div class="today-roster-toolbar"><div class="today-roster-balance"><span>'+esc(dateText(tick))+' МСК</span><b>Касса '+(valid.cashReady?round(S.cash):'н/д')+'</b><span>'+esc(quotaText)+'</span></div>'+
+  '<div class="view-switch" role="group" aria-label="FP"><button data-action="today-fp-games" aria-pressed="'+(!summary)+'">По матчам</button><button data-action="today-fp-week" aria-pressed="'+summary+'">За неделю</button></div></div>'+
+  (signals.length?'<div class="today-roster-signals">'+signals.map(s=>'<button type="button" data-player="'+esc(s.id)+'">'+esc(s.text)+'</button>').join('')+'</div>':'')+
+  '<div class="today-courts-v4">'+[0,1].map(i=>'<div class="today-surface-v4" aria-label="Пятёрка '+(i+1)+'">'+halfCourtSvg()+['PF','C','SG','SF','PG'].map(pos=>card(byPosition[pos][i],pos)).join('')+'</div>').join('')+'</div>'+
+  '<div class="today-fp-legend"><span>Приглушено — прошедшие дни · факты NBA, не начисления Sports.ru</span><span>FP — прогноз · * резервная оценка · ? н/д</span><span>Дни арены · недели Пн 15:00 МСК</span></div></section>';
+}
+
 function todayPage(){
  const tick=now(), valid=advicePreflight(7,tick),complete=valid.rosterReady;
  const updated=Date.parse(LIVE?.updated_at_utc||'');
@@ -1095,6 +1198,7 @@ function todayPage(){
  const rows=topGames.map(g=>`<div class="today-game"><span><b>${esc(g.away)} @ ${esc(g.home)}</b><small>${esc(S.roster.filter(id=>P[id]?.team===g.home||P[id]?.team===g.away).map(id=>P[id]?.name).filter(Boolean).join(', '))}</small></span><time>${dateText(g.epoch)} МСК</time></div>`).join('');
  if(brief.state==='onboarding'||brief.state==='fix_roster')return `<header class="today-heading"><div><h1>Сегодня</h1></div></header><section class="card today-decision today-onboarding"><h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p><div class="today-actions">${primary}</div></section>`;
  return `<header class="today-heading"><div><h1>Сегодня</h1></div></header>
+ ${complete?todayCardsV4(tick,valid,official,quotaText):''}
  <div class="today-main"><section class="card today-decision today-decision--${esc(brief.state)}">
  <h2>${esc(brief.title)}</h2><p class="today-lead">${esc(brief.description)}</p>
  ${quickRoute}
@@ -2958,7 +3062,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-action],[
  if(el.dataset.shortlist){UI.plannerTask='specific';UI.plannerIn=el.dataset.shortlist;UI.plannerBuy=null;UI.quickPreview=null;view();document.getElementById('planner-manual')?.scrollIntoView({block:'start',behavior:'smooth'});return;}
  if(el.dataset.removeDraft!==undefined){S.draft.splice(Number(el.dataset.removeDraft),1);save();view();return;}
  if(el.dataset.priceReset){delete S.prices[el.dataset.priceReset];save();view();return;}
- switch(el.dataset.action){case 'verified-short-window':{const days=verifiedShortDaysV629();if(!days){showMsg('Нет полностью подтверждённого короткого периода.');break;}UI.marketPeriod='days';UI.marketDays=days;UI.marketLimit=50;if(tab==='players'){view();}else{UI.marketView=S.roster.length===10?'mine':'all';setTab('players');}break;}case 'difficulty-toggle-more':UI.difficultyShowAll=!UI.difficultyShowAll;view();break;case 'open-difficulty':UI.calendarQuick='difficulty';tab='calendar';view();window.scrollTo({top:0,behavior:'instant'});break;case 'market-review-best':{
+ switch(el.dataset.action){case 'today-fp-games':UI.todayFPMode='games';view();break;case 'today-fp-week':UI.todayFPMode='week';view();break;case 'verified-short-window':{const days=verifiedShortDaysV629();if(!days){showMsg('Нет полностью подтверждённого короткого периода.');break;}UI.marketPeriod='days';UI.marketDays=days;UI.marketLimit=50;if(tab==='players'){view();}else{UI.marketView=S.roster.length===10?'mine':'all';setTab('players');}break;}case 'difficulty-toggle-more':UI.difficultyShowAll=!UI.difficultyShowAll;view();break;case 'open-difficulty':UI.calendarQuick='difficulty';tab='calendar';view();window.scrollTo({top:0,behavior:'instant'});break;case 'market-review-best':{
   const r=tab==='today'?freshDecision(UI.todayResult,UI.todayCalculatedAt,7):
     tab==='planner'?freshDecision(UI.multiResult,UI.multiCalculatedAt,UI.multiDays):null;
   const candidate=r?.routes?.[0]?.moves?.[0]||null;

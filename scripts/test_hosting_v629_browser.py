@@ -274,6 +274,23 @@ def main():
             assert page.locator(".model-mode-bar").count() == 1
             assert "Новая модель FP и участия" in page.locator(".model-mode-bar").inner_text()
             check_page("desktop new-model default"); shot("01_today_desktop.png")
+            # Real Today controls with an isolated synthetic guest. Assert no profile mutation.
+            page.set_viewport_size({"width": 1366, "height": 768})
+            courts = page.locator(".today-courts-v4")
+            assert courts.locator(".today-surface-v4").count() == 2
+            assert courts.locator(".today-player-v4").count() == 10
+            assert courts.locator(".today-fp-week").count() == 30
+            assert courts.locator(".today-fp-slot").count() > 0
+            before_today = page.evaluate("window.PythosNBA.getState()")
+            page.locator('[data-action="today-fp-week"]').click()
+            assert courts.locator(".today-fp-week.today-fp-summary:not(.today-fp-labels)").count() == 30
+            shot("today_v4_week_1366.png")
+            page.locator('[data-action="today-fp-games"]').click()
+            assert courts.locator(".today-fp-week:not(.today-fp-summary)").count() == 30
+            assert page.evaluate("window.PythosNBA.getState()") == before_today
+            check_page("Today V4 1366px two courts and FP modes")
+            shot("today_v4_games_1366.png")
+
             for width, height in [(390, 844), (320, 700)]:
                 page.set_viewport_size({"width": width, "height": height})
                 check_page(f"Today default {width}px")
