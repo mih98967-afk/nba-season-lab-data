@@ -3,62 +3,62 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-27T23:56:26.269820Z",
+  "updated_at_utc": "2026-12-28T06:37:05.050933Z",
   "target": "minutes_and_reconstructed_Sportsru_FP_given_verified_positive_minutes",
   "population": "frozen_prelock_same_team_minutes_issues_only_NOT_full_fantasy_roster",
   "frozen_minutes_issue_sha256": "df30fcecd51df08553a7f96b55326b127a8d0540bf7e159b43778796160e33ed",
   "model_frozen_hash": "96fe3f30009c36de525ec089d03cad6b8bd14fb07f46137ae991031568d5e6f0",
   "first_issued_source_artifact": "data/conditional_minutes_fp_research.json",
   "cohort_sources": {
-    "minutes_issued_updated": "2026-12-27T23:56:25Z",
-    "p_play_shadow_updated": "2026-12-27T23:56:13Z",
-    "participation_cohort_updated": "2026-12-27T23:56:02Z",
-    "explicit_DNP_updated": "2026-12-27T23:56:01Z",
-    "NBA_live_updated": "2026-12-27T23:55:50Z"
+    "minutes_issued_updated": "2026-12-28T06:37:03Z",
+    "p_play_shadow_updated": "2026-12-28T06:36:44Z",
+    "participation_cohort_updated": "2026-12-28T06:36:27Z",
+    "explicit_DNP_updated": "2026-12-28T06:36:25Z",
+    "NBA_live_updated": "2026-12-28T06:36:20Z"
   },
   "summary": {
-    "finished_checked": 4804,
-    "played": 3728,
-    "explicit_DNP_not_scored": 388,
-    "UNKNOWN_not_imputed": 688,
-    "unknown_fraction": 0.143214,
+    "finished_checked": 4982,
+    "played": 3851,
+    "explicit_DNP_not_scored": 401,
+    "UNKNOWN_not_imputed": 730,
+    "unknown_fraction": 0.146527,
     "issued_total": 5059,
-    "awaiting_or_unchecked": 255,
-    "played_distinct_games": 295,
+    "awaiting_or_unchecked": 77,
+    "played_distinct_games": 306,
     "played_distinct_ET_dates": 43,
     "finished_distinct_ET_dates": 43
   },
   "positive_minutes_selected_only_metrics": {
-    "played_scored": 3728,
+    "played_scored": 3851,
     "predicted_minutes": {
-      "MAE": 6.2249,
-      "RMSE": 8.1002,
-      "prediction_minus_actual_bias": 0.6797
+      "MAE": 6.2121,
+      "RMSE": 8.0829,
+      "prediction_minus_actual_bias": 0.6837
     },
     "predicted_FP_per_minute": {
-      "MAE": 0.3215,
-      "RMSE": 0.4809,
-      "prediction_minus_actual_bias": 0.0667
+      "MAE": 0.3199,
+      "RMSE": 0.4804,
+      "prediction_minus_actual_bias": 0.0648
     },
     "decomposed_FP": {
-      "MAE": 7.1536,
-      "RMSE": 8.9786,
-      "prediction_minus_actual_bias": 1.4906
+      "MAE": 7.1319,
+      "RMSE": 8.9623,
+      "prediction_minus_actual_bias": 1.4593
     },
     "direct_FP": {
-      "MAE": 7.1625,
-      "RMSE": 8.9806,
-      "prediction_minus_actual_bias": 1.594
+      "MAE": 7.1424,
+      "RMSE": 8.9652,
+      "prediction_minus_actual_bias": 1.5624
     },
-    "direct_minus_decomposed_FP_MAE": 0.0089,
+    "direct_minus_decomposed_FP_MAE": 0.0105,
     "frozen_historical_error_bands": {
       "minutes_frozen_dev_q90_not_guaranteed": {
-        "empirical_coverage": 0.86427,
-        "mean_width": 22.8595,
+        "empirical_coverage": 0.86497,
+        "mean_width": 22.8569,
         "nominal_dev_coverage_not_prospective_claim": 0.9
       },
       "fp_frozen_dev_q90_not_guaranteed": {
-        "empirical_coverage": 0.909067,
+        "empirical_coverage": 0.909894,
         "mean_width": 29.7006,
         "nominal_dev_coverage_not_prospective_claim": 0.9
       }
@@ -67,45 +67,45 @@
   "by_position_outcome_and_played_only": {
     "PG": {
       "outcome_coverage": {
-        "finished_checked": 866,
-        "played": 713,
-        "explicit_DNP_not_scored": 50,
-        "UNKNOWN_not_imputed": 103,
-        "unknown_fraction": 0.118938
+        "finished_checked": 899,
+        "played": 734,
+        "explicit_DNP_not_scored": 51,
+        "UNKNOWN_not_imputed": 114,
+        "unknown_fraction": 0.126808
       },
       "positive_minute_verified_ET_dates": 43,
-      "positive_minute_verified_NBA_games": 290,
+      "positive_minute_verified_NBA_games": 300,
       "conditional_played_only_metrics": {
-        "played_scored": 713,
+        "played_scored": 734,
         "predicted_minutes": {
-          "MAE": 5.407,
-          "RMSE": 6.8867,
-          "prediction_minus_actual_bias": 0.7696
+          "MAE": 5.4102,
+          "RMSE": 6.9007,
+          "prediction_minus_actual_bias": 0.7654
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.3083,
-          "RMSE": 0.4358,
-          "prediction_minus_actual_bias": 0.052
+          "MAE": 0.308,
+          "RMSE": 0.4355,
+          "prediction_minus_actual_bias": 0.047
         },
         "decomposed_FP": {
-          "MAE": 7.7834,
-          "RMSE": 9.6527,
-          "prediction_minus_actual_bias": 1.4978
+          "MAE": 7.7374,
+          "RMSE": 9.6082,
+          "prediction_minus_actual_bias": 1.437
         },
         "direct_FP": {
-          "MAE": 7.8496,
-          "RMSE": 9.7147,
-          "prediction_minus_actual_bias": 1.6635
+          "MAE": 7.7994,
+          "RMSE": 9.669,
+          "prediction_minus_actual_bias": 1.6044
         },
-        "direct_minus_decomposed_FP_MAE": 0.0662,
+        "direct_minus_decomposed_FP_MAE": 0.062,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.913043,
-            "mean_width": 22.8477,
+            "empirical_coverage": 0.910082,
+            "mean_width": 22.848,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.889201,
+            "empirical_coverage": 0.891008,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -115,45 +115,45 @@
     },
     "SG": {
       "outcome_coverage": {
-        "finished_checked": 1214,
-        "played": 911,
-        "explicit_DNP_not_scored": 84,
-        "UNKNOWN_not_imputed": 219,
-        "unknown_fraction": 0.180395
+        "finished_checked": 1261,
+        "played": 948,
+        "explicit_DNP_not_scored": 85,
+        "UNKNOWN_not_imputed": 228,
+        "unknown_fraction": 0.180809
       },
       "positive_minute_verified_ET_dates": 43,
-      "positive_minute_verified_NBA_games": 292,
+      "positive_minute_verified_NBA_games": 303,
       "conditional_played_only_metrics": {
-        "played_scored": 911,
+        "played_scored": 948,
         "predicted_minutes": {
-          "MAE": 6.5839,
-          "RMSE": 8.4526,
-          "prediction_minus_actual_bias": 0.3588
+          "MAE": 6.5646,
+          "RMSE": 8.4267,
+          "prediction_minus_actual_bias": 0.3783
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.323,
-          "RMSE": 0.4858,
-          "prediction_minus_actual_bias": 0.0974
+          "MAE": 0.3215,
+          "RMSE": 0.4826,
+          "prediction_minus_actual_bias": 0.0937
         },
         "decomposed_FP": {
-          "MAE": 6.8644,
-          "RMSE": 8.5069,
-          "prediction_minus_actual_bias": 1.7702
+          "MAE": 6.8522,
+          "RMSE": 8.5361,
+          "prediction_minus_actual_bias": 1.759
         },
         "direct_FP": {
-          "MAE": 6.8622,
-          "RMSE": 8.4956,
-          "prediction_minus_actual_bias": 1.8425
+          "MAE": 6.8516,
+          "RMSE": 8.5265,
+          "prediction_minus_actual_bias": 1.8275
         },
-        "direct_minus_decomposed_FP_MAE": -0.0022,
+        "direct_minus_decomposed_FP_MAE": -0.0006,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.856202,
-            "mean_width": 22.8847,
+            "empirical_coverage": 0.85654,
+            "mean_width": 22.8799,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.92865,
+            "empirical_coverage": 0.927215,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -163,45 +163,45 @@
     },
     "SF": {
       "outcome_coverage": {
-        "finished_checked": 993,
-        "played": 816,
-        "explicit_DNP_not_scored": 88,
-        "UNKNOWN_not_imputed": 89,
-        "unknown_fraction": 0.089627
+        "finished_checked": 1028,
+        "played": 838,
+        "explicit_DNP_not_scored": 94,
+        "UNKNOWN_not_imputed": 96,
+        "unknown_fraction": 0.093385
       },
       "positive_minute_verified_ET_dates": 43,
-      "positive_minute_verified_NBA_games": 288,
+      "positive_minute_verified_NBA_games": 298,
       "conditional_played_only_metrics": {
-        "played_scored": 816,
+        "played_scored": 838,
         "predicted_minutes": {
-          "MAE": 6.9215,
-          "RMSE": 9.0579,
-          "prediction_minus_actual_bias": 0.4905
+          "MAE": 6.8777,
+          "RMSE": 9.0078,
+          "prediction_minus_actual_bias": 0.4795
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.3247,
-          "RMSE": 0.5411,
-          "prediction_minus_actual_bias": 0.0143
+          "MAE": 0.3227,
+          "RMSE": 0.5362,
+          "prediction_minus_actual_bias": 0.0149
         },
         "decomposed_FP": {
-          "MAE": 6.9944,
-          "RMSE": 8.9335,
-          "prediction_minus_actual_bias": 0.5773
+          "MAE": 7.0211,
+          "RMSE": 8.9503,
+          "prediction_minus_actual_bias": 0.5677
         },
         "direct_FP": {
-          "MAE": 6.97,
-          "RMSE": 8.8696,
-          "prediction_minus_actual_bias": 0.5985
+          "MAE": 6.9973,
+          "RMSE": 8.8876,
+          "prediction_minus_actual_bias": 0.5866
         },
-        "direct_minus_decomposed_FP_MAE": -0.0244,
+        "direct_minus_decomposed_FP_MAE": -0.0238,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.811275,
-            "mean_width": 22.7387,
+            "empirical_coverage": 0.815036,
+            "mean_width": 22.7403,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.909314,
+            "empirical_coverage": 0.909308,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -211,45 +211,45 @@
     },
     "PF": {
       "outcome_coverage": {
-        "finished_checked": 886,
-        "played": 600,
-        "explicit_DNP_not_scored": 108,
-        "UNKNOWN_not_imputed": 178,
-        "unknown_fraction": 0.200903
+        "finished_checked": 918,
+        "played": 620,
+        "explicit_DNP_not_scored": 112,
+        "UNKNOWN_not_imputed": 186,
+        "unknown_fraction": 0.202614
       },
       "positive_minute_verified_ET_dates": 43,
-      "positive_minute_verified_NBA_games": 281,
+      "positive_minute_verified_NBA_games": 292,
       "conditional_played_only_metrics": {
-        "played_scored": 600,
+        "played_scored": 620,
         "predicted_minutes": {
-          "MAE": 5.9043,
-          "RMSE": 8.0013,
-          "prediction_minus_actual_bias": 1.867
+          "MAE": 5.9024,
+          "RMSE": 7.9918,
+          "prediction_minus_actual_bias": 1.8649
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.345,
-          "RMSE": 0.4954,
-          "prediction_minus_actual_bias": 0.0797
+          "MAE": 0.3398,
+          "RMSE": 0.4895,
+          "prediction_minus_actual_bias": 0.0754
         },
         "decomposed_FP": {
-          "MAE": 6.8737,
-          "RMSE": 8.7189,
-          "prediction_minus_actual_bias": 1.8834
+          "MAE": 6.8143,
+          "RMSE": 8.6572,
+          "prediction_minus_actual_bias": 1.826
         },
         "direct_FP": {
-          "MAE": 6.9077,
-          "RMSE": 8.7744,
-          "prediction_minus_actual_bias": 2.0517
+          "MAE": 6.8558,
+          "RMSE": 8.7122,
+          "prediction_minus_actual_bias": 1.9965
         },
-        "direct_minus_decomposed_FP_MAE": 0.034,
+        "direct_minus_decomposed_FP_MAE": 0.0415,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.87,
-            "mean_width": 22.8369,
+            "empirical_coverage": 0.872581,
+            "mean_width": 22.8236,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.906667,
+            "empirical_coverage": 0.909677,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -259,45 +259,45 @@
     },
     "C": {
       "outcome_coverage": {
-        "finished_checked": 845,
-        "played": 688,
-        "explicit_DNP_not_scored": 58,
-        "UNKNOWN_not_imputed": 99,
-        "unknown_fraction": 0.11716
+        "finished_checked": 876,
+        "played": 711,
+        "explicit_DNP_not_scored": 59,
+        "UNKNOWN_not_imputed": 106,
+        "unknown_fraction": 0.121005
       },
       "positive_minute_verified_ET_dates": 43,
-      "positive_minute_verified_NBA_games": 287,
+      "positive_minute_verified_NBA_games": 297,
       "conditional_played_only_metrics": {
-        "played_scored": 688,
+        "played_scored": 711,
         "predicted_minutes": {
-          "MAE": 6.0508,
-          "RMSE": 7.6576,
-          "prediction_minus_actual_bias": 0.2006
+          "MAE": 6.0555,
+          "RMSE": 7.6614,
+          "prediction_minus_actual_bias": 0.2171
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.3091,
-          "RMSE": 0.4274,
-          "prediction_minus_actual_bias": 0.0918
+          "MAE": 0.3093,
+          "RMSE": 0.4424,
+          "prediction_minus_actual_bias": 0.0945
         },
         "decomposed_FP": {
-          "MAE": 7.3168,
-          "RMSE": 9.1374,
-          "prediction_minus_actual_bias": 1.8533
+          "MAE": 7.2873,
+          "RMSE": 9.1008,
+          "prediction_minus_actual_bias": 1.8139
         },
         "direct_FP": {
-          "MAE": 7.2985,
-          "RMSE": 9.121,
-          "prediction_minus_actual_bias": 1.9745
+          "MAE": 7.2731,
+          "RMSE": 9.0883,
+          "prediction_minus_actual_bias": 1.9369
         },
-        "direct_minus_decomposed_FP_MAE": -0.0183,
+        "direct_minus_decomposed_FP_MAE": -0.0142,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.882267,
-            "mean_width": 23.0012,
+            "empirical_coverage": 0.881857,
+            "mean_width": 23.0022,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.905523,
+            "empirical_coverage": 0.907173,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -308,108 +308,108 @@
   },
   "by_frozen_predicted_minutes_group": {
     "less_than_15_predicted_minutes": {
-      "played_scored": 434,
+      "played_scored": 445,
       "predicted_minutes": {
-        "MAE": 7.3476,
-        "RMSE": 9.0975,
-        "prediction_minus_actual_bias": -3.3891
+        "MAE": 7.3171,
+        "RMSE": 9.0948,
+        "prediction_minus_actual_bias": -3.344
       },
       "predicted_FP_per_minute": {
-        "MAE": 0.5051,
-        "RMSE": 0.8085,
-        "prediction_minus_actual_bias": 0.0639
+        "MAE": 0.5036,
+        "RMSE": 0.8048,
+        "prediction_minus_actual_bias": 0.0577
       },
       "decomposed_FP": {
-        "MAE": 5.1668,
-        "RMSE": 6.666,
-        "prediction_minus_actual_bias": -0.6121
+        "MAE": 5.1212,
+        "RMSE": 6.6161,
+        "prediction_minus_actual_bias": -0.5863
       },
       "direct_FP": {
-        "MAE": 5.2298,
-        "RMSE": 6.7194,
-        "prediction_minus_actual_bias": -0.3939
+        "MAE": 5.1849,
+        "RMSE": 6.6679,
+        "prediction_minus_actual_bias": -0.3688
       },
-      "direct_minus_decomposed_FP_MAE": 0.063,
+      "direct_minus_decomposed_FP_MAE": 0.0637,
       "frozen_historical_error_bands": {
         "minutes_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.806452,
-          "mean_width": 21.5706,
+          "empirical_coverage": 0.808989,
+          "mean_width": 21.5377,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         },
         "fp_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.967742,
+          "empirical_coverage": 0.968539,
           "mean_width": 29.7006,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         }
       }
     },
     "15_to_under_30_predicted_minutes": {
-      "played_scored": 2297,
+      "played_scored": 2374,
       "predicted_minutes": {
-        "MAE": 6.5975,
-        "RMSE": 8.3688,
-        "prediction_minus_actual_bias": 1.1266
+        "MAE": 6.5967,
+        "RMSE": 8.362,
+        "prediction_minus_actual_bias": 1.1232
       },
       "predicted_FP_per_minute": {
-        "MAE": 0.3161,
-        "RMSE": 0.455,
-        "prediction_minus_actual_bias": 0.068
+        "MAE": 0.3141,
+        "RMSE": 0.456,
+        "prediction_minus_actual_bias": 0.0669
       },
       "decomposed_FP": {
-        "MAE": 7.0247,
-        "RMSE": 8.7629,
-        "prediction_minus_actual_bias": 1.5214
+        "MAE": 6.9838,
+        "RMSE": 8.7207,
+        "prediction_minus_actual_bias": 1.4883
       },
       "direct_FP": {
-        "MAE": 7.0247,
-        "RMSE": 8.7552,
-        "prediction_minus_actual_bias": 1.6414
+        "MAE": 6.9862,
+        "RMSE": 8.7141,
+        "prediction_minus_actual_bias": 1.6072
       },
-      "direct_minus_decomposed_FP_MAE": 0.0,
+      "direct_minus_decomposed_FP_MAE": 0.0023,
       "frozen_historical_error_bands": {
         "minutes_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.847192,
+          "empirical_coverage": 0.847515,
           "mean_width": 23.0293,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         },
         "fp_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.917719,
+          "empirical_coverage": 0.919966,
           "mean_width": 29.7006,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         }
       }
     },
     "30_plus_predicted_minutes": {
-      "played_scored": 997,
+      "played_scored": 1032,
       "predicted_minutes": {
-        "MAE": 4.8778,
-        "RMSE": 6.9252,
-        "prediction_minus_actual_bias": 1.4214
+        "MAE": 4.8508,
+        "RMSE": 6.8761,
+        "prediction_minus_actual_bias": 1.4094
       },
       "predicted_FP_per_minute": {
-        "MAE": 0.2541,
-        "RMSE": 0.3215,
-        "prediction_minus_actual_bias": 0.0648
+        "MAE": 0.2539,
+        "RMSE": 0.3214,
+        "prediction_minus_actual_bias": 0.0631
       },
       "decomposed_FP": {
-        "MAE": 8.3155,
-        "RMSE": 10.2559,
-        "prediction_minus_actual_bias": 2.335
+        "MAE": 8.3395,
+        "RMSE": 10.2912,
+        "prediction_minus_actual_bias": 2.2747
       },
       "direct_FP": {
-        "MAE": 8.3213,
-        "RMSE": 10.2622,
-        "prediction_minus_actual_bias": 2.35
+        "MAE": 8.346,
+        "RMSE": 10.2991,
+        "prediction_minus_actual_bias": 2.2919
       },
-      "direct_minus_decomposed_FP_MAE": 0.0058,
+      "direct_minus_decomposed_FP_MAE": 0.0065,
       "frozen_historical_error_bands": {
         "minutes_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.928786,
+          "empirical_coverage": 0.929264,
           "mean_width": 23.0293,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         },
         "fp_frozen_dev_q90_not_guaranteed": {
-          "empirical_coverage": 0.863591,
+          "empirical_coverage": 0.861434,
           "mean_width": 29.7006,
           "nominal_dev_coverage_not_prospective_claim": 0.9
         }
@@ -2309,43 +2309,43 @@
     },
     "2026-12-27": {
       "coverage": {
-        "finished_checked": 20,
-        "played": 11,
-        "explicit_DNP_not_scored": 4,
-        "UNKNOWN_not_imputed": 5,
-        "unknown_fraction": 0.25
+        "finished_checked": 198,
+        "played": 134,
+        "explicit_DNP_not_scored": 17,
+        "UNKNOWN_not_imputed": 47,
+        "unknown_fraction": 0.237374
       },
       "conditional_played": {
-        "played_scored": 11,
+        "played_scored": 134,
         "predicted_minutes": {
-          "MAE": 8.9303,
-          "RMSE": 10.4567,
-          "prediction_minus_actual_bias": 0.561
+          "MAE": 6.0785,
+          "RMSE": 7.8191,
+          "prediction_minus_actual_bias": 0.783
         },
         "predicted_FP_per_minute": {
-          "MAE": 0.5188,
-          "RMSE": 0.8524,
-          "prediction_minus_actual_bias": 0.3855
+          "MAE": 0.2912,
+          "RMSE": 0.5059,
+          "prediction_minus_actual_bias": 0.0404
         },
         "decomposed_FP": {
-          "MAE": 10.8395,
-          "RMSE": 12.2416,
-          "prediction_minus_actual_bias": 2.5826
+          "MAE": 6.8322,
+          "RMSE": 8.8242,
+          "prediction_minus_actual_bias": 0.6818
         },
         "direct_FP": {
-          "MAE": 10.7318,
-          "RMSE": 12.1144,
-          "prediction_minus_actual_bias": 2.5409
+          "MAE": 6.8791,
+          "RMSE": 8.8388,
+          "prediction_minus_actual_bias": 0.7627
         },
-        "direct_minus_decomposed_FP_MAE": -0.1077,
+        "direct_minus_decomposed_FP_MAE": 0.0469,
         "frozen_historical_error_bands": {
           "minutes_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.818182,
-            "mean_width": 22.9407,
+            "empirical_coverage": 0.880597,
+            "mean_width": 22.7932,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           },
           "fp_frozen_dev_q90_not_guaranteed": {
-            "empirical_coverage": 0.818182,
+            "empirical_coverage": 0.925373,
             "mean_width": 29.7006,
             "nominal_dev_coverage_not_prospective_claim": 0.9
           }
@@ -2369,11 +2369,11 @@
       "unknown_fraction": 0.75
     },
     "no_observed_official_status": {
-      "finished_checked": 4625,
-      "played": 3675,
-      "explicit_DNP_not_scored": 381,
-      "UNKNOWN_not_imputed": 569,
-      "unknown_fraction": 0.123027
+      "finished_checked": 4803,
+      "played": 3798,
+      "explicit_DNP_not_scored": 394,
+      "UNKNOWN_not_imputed": 611,
+      "unknown_fraction": 0.127212
     },
     "out": {
       "finished_checked": 100,
@@ -2399,48 +2399,48 @@
   },
   "missingness_by_club_identity": {
     "same_club_independent_ESPN_ID_observed": {
-      "finished_checked": 4804,
-      "played": 3728,
-      "explicit_DNP_not_scored": 388,
-      "UNKNOWN_not_imputed": 688,
-      "unknown_fraction": 0.143214
+      "finished_checked": 4982,
+      "played": 3851,
+      "explicit_DNP_not_scored": 401,
+      "UNKNOWN_not_imputed": 730,
+      "unknown_fraction": 0.146527
     }
   },
   "missingness_by_position": {
     "C": {
-      "finished_checked": 845,
-      "played": 688,
-      "explicit_DNP_not_scored": 58,
-      "UNKNOWN_not_imputed": 99,
-      "unknown_fraction": 0.11716
+      "finished_checked": 876,
+      "played": 711,
+      "explicit_DNP_not_scored": 59,
+      "UNKNOWN_not_imputed": 106,
+      "unknown_fraction": 0.121005
     },
     "PF": {
-      "finished_checked": 886,
-      "played": 600,
-      "explicit_DNP_not_scored": 108,
-      "UNKNOWN_not_imputed": 178,
-      "unknown_fraction": 0.200903
+      "finished_checked": 918,
+      "played": 620,
+      "explicit_DNP_not_scored": 112,
+      "UNKNOWN_not_imputed": 186,
+      "unknown_fraction": 0.202614
     },
     "PG": {
-      "finished_checked": 866,
-      "played": 713,
-      "explicit_DNP_not_scored": 50,
-      "UNKNOWN_not_imputed": 103,
-      "unknown_fraction": 0.118938
+      "finished_checked": 899,
+      "played": 734,
+      "explicit_DNP_not_scored": 51,
+      "UNKNOWN_not_imputed": 114,
+      "unknown_fraction": 0.126808
     },
     "SF": {
-      "finished_checked": 993,
-      "played": 816,
-      "explicit_DNP_not_scored": 88,
-      "UNKNOWN_not_imputed": 89,
-      "unknown_fraction": 0.089627
+      "finished_checked": 1028,
+      "played": 838,
+      "explicit_DNP_not_scored": 94,
+      "UNKNOWN_not_imputed": 96,
+      "unknown_fraction": 0.093385
     },
     "SG": {
-      "finished_checked": 1214,
-      "played": 911,
-      "explicit_DNP_not_scored": 84,
-      "UNKNOWN_not_imputed": 219,
-      "unknown_fraction": 0.180395
+      "finished_checked": 1261,
+      "played": 948,
+      "explicit_DNP_not_scored": 85,
+      "UNKNOWN_not_imputed": 228,
+      "unknown_fraction": 0.180809
     }
   },
   "scored_played": [
@@ -104295,6 +104295,3696 @@
       ]
     },
     {
+      "game_id": "espn_401910196",
+      "player_id": "n023",
+      "team": "CLE",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 34.0,
+      "actual_rate": 0.91891892,
+      "predicted_minutes": 33.10015,
+      "predicted_rate": 0.697964,
+      "predicted_decomposed_fp": 23.1027,
+      "predicted_direct_fp": 22.7,
+      "frozen_dev_minutes_band": [
+        21.5855,
+        44.6148
+      ],
+      "frozen_dev_fp_band": [
+        8.2524,
+        37.953
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n025",
+      "team": "CLE",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 33.0,
+      "actual_fp_reconstructed": 22.0,
+      "actual_rate": 0.66666667,
+      "predicted_minutes": 29.3219,
+      "predicted_rate": 0.790885,
+      "predicted_decomposed_fp": 23.19025,
+      "predicted_direct_fp": 24.75,
+      "frozen_dev_minutes_band": [
+        17.8072,
+        40.8366
+      ],
+      "frozen_dev_fp_band": [
+        8.3399,
+        38.0406
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n028",
+      "team": "CLE",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 31.0,
+      "actual_rate": 0.86111111,
+      "predicted_minutes": 34.21,
+      "predicted_rate": 0.60211,
+      "predicted_decomposed_fp": 20.59817,
+      "predicted_direct_fp": 20.45,
+      "frozen_dev_minutes_band": [
+        22.6954,
+        45.7246
+      ],
+      "frozen_dev_fp_band": [
+        5.7479,
+        35.4485
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n033",
+      "team": "CLE",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 26.0,
+      "actual_rate": 0.83870968,
+      "predicted_minutes": 26.2456,
+      "predicted_rate": 0.946756,
+      "predicted_decomposed_fp": 24.84817,
+      "predicted_direct_fp": 26.9,
+      "frozen_dev_minutes_band": [
+        14.7309,
+        37.7602
+      ],
+      "frozen_dev_fp_band": [
+        9.9979,
+        39.6985
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n116",
+      "team": "WAS",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.09677419,
+      "predicted_minutes": 22.88675,
+      "predicted_rate": 0.538309,
+      "predicted_decomposed_fp": 12.32014,
+      "predicted_direct_fp": 13.5,
+      "frozen_dev_minutes_band": [
+        11.3721,
+        34.4014
+      ],
+      "frozen_dev_fp_band": [
+        -2.5302,
+        27.1705
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n172",
+      "team": "WAS",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 20.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.2,
+      "predicted_minutes": 25.18005,
+      "predicted_rate": 0.434945,
+      "predicted_decomposed_fp": 10.95194,
+      "predicted_direct_fp": 11.5,
+      "frozen_dev_minutes_band": [
+        13.6654,
+        36.6947
+      ],
+      "frozen_dev_fp_band": [
+        -3.8984,
+        25.8023
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n222",
+      "team": "WAS",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": 10.0,
+      "actual_rate": 0.38461538,
+      "predicted_minutes": 27.97895,
+      "predicted_rate": 0.30217,
+      "predicted_decomposed_fp": 8.45439,
+      "predicted_direct_fp": 8.65,
+      "frozen_dev_minutes_band": [
+        16.4643,
+        39.4936
+      ],
+      "frozen_dev_fp_band": [
+        -6.3959,
+        23.3047
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n237",
+      "team": "WAS",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 18.0,
+      "actual_fp_reconstructed": 0.0,
+      "actual_rate": 0.0,
+      "predicted_minutes": 23.19805,
+      "predicted_rate": 0.178795,
+      "predicted_decomposed_fp": 4.14771,
+      "predicted_direct_fp": 3.05,
+      "frozen_dev_minutes_band": [
+        11.6834,
+        34.7127
+      ],
+      "frozen_dev_fp_band": [
+        -10.7026,
+        18.998
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n246",
+      "team": "CLE",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.51724138,
+      "predicted_minutes": 28.92545,
+      "predicted_rate": 0.433307,
+      "predicted_decomposed_fp": 12.53359,
+      "predicted_direct_fp": 12.0,
+      "frozen_dev_minutes_band": [
+        17.4108,
+        40.4401
+      ],
+      "frozen_dev_fp_band": [
+        -2.3167,
+        27.3839
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n263",
+      "team": "WAS",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 22.0,
+      "actual_fp_reconstructed": 5.0,
+      "actual_rate": 0.22727273,
+      "predicted_minutes": 32.51905,
+      "predicted_rate": 0.343333,
+      "predicted_decomposed_fp": 11.16486,
+      "predicted_direct_fp": 10.95,
+      "frozen_dev_minutes_band": [
+        21.0044,
+        44.0337
+      ],
+      "frozen_dev_fp_band": [
+        -3.6855,
+        26.0152
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n320",
+      "team": "CLE",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 20.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.55,
+      "predicted_minutes": 18.20765,
+      "predicted_rate": 0.534474,
+      "predicted_decomposed_fp": 9.73151,
+      "predicted_direct_fp": 9.85,
+      "frozen_dev_minutes_band": [
+        6.693,
+        29.7223
+      ],
+      "frozen_dev_fp_band": [
+        -5.1188,
+        24.5818
+      ]
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n442",
+      "team": "CLE",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910196",
+      "actual_minutes": 2.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 2.0,
+      "predicted_minutes": 12.4983,
+      "predicted_rate": 0.598089,
+      "predicted_decomposed_fp": 7.4751,
+      "predicted_direct_fp": 6.9,
+      "frozen_dev_minutes_band": [
+        0.9837,
+        24.013
+      ],
+      "frozen_dev_fp_band": [
+        -7.3752,
+        22.3254
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n032",
+      "team": "MIA",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 34.0,
+      "actual_rate": 0.94444444,
+      "predicted_minutes": 34.4992,
+      "predicted_rate": 0.753579,
+      "predicted_decomposed_fp": 25.99789,
+      "predicted_direct_fp": 26.6,
+      "frozen_dev_minutes_band": [
+        22.9846,
+        46.0139
+      ],
+      "frozen_dev_fp_band": [
+        11.1476,
+        40.8482
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n089",
+      "team": "CHA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 35.0,
+      "actual_rate": 0.97222222,
+      "predicted_minutes": 31.3468,
+      "predicted_rate": 0.549508,
+      "predicted_decomposed_fp": 17.22531,
+      "predicted_direct_fp": 16.85,
+      "frozen_dev_minutes_band": [
+        19.8322,
+        42.8615
+      ],
+      "frozen_dev_fp_band": [
+        2.375,
+        32.0756
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n120",
+      "team": "MIA",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.18918919,
+      "predicted_minutes": 29.22475,
+      "predicted_rate": 0.43103,
+      "predicted_decomposed_fp": 12.59673,
+      "predicted_direct_fp": 12.45,
+      "frozen_dev_minutes_band": [
+        17.7101,
+        40.7394
+      ],
+      "frozen_dev_fp_band": [
+        -2.2536,
+        27.447
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n140",
+      "team": "MIA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 24.0,
+      "actual_fp_reconstructed": 1.0,
+      "actual_rate": 0.04166667,
+      "predicted_minutes": 27.8294,
+      "predicted_rate": 0.547721,
+      "predicted_decomposed_fp": 15.24274,
+      "predicted_direct_fp": 15.65,
+      "frozen_dev_minutes_band": [
+        16.3148,
+        39.344
+      ],
+      "frozen_dev_fp_band": [
+        0.3924,
+        30.093
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n173",
+      "team": "MIA",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 25.0,
+      "actual_fp_reconstructed": 8.0,
+      "actual_rate": 0.32,
+      "predicted_minutes": 30.10845,
+      "predicted_rate": 0.405604,
+      "predicted_decomposed_fp": 12.21211,
+      "predicted_direct_fp": 11.8,
+      "frozen_dev_minutes_band": [
+        18.5938,
+        41.6231
+      ],
+      "frozen_dev_fp_band": [
+        -2.6382,
+        27.0624
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n274",
+      "team": "MIA",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 12.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.25,
+      "predicted_minutes": 11.44605,
+      "predicted_rate": 0.335711,
+      "predicted_decomposed_fp": 3.84256,
+      "predicted_direct_fp": 4.35,
+      "frozen_dev_minutes_band": [
+        0,
+        22.9607
+      ],
+      "frozen_dev_fp_band": [
+        -11.0077,
+        18.6929
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n279",
+      "team": "CHA",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 16.0,
+      "actual_fp_reconstructed": 18.0,
+      "actual_rate": 1.125,
+      "predicted_minutes": 14.3732,
+      "predicted_rate": 0.519463,
+      "predicted_decomposed_fp": 7.46634,
+      "predicted_direct_fp": 8.0,
+      "frozen_dev_minutes_band": [
+        2.8586,
+        25.8879
+      ],
+      "frozen_dev_fp_band": [
+        -7.384,
+        22.3166
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n280",
+      "team": "CHA",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 18.0,
+      "actual_rate": 0.58064516,
+      "predicted_minutes": 20.13295,
+      "predicted_rate": 0.507611,
+      "predicted_decomposed_fp": 10.21971,
+      "predicted_direct_fp": 9.95,
+      "frozen_dev_minutes_band": [
+        8.6183,
+        31.6476
+      ],
+      "frozen_dev_fp_band": [
+        -4.6306,
+        25.07
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n298",
+      "team": "CHA",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 13.0,
+      "actual_rate": 0.46428571,
+      "predicted_minutes": 18.78725,
+      "predicted_rate": 0.6559,
+      "predicted_decomposed_fp": 12.32255,
+      "predicted_direct_fp": 12.0,
+      "frozen_dev_minutes_band": [
+        7.2726,
+        30.3019
+      ],
+      "frozen_dev_fp_band": [
+        -2.5278,
+        27.1729
+      ]
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n347",
+      "team": "MIA",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910197",
+      "actual_minutes": 10.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.3,
+      "predicted_minutes": 13.44205,
+      "predicted_rate": 0.479091,
+      "predicted_decomposed_fp": 6.43997,
+      "predicted_direct_fp": 6.35,
+      "frozen_dev_minutes_band": [
+        1.9274,
+        24.9567
+      ],
+      "frozen_dev_fp_band": [
+        -8.4103,
+        21.2903
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n012",
+      "team": "NYK",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 35.0,
+      "actual_fp_reconstructed": 31.0,
+      "actual_rate": 0.88571429,
+      "predicted_minutes": 29.3173,
+      "predicted_rate": 0.851863,
+      "predicted_decomposed_fp": 24.97431,
+      "predicted_direct_fp": 26.2,
+      "frozen_dev_minutes_band": [
+        17.8026,
+        40.8319
+      ],
+      "frozen_dev_fp_band": [
+        10.124,
+        39.8246
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n021",
+      "team": "NYK",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 25.0,
+      "actual_rate": 0.69444444,
+      "predicted_minutes": 35.84375,
+      "predicted_rate": 0.598385,
+      "predicted_decomposed_fp": 21.44837,
+      "predicted_direct_fp": 21.8,
+      "frozen_dev_minutes_band": [
+        24.3291,
+        47.3584
+      ],
+      "frozen_dev_fp_band": [
+        6.5981,
+        36.2987
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n072",
+      "team": "NYK",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": 14.0,
+      "actual_rate": 0.53846154,
+      "predicted_minutes": 33.65925,
+      "predicted_rate": 0.543244,
+      "predicted_decomposed_fp": 18.28517,
+      "predicted_direct_fp": 18.4,
+      "frozen_dev_minutes_band": [
+        22.1446,
+        45.1739
+      ],
+      "frozen_dev_fp_band": [
+        3.4349,
+        33.1355
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n086",
+      "team": "NYK",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 35.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.6,
+      "predicted_minutes": 30.9502,
+      "predicted_rate": 0.551592,
+      "predicted_decomposed_fp": 17.07187,
+      "predicted_direct_fp": 16.5,
+      "frozen_dev_minutes_band": [
+        19.4355,
+        42.4648
+      ],
+      "frozen_dev_fp_band": [
+        2.2216,
+        31.9222
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n088",
+      "team": "NYK",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.58333333,
+      "predicted_minutes": 29.25905,
+      "predicted_rate": 0.410648,
+      "predicted_decomposed_fp": 12.01516,
+      "predicted_direct_fp": 11.55,
+      "frozen_dev_minutes_band": [
+        17.7444,
+        40.7737
+      ],
+      "frozen_dev_fp_band": [
+        -2.8352,
+        26.8655
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n154",
+      "team": "BKN",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 20.0,
+      "actual_rate": 0.71428571,
+      "predicted_minutes": 19.70575,
+      "predicted_rate": 0.638601,
+      "predicted_decomposed_fp": 12.58412,
+      "predicted_direct_fp": 12.55,
+      "frozen_dev_minutes_band": [
+        8.1911,
+        31.2204
+      ],
+      "frozen_dev_fp_band": [
+        -2.2662,
+        27.4344
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n166",
+      "team": "BKN",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 19.0,
+      "actual_fp_reconstructed": 6.0,
+      "actual_rate": 0.31578947,
+      "predicted_minutes": 26.97015,
+      "predicted_rate": 0.313779,
+      "predicted_decomposed_fp": 8.46267,
+      "predicted_direct_fp": 7.85,
+      "frozen_dev_minutes_band": [
+        15.4555,
+        38.4848
+      ],
+      "frozen_dev_fp_band": [
+        -6.3876,
+        23.313
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n215",
+      "team": "NYK",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 16.0,
+      "actual_fp_reconstructed": 13.0,
+      "actual_rate": 0.8125,
+      "predicted_minutes": 16.42905,
+      "predicted_rate": 0.487371,
+      "predicted_decomposed_fp": 8.00703,
+      "predicted_direct_fp": 7.45,
+      "frozen_dev_minutes_band": [
+        4.9144,
+        27.9437
+      ],
+      "frozen_dev_fp_band": [
+        -6.8433,
+        22.8573
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n240",
+      "team": "NYK",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 14.0,
+      "actual_fp_reconstructed": 8.0,
+      "actual_rate": 0.57142857,
+      "predicted_minutes": 15.6862,
+      "predicted_rate": 0.523531,
+      "predicted_decomposed_fp": 8.21221,
+      "predicted_direct_fp": 8.9,
+      "frozen_dev_minutes_band": [
+        4.1715,
+        27.2008
+      ],
+      "frozen_dev_fp_band": [
+        -6.6381,
+        23.0625
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n253",
+      "team": "NYK",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 23.0,
+      "actual_fp_reconstructed": 9.0,
+      "actual_rate": 0.39130435,
+      "predicted_minutes": 24.28815,
+      "predicted_rate": 0.352396,
+      "predicted_decomposed_fp": 8.55905,
+      "predicted_direct_fp": 8.15,
+      "frozen_dev_minutes_band": [
+        12.7735,
+        35.8028
+      ],
+      "frozen_dev_fp_band": [
+        -6.2913,
+        23.4094
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n275",
+      "team": "BKN",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 22.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.31818182,
+      "predicted_minutes": 21.06795,
+      "predicted_rate": 0.340871,
+      "predicted_decomposed_fp": 7.18144,
+      "predicted_direct_fp": 8.45,
+      "frozen_dev_minutes_band": [
+        9.5533,
+        32.5826
+      ],
+      "frozen_dev_fp_band": [
+        -7.6689,
+        22.0318
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n312",
+      "team": "NYK",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 1.0,
+      "actual_fp_reconstructed": 2.0,
+      "actual_rate": 2.0,
+      "predicted_minutes": 7.90985,
+      "predicted_rate": 0.685521,
+      "predicted_decomposed_fp": 5.42237,
+      "predicted_direct_fp": 6.05,
+      "frozen_dev_minutes_band": [
+        0,
+        19.4245
+      ],
+      "frozen_dev_fp_band": [
+        -9.4279,
+        20.2727
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n385",
+      "team": "BKN",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 24.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.45833333,
+      "predicted_minutes": 22.55045,
+      "predicted_rate": 0.375354,
+      "predicted_decomposed_fp": 8.4644,
+      "predicted_direct_fp": 8.2,
+      "frozen_dev_minutes_band": [
+        11.0358,
+        34.0651
+      ],
+      "frozen_dev_fp_band": [
+        -6.3859,
+        23.3147
+      ]
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n452",
+      "team": "NYK",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910198",
+      "actual_minutes": 6.0,
+      "actual_fp_reconstructed": 1.0,
+      "actual_rate": 0.16666667,
+      "predicted_minutes": 6.67875,
+      "predicted_rate": 0.606333,
+      "predicted_decomposed_fp": 4.04954,
+      "predicted_direct_fp": 3.3,
+      "frozen_dev_minutes_band": [
+        0,
+        18.1934
+      ],
+      "frozen_dev_fp_band": [
+        -10.8008,
+        18.8999
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n055",
+      "team": "ORL",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.72413793,
+      "predicted_minutes": 30.01885,
+      "predicted_rate": 0.538108,
+      "predicted_decomposed_fp": 16.15338,
+      "predicted_direct_fp": 16.75,
+      "frozen_dev_minutes_band": [
+        18.5042,
+        41.5335
+      ],
+      "frozen_dev_fp_band": [
+        1.3031,
+        31.0037
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n098",
+      "team": "MIL",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 25.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.16,
+      "predicted_minutes": 31.36275,
+      "predicted_rate": 0.452292,
+      "predicted_decomposed_fp": 14.18512,
+      "predicted_direct_fp": 14.35,
+      "frozen_dev_minutes_band": [
+        19.8481,
+        42.8774
+      ],
+      "frozen_dev_fp_band": [
+        -0.6652,
+        29.0354
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n152",
+      "team": "ORL",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 26.0,
+      "actual_rate": 0.92857143,
+      "predicted_minutes": 27.93785,
+      "predicted_rate": 0.507042,
+      "predicted_decomposed_fp": 14.16566,
+      "predicted_direct_fp": 14.7,
+      "frozen_dev_minutes_band": [
+        16.4232,
+        39.4525
+      ],
+      "frozen_dev_fp_band": [
+        -0.6846,
+        29.016
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n155",
+      "team": "ORL",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 23.0,
+      "actual_rate": 0.63888889,
+      "predicted_minutes": 24.4642,
+      "predicted_rate": 0.438034,
+      "predicted_decomposed_fp": 10.71615,
+      "predicted_direct_fp": 12.3,
+      "frozen_dev_minutes_band": [
+        12.9496,
+        35.9789
+      ],
+      "frozen_dev_fp_band": [
+        -4.1342,
+        25.5665
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n161",
+      "team": "ORL",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 9.0,
+      "actual_rate": 0.29032258,
+      "predicted_minutes": 30.50725,
+      "predicted_rate": 0.463838,
+      "predicted_decomposed_fp": 14.15042,
+      "predicted_direct_fp": 14.0,
+      "frozen_dev_minutes_band": [
+        18.9926,
+        42.0219
+      ],
+      "frozen_dev_fp_band": [
+        -0.6999,
+        29.0007
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n182",
+      "team": "ORL",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.57142857,
+      "predicted_minutes": 25.79075,
+      "predicted_rate": 0.444713,
+      "predicted_decomposed_fp": 11.46948,
+      "predicted_direct_fp": 12.4,
+      "frozen_dev_minutes_band": [
+        14.2761,
+        37.3054
+      ],
+      "frozen_dev_fp_band": [
+        -3.3808,
+        26.3198
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n234",
+      "team": "MIL",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": -1.0,
+      "actual_rate": -0.03448276,
+      "predicted_minutes": 31.45895,
+      "predicted_rate": 0.305152,
+      "predicted_decomposed_fp": 9.59977,
+      "predicted_direct_fp": 8.7,
+      "frozen_dev_minutes_band": [
+        19.9443,
+        42.9736
+      ],
+      "frozen_dev_fp_band": [
+        -5.2505,
+        24.4501
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n310",
+      "team": "ORL",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 11.0,
+      "actual_fp_reconstructed": 2.0,
+      "actual_rate": 0.18181818,
+      "predicted_minutes": 19.0647,
+      "predicted_rate": 0.392607,
+      "predicted_decomposed_fp": 7.48494,
+      "predicted_direct_fp": 7.8,
+      "frozen_dev_minutes_band": [
+        7.55,
+        30.5793
+      ],
+      "frozen_dev_fp_band": [
+        -7.3654,
+        22.3353
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n362",
+      "team": "ORL",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 16.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.25,
+      "predicted_minutes": 18.8018,
+      "predicted_rate": 0.521868,
+      "predicted_decomposed_fp": 9.81206,
+      "predicted_direct_fp": 9.4,
+      "frozen_dev_minutes_band": [
+        7.2872,
+        30.3164
+      ],
+      "frozen_dev_fp_band": [
+        -5.0382,
+        24.6624
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n395",
+      "team": "MIL",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 16.0,
+      "actual_fp_reconstructed": -3.0,
+      "actual_rate": -0.1875,
+      "predicted_minutes": 27.0001,
+      "predicted_rate": 0.307332,
+      "predicted_decomposed_fp": 8.29801,
+      "predicted_direct_fp": 6.45,
+      "frozen_dev_minutes_band": [
+        15.4855,
+        38.5147
+      ],
+      "frozen_dev_fp_band": [
+        -6.5523,
+        23.1483
+      ]
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n417",
+      "team": "MIL",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910199",
+      "actual_minutes": 16.0,
+      "actual_fp_reconstructed": 0.0,
+      "actual_rate": 0.0,
+      "predicted_minutes": 27.88295,
+      "predicted_rate": 0.448227,
+      "predicted_decomposed_fp": 12.4979,
+      "predicted_direct_fp": 11.25,
+      "frozen_dev_minutes_band": [
+        16.3683,
+        39.3976
+      ],
+      "frozen_dev_fp_band": [
+        -2.3524,
+        27.3482
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n050",
+      "team": "UTA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 38.0,
+      "actual_fp_reconstructed": 30.0,
+      "actual_rate": 0.78947368,
+      "predicted_minutes": 30.4685,
+      "predicted_rate": 0.681057,
+      "predicted_decomposed_fp": 20.75077,
+      "predicted_direct_fp": 22.9,
+      "frozen_dev_minutes_band": [
+        18.9538,
+        41.9831
+      ],
+      "frozen_dev_fp_band": [
+        5.9005,
+        35.6011
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n080",
+      "team": "UTA",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 38.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.42105263,
+      "predicted_minutes": 28.2863,
+      "predicted_rate": 0.541348,
+      "predicted_decomposed_fp": 15.31274,
+      "predicted_direct_fp": 16.65,
+      "frozen_dev_minutes_band": [
+        16.7717,
+        39.801
+      ],
+      "frozen_dev_fp_band": [
+        0.4624,
+        30.163
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n083",
+      "team": "SAC",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.41666667,
+      "predicted_minutes": 27.74445,
+      "predicted_rate": 0.403278,
+      "predicted_decomposed_fp": 11.18873,
+      "predicted_direct_fp": 11.9,
+      "frozen_dev_minutes_band": [
+        16.2298,
+        39.2591
+      ],
+      "frozen_dev_fp_band": [
+        -3.6616,
+        26.039
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n133",
+      "team": "UTA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 32.0,
+      "actual_fp_reconstructed": 22.0,
+      "actual_rate": 0.6875,
+      "predicted_minutes": 31.3971,
+      "predicted_rate": 0.364772,
+      "predicted_decomposed_fp": 11.45278,
+      "predicted_direct_fp": 11.2,
+      "frozen_dev_minutes_band": [
+        19.8824,
+        42.9117
+      ],
+      "frozen_dev_fp_band": [
+        -3.3975,
+        26.3031
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n174",
+      "team": "SAC",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 13.0,
+      "actual_fp_reconstructed": 2.0,
+      "actual_rate": 0.15384615,
+      "predicted_minutes": 21.1864,
+      "predicted_rate": 0.437106,
+      "predicted_decomposed_fp": 9.2607,
+      "predicted_direct_fp": 9.7,
+      "frozen_dev_minutes_band": [
+        9.6717,
+        32.701
+      ],
+      "frozen_dev_fp_band": [
+        -5.5896,
+        24.111
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n196",
+      "team": "SAC",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 33.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.09090909,
+      "predicted_minutes": 29.89605,
+      "predicted_rate": 0.587138,
+      "predicted_decomposed_fp": 17.55311,
+      "predicted_direct_fp": 18.5,
+      "frozen_dev_minutes_band": [
+        18.3814,
+        41.4107
+      ],
+      "frozen_dev_fp_band": [
+        2.7028,
+        32.4034
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n210",
+      "team": "SAC",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 18.0,
+      "actual_fp_reconstructed": 10.0,
+      "actual_rate": 0.55555556,
+      "predicted_minutes": 32.0187,
+      "predicted_rate": 0.591138,
+      "predicted_decomposed_fp": 18.92748,
+      "predicted_direct_fp": 19.55,
+      "frozen_dev_minutes_band": [
+        20.5041,
+        43.5333
+      ],
+      "frozen_dev_fp_band": [
+        4.0772,
+        33.7778
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n220",
+      "team": "UTA",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 10.0,
+      "actual_fp_reconstructed": 14.0,
+      "actual_rate": 1.4,
+      "predicted_minutes": 27.7183,
+      "predicted_rate": 0.464271,
+      "predicted_decomposed_fp": 12.86879,
+      "predicted_direct_fp": 14.3,
+      "frozen_dev_minutes_band": [
+        16.2036,
+        39.233
+      ],
+      "frozen_dev_fp_band": [
+        -1.9815,
+        27.7191
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n264",
+      "team": "UTA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 10.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.4,
+      "predicted_minutes": 29.40305,
+      "predicted_rate": 0.432232,
+      "predicted_decomposed_fp": 12.70894,
+      "predicted_direct_fp": 11.7,
+      "frozen_dev_minutes_band": [
+        17.8884,
+        40.9177
+      ],
+      "frozen_dev_fp_band": [
+        -2.1414,
+        27.5592
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n284",
+      "team": "UTA",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 4.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 1.0,
+      "predicted_minutes": 26.73675,
+      "predicted_rate": 0.61457,
+      "predicted_decomposed_fp": 16.4316,
+      "predicted_direct_fp": 16.75,
+      "frozen_dev_minutes_band": [
+        15.2221,
+        38.2514
+      ],
+      "frozen_dev_fp_band": [
+        1.5813,
+        31.2819
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n297",
+      "team": "SAC",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 1.0,
+      "actual_fp_reconstructed": -3.0,
+      "actual_rate": -3.0,
+      "predicted_minutes": 21.05965,
+      "predicted_rate": 0.512006,
+      "predicted_decomposed_fp": 10.78267,
+      "predicted_direct_fp": 11.25,
+      "frozen_dev_minutes_band": [
+        9.545,
+        32.5743
+      ],
+      "frozen_dev_fp_band": [
+        -4.0676,
+        25.633
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n339",
+      "team": "UTA",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 20.0,
+      "actual_rate": 0.71428571,
+      "predicted_minutes": 19.87945,
+      "predicted_rate": 0.374102,
+      "predicted_decomposed_fp": 7.43694,
+      "predicted_direct_fp": 7.65,
+      "frozen_dev_minutes_band": [
+        8.3648,
+        31.3941
+      ],
+      "frozen_dev_fp_band": [
+        -7.4134,
+        22.2873
+      ]
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n343",
+      "team": "SAC",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910200",
+      "actual_minutes": 14.0,
+      "actual_fp_reconstructed": 9.0,
+      "actual_rate": 0.64285714,
+      "predicted_minutes": 29.66265,
+      "predicted_rate": 0.288085,
+      "predicted_decomposed_fp": 8.54537,
+      "predicted_direct_fp": 8.35,
+      "frozen_dev_minutes_band": [
+        18.148,
+        41.1773
+      ],
+      "frozen_dev_fp_band": [
+        -6.3049,
+        23.3957
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n037",
+      "team": "POR",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 35.0,
+      "actual_fp_reconstructed": -3.0,
+      "actual_rate": -0.08571429,
+      "predicted_minutes": 32.28605,
+      "predicted_rate": 0.621683,
+      "predicted_decomposed_fp": 20.07169,
+      "predicted_direct_fp": 19.4,
+      "frozen_dev_minutes_band": [
+        20.7714,
+        43.8007
+      ],
+      "frozen_dev_fp_band": [
+        5.2214,
+        34.922
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n062",
+      "team": "POR",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 18.0,
+      "actual_fp_reconstructed": 10.0,
+      "actual_rate": 0.55555556,
+      "predicted_minutes": 26.1848,
+      "predicted_rate": 0.816995,
+      "predicted_decomposed_fp": 21.39285,
+      "predicted_direct_fp": 21.35,
+      "frozen_dev_minutes_band": [
+        14.6701,
+        37.6994
+      ],
+      "frozen_dev_fp_band": [
+        6.5425,
+        36.2432
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n104",
+      "team": "DET",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 20.0,
+      "actual_rate": 0.54054054,
+      "predicted_minutes": 26.27675,
+      "predicted_rate": 0.580284,
+      "predicted_decomposed_fp": 15.24799,
+      "predicted_direct_fp": 15.25,
+      "frozen_dev_minutes_band": [
+        14.7621,
+        37.7914
+      ],
+      "frozen_dev_fp_band": [
+        0.3977,
+        30.0983
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n122",
+      "team": "POR",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": 10.0,
+      "actual_rate": 0.34482759,
+      "predicted_minutes": 31.21465,
+      "predicted_rate": 0.538044,
+      "predicted_decomposed_fp": 16.79485,
+      "predicted_direct_fp": 16.7,
+      "frozen_dev_minutes_band": [
+        19.7,
+        42.7293
+      ],
+      "frozen_dev_fp_band": [
+        1.9445,
+        31.6452
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n146",
+      "team": "POR",
+      "position": "PF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.56756757,
+      "predicted_minutes": 33.11485,
+      "predicted_rate": 0.442098,
+      "predicted_decomposed_fp": 14.64,
+      "predicted_direct_fp": 14.8,
+      "frozen_dev_minutes_band": [
+        21.6002,
+        44.6295
+      ],
+      "frozen_dev_fp_band": [
+        -0.2103,
+        29.4903
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n176",
+      "team": "DET",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 8.0,
+      "actual_rate": 0.25806452,
+      "predicted_minutes": 26.33315,
+      "predicted_rate": 0.515091,
+      "predicted_decomposed_fp": 13.56397,
+      "predicted_direct_fp": 13.65,
+      "frozen_dev_minutes_band": [
+        14.8185,
+        37.8478
+      ],
+      "frozen_dev_fp_band": [
+        -1.2863,
+        28.4143
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n195",
+      "team": "DET",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 17.0,
+      "actual_fp_reconstructed": 13.0,
+      "actual_rate": 0.76470588,
+      "predicted_minutes": 19.1631,
+      "predicted_rate": 0.424793,
+      "predicted_decomposed_fp": 8.14035,
+      "predicted_direct_fp": 7.65,
+      "frozen_dev_minutes_band": [
+        7.6485,
+        30.6777
+      ],
+      "frozen_dev_fp_band": [
+        -6.71,
+        22.9907
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n211",
+      "team": "DET",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": 24.0,
+      "actual_rate": 0.92307692,
+      "predicted_minutes": 16.492,
+      "predicted_rate": 0.932665,
+      "predicted_decomposed_fp": 15.38151,
+      "predicted_direct_fp": 14.4,
+      "frozen_dev_minutes_band": [
+        4.9774,
+        28.0067
+      ],
+      "frozen_dev_fp_band": [
+        0.5312,
+        30.2318
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n218",
+      "team": "DET",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.13793103,
+      "predicted_minutes": 29.25115,
+      "predicted_rate": 0.5111,
+      "predicted_decomposed_fp": 14.95025,
+      "predicted_direct_fp": 15.45,
+      "frozen_dev_minutes_band": [
+        17.7365,
+        40.7658
+      ],
+      "frozen_dev_fp_band": [
+        0.0999,
+        29.8006
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n250",
+      "team": "POR",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 18.0,
+      "actual_fp_reconstructed": 8.0,
+      "actual_rate": 0.44444444,
+      "predicted_minutes": 27.0803,
+      "predicted_rate": 0.40115,
+      "predicted_decomposed_fp": 10.86325,
+      "predicted_direct_fp": 10.6,
+      "frozen_dev_minutes_band": [
+        15.5657,
+        38.5949
+      ],
+      "frozen_dev_fp_band": [
+        -3.9871,
+        25.7136
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n251",
+      "team": "DET",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 32.0,
+      "actual_fp_reconstructed": 27.0,
+      "actual_rate": 0.84375,
+      "predicted_minutes": 24.4079,
+      "predicted_rate": 0.53616,
+      "predicted_decomposed_fp": 13.08653,
+      "predicted_direct_fp": 12.35,
+      "frozen_dev_minutes_band": [
+        12.8933,
+        35.9226
+      ],
+      "frozen_dev_fp_band": [
+        -1.7638,
+        27.9368
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n331",
+      "team": "DET",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 5.0,
+      "actual_fp_reconstructed": 6.0,
+      "actual_rate": 1.2,
+      "predicted_minutes": 16.9345,
+      "predicted_rate": 0.665951,
+      "predicted_decomposed_fp": 11.27754,
+      "predicted_direct_fp": 11.25,
+      "frozen_dev_minutes_band": [
+        5.4199,
+        28.4491
+      ],
+      "frozen_dev_fp_band": [
+        -3.5728,
+        26.1279
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n370",
+      "team": "POR",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 22.0,
+      "actual_fp_reconstructed": -1.0,
+      "actual_rate": -0.04545455,
+      "predicted_minutes": 11.30805,
+      "predicted_rate": 0.272341,
+      "predicted_decomposed_fp": 3.07965,
+      "predicted_direct_fp": 3.5,
+      "frozen_dev_minutes_band": [
+        0,
+        22.8227
+      ],
+      "frozen_dev_fp_band": [
+        -11.7707,
+        17.93
+      ]
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n435",
+      "team": "DET",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910201",
+      "actual_minutes": 5.0,
+      "actual_fp_reconstructed": 2.0,
+      "actual_rate": 0.4,
+      "predicted_minutes": 6.88355,
+      "predicted_rate": 0.498255,
+      "predicted_decomposed_fp": 3.42976,
+      "predicted_direct_fp": 2.95,
+      "frozen_dev_minutes_band": [
+        0,
+        18.3982
+      ],
+      "frozen_dev_fp_band": [
+        -11.4206,
+        18.2801
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n065",
+      "team": "SAS",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.75,
+      "predicted_minutes": 30.1566,
+      "predicted_rate": 0.632908,
+      "predicted_decomposed_fp": 19.08635,
+      "predicted_direct_fp": 19.7,
+      "frozen_dev_minutes_band": [
+        18.642,
+        41.6713
+      ],
+      "frozen_dev_fp_band": [
+        4.236,
+        33.9367
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n067",
+      "team": "SAS",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 31.0,
+      "actual_rate": 1.10714286,
+      "predicted_minutes": 24.01525,
+      "predicted_rate": 0.679133,
+      "predicted_decomposed_fp": 16.30954,
+      "predicted_direct_fp": 16.3,
+      "frozen_dev_minutes_band": [
+        12.5006,
+        35.5299
+      ],
+      "frozen_dev_fp_band": [
+        1.4592,
+        31.1598
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n071",
+      "team": "ATL",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.57692308,
+      "predicted_minutes": 32.7153,
+      "predicted_rate": 0.687423,
+      "predicted_decomposed_fp": 22.48925,
+      "predicted_direct_fp": 22.95,
+      "frozen_dev_minutes_band": [
+        21.2006,
+        44.23
+      ],
+      "frozen_dev_fp_band": [
+        7.6389,
+        37.3396
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n076",
+      "team": "ATL",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 25.0,
+      "actual_fp_reconstructed": 17.0,
+      "actual_rate": 0.68,
+      "predicted_minutes": 29.68205,
+      "predicted_rate": 0.57782,
+      "predicted_decomposed_fp": 17.15087,
+      "predicted_direct_fp": 17.35,
+      "frozen_dev_minutes_band": [
+        18.1674,
+        41.1967
+      ],
+      "frozen_dev_fp_band": [
+        2.3006,
+        32.0012
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n082",
+      "team": "ATL",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": -8.0,
+      "actual_rate": -0.30769231,
+      "predicted_minutes": 34.91605,
+      "predicted_rate": 0.620537,
+      "predicted_decomposed_fp": 21.6667,
+      "predicted_direct_fp": 22.0,
+      "frozen_dev_minutes_band": [
+        23.4014,
+        46.4307
+      ],
+      "frozen_dev_fp_band": [
+        6.8164,
+        36.517
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n125",
+      "team": "SAS",
+      "position": "SG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 27.0,
+      "actual_fp_reconstructed": 22.0,
+      "actual_rate": 0.81481481,
+      "predicted_minutes": 29.9696,
+      "predicted_rate": 0.508622,
+      "predicted_decomposed_fp": 15.24319,
+      "predicted_direct_fp": 15.55,
+      "frozen_dev_minutes_band": [
+        18.455,
+        41.4843
+      ],
+      "frozen_dev_fp_band": [
+        0.3929,
+        30.0935
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n149",
+      "team": "SAS",
+      "position": "PF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 23.0,
+      "actual_fp_reconstructed": 19.0,
+      "actual_rate": 0.82608696,
+      "predicted_minutes": 26.9356,
+      "predicted_rate": 0.551944,
+      "predicted_decomposed_fp": 14.86695,
+      "predicted_direct_fp": 14.85,
+      "frozen_dev_minutes_band": [
+        15.421,
+        38.4502
+      ],
+      "frozen_dev_fp_band": [
+        0.0166,
+        29.7173
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n181",
+      "team": "SAS",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 18.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.61111111,
+      "predicted_minutes": 21.78305,
+      "predicted_rate": 0.516498,
+      "predicted_decomposed_fp": 11.25091,
+      "predicted_direct_fp": 11.4,
+      "frozen_dev_minutes_band": [
+        10.2684,
+        33.2977
+      ],
+      "frozen_dev_fp_band": [
+        -3.5994,
+        26.1012
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n300",
+      "team": "SAS",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 22.0,
+      "actual_fp_reconstructed": 14.0,
+      "actual_rate": 0.63636364,
+      "predicted_minutes": 19.60575,
+      "predicted_rate": 0.686983,
+      "predicted_decomposed_fp": 13.46881,
+      "predicted_direct_fp": 12.25,
+      "frozen_dev_minutes_band": [
+        8.0911,
+        31.1204
+      ],
+      "frozen_dev_fp_band": [
+        -1.3815,
+        28.3191
+      ]
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n301",
+      "team": "ATL",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910202",
+      "actual_minutes": 19.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.78947368,
+      "predicted_minutes": 19.42545,
+      "predicted_rate": 0.584553,
+      "predicted_decomposed_fp": 11.35521,
+      "predicted_direct_fp": 10.85,
+      "frozen_dev_minutes_band": [
+        7.9108,
+        30.9401
+      ],
+      "frozen_dev_fp_band": [
+        -3.4951,
+        26.2055
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n002",
+      "team": "DEN",
+      "position": "C",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 30.0,
+      "actual_fp_reconstructed": 37.0,
+      "actual_rate": 1.23333333,
+      "predicted_minutes": 35.35365,
+      "predicted_rate": 1.037932,
+      "predicted_decomposed_fp": 36.69469,
+      "predicted_direct_fp": 37.3,
+      "frozen_dev_minutes_band": [
+        23.839,
+        46.8683
+      ],
+      "frozen_dev_fp_band": [
+        21.8444,
+        51.545
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n022",
+      "team": "DEN",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 32.0,
+      "actual_rate": 0.86486486,
+      "predicted_minutes": 37.39975,
+      "predicted_rate": 0.682217,
+      "predicted_decomposed_fp": 25.51473,
+      "predicted_direct_fp": 24.65,
+      "frozen_dev_minutes_band": [
+        25.8851,
+        48.9144
+      ],
+      "frozen_dev_fp_band": [
+        10.6644,
+        40.365
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n124",
+      "team": "DEN",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 20.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.75,
+      "predicted_minutes": 31.56705,
+      "predicted_rate": 0.492463,
+      "predicted_decomposed_fp": 15.5456,
+      "predicted_direct_fp": 16.8,
+      "frozen_dev_minutes_band": [
+        20.0524,
+        43.0817
+      ],
+      "frozen_dev_fp_band": [
+        0.6953,
+        30.3959
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n127",
+      "team": "IND",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": -8.0,
+      "actual_rate": -0.30769231,
+      "predicted_minutes": 29.81865,
+      "predicted_rate": 0.46499,
+      "predicted_decomposed_fp": 13.86536,
+      "predicted_direct_fp": 14.1,
+      "frozen_dev_minutes_band": [
+        18.304,
+        41.3333
+      ],
+      "frozen_dev_fp_band": [
+        -0.9849,
+        28.7157
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n134",
+      "team": "DEN",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 28.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.14285714,
+      "predicted_minutes": 30.567,
+      "predicted_rate": 0.492911,
+      "predicted_decomposed_fp": 15.06681,
+      "predicted_direct_fp": 15.25,
+      "frozen_dev_minutes_band": [
+        19.0524,
+        42.0816
+      ],
+      "frozen_dev_fp_band": [
+        0.2165,
+        29.9171
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n158",
+      "team": "IND",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 10.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.7,
+      "predicted_minutes": 18.3327,
+      "predicted_rate": 0.663721,
+      "predicted_decomposed_fp": 12.16779,
+      "predicted_direct_fp": 11.4,
+      "frozen_dev_minutes_band": [
+        6.818,
+        29.8473
+      ],
+      "frozen_dev_fp_band": [
+        -2.6825,
+        27.0181
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n200",
+      "team": "IND",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 23.0,
+      "actual_fp_reconstructed": 15.0,
+      "actual_rate": 0.65217391,
+      "predicted_minutes": 18.28235,
+      "predicted_rate": 0.70677,
+      "predicted_decomposed_fp": 12.92142,
+      "predicted_direct_fp": 12.2,
+      "frozen_dev_minutes_band": [
+        6.7677,
+        29.797
+      ],
+      "frozen_dev_fp_band": [
+        -1.9289,
+        27.7717
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n265",
+      "team": "DEN",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 25.0,
+      "actual_fp_reconstructed": 20.0,
+      "actual_rate": 0.8,
+      "predicted_minutes": 16.32385,
+      "predicted_rate": 0.535609,
+      "predicted_decomposed_fp": 8.74319,
+      "predicted_direct_fp": 8.3,
+      "frozen_dev_minutes_band": [
+        4.8092,
+        27.8385
+      ],
+      "frozen_dev_fp_band": [
+        -6.1071,
+        23.5935
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n281",
+      "team": "IND",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 23.0,
+      "actual_fp_reconstructed": 12.0,
+      "actual_rate": 0.52173913,
+      "predicted_minutes": 28.7367,
+      "predicted_rate": 0.445479,
+      "predicted_decomposed_fp": 12.8016,
+      "predicted_direct_fp": 13.05,
+      "frozen_dev_minutes_band": [
+        17.222,
+        40.2514
+      ],
+      "frozen_dev_fp_band": [
+        -2.0487,
+        27.6519
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n305",
+      "team": "IND",
+      "position": "C",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 23.0,
+      "actual_fp_reconstructed": 18.0,
+      "actual_rate": 0.7826087,
+      "predicted_minutes": 22.5146,
+      "predicted_rate": 0.464805,
+      "predicted_decomposed_fp": 10.4649,
+      "predicted_direct_fp": 10.5,
+      "frozen_dev_minutes_band": [
+        11.0,
+        34.0293
+      ],
+      "frozen_dev_fp_band": [
+        -4.3854,
+        25.3152
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n406",
+      "team": "DEN",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 3.0,
+      "actual_fp_reconstructed": 2.0,
+      "actual_rate": 0.66666667,
+      "predicted_minutes": 4.61455,
+      "predicted_rate": 0.631996,
+      "predicted_decomposed_fp": 2.91638,
+      "predicted_direct_fp": 4.8,
+      "frozen_dev_minutes_band": [
+        0,
+        16.1292
+      ],
+      "frozen_dev_fp_band": [
+        -11.9339,
+        17.7667
+      ]
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n466",
+      "team": "IND",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910203",
+      "actual_minutes": 15.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.46666667,
+      "predicted_minutes": 25.0728,
+      "predicted_rate": 0.354251,
+      "predicted_decomposed_fp": 8.88206,
+      "predicted_direct_fp": 8.45,
+      "frozen_dev_minutes_band": [
+        13.5582,
+        36.5875
+      ],
+      "frozen_dev_fp_band": [
+        -5.9683,
+        23.7324
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n009",
+      "team": "GSW",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 32.0,
+      "actual_fp_reconstructed": 25.0,
+      "actual_rate": 0.78125,
+      "predicted_minutes": 28.11815,
+      "predicted_rate": 0.678208,
+      "predicted_decomposed_fp": 19.06996,
+      "predicted_direct_fp": 20.35,
+      "frozen_dev_minutes_band": [
+        16.6035,
+        39.6328
+      ],
+      "frozen_dev_fp_band": [
+        4.2196,
+        33.9203
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n043",
+      "team": "MIN",
+      "position": "C",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 22.0,
+      "actual_rate": 0.61111111,
+      "predicted_minutes": 30.4546,
+      "predicted_rate": 0.6083,
+      "predicted_decomposed_fp": 18.52554,
+      "predicted_direct_fp": 18.75,
+      "frozen_dev_minutes_band": [
+        18.9399,
+        41.9693
+      ],
+      "frozen_dev_fp_band": [
+        3.6752,
+        33.3758
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n102",
+      "team": "GSW",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.30555556,
+      "predicted_minutes": 30.0585,
+      "predicted_rate": 0.527495,
+      "predicted_decomposed_fp": 15.85571,
+      "predicted_direct_fp": 16.4,
+      "frozen_dev_minutes_band": [
+        18.5438,
+        41.5731
+      ],
+      "frozen_dev_fp_band": [
+        1.0054,
+        30.706
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n135",
+      "team": "MIN",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 33.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.48484848,
+      "predicted_minutes": 30.53765,
+      "predicted_rate": 0.438469,
+      "predicted_decomposed_fp": 13.38981,
+      "predicted_direct_fp": 13.4,
+      "frozen_dev_minutes_band": [
+        19.023,
+        42.0523
+      ],
+      "frozen_dev_fp_band": [
+        -1.4605,
+        28.2401
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n168",
+      "team": "MIN",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 34.0,
+      "actual_fp_reconstructed": 1.0,
+      "actual_rate": 0.02941176,
+      "predicted_minutes": 31.64225,
+      "predicted_rate": 0.555457,
+      "predicted_decomposed_fp": 17.57591,
+      "predicted_direct_fp": 16.4,
+      "frozen_dev_minutes_band": [
+        20.1276,
+        43.1569
+      ],
+      "frozen_dev_fp_band": [
+        2.7256,
+        32.4262
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n186",
+      "team": "GSW",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 30.0,
+      "actual_fp_reconstructed": 21.0,
+      "actual_rate": 0.7,
+      "predicted_minutes": 30.1183,
+      "predicted_rate": 0.404262,
+      "predicted_decomposed_fp": 12.17567,
+      "predicted_direct_fp": 11.95,
+      "frozen_dev_minutes_band": [
+        18.6037,
+        41.633
+      ],
+      "frozen_dev_fp_band": [
+        -2.6746,
+        27.026
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n197",
+      "team": "GSW",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 25.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.64,
+      "predicted_minutes": 29.602,
+      "predicted_rate": 0.356888,
+      "predicted_decomposed_fp": 10.56459,
+      "predicted_direct_fp": 10.4,
+      "frozen_dev_minutes_band": [
+        18.0874,
+        41.1166
+      ],
+      "frozen_dev_fp_band": [
+        -4.2857,
+        25.4149
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n214",
+      "team": "GSW",
+      "position": "C",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 17.0,
+      "actual_fp_reconstructed": 9.0,
+      "actual_rate": 0.52941176,
+      "predicted_minutes": 24.0871,
+      "predicted_rate": 0.563801,
+      "predicted_decomposed_fp": 13.58034,
+      "predicted_direct_fp": 13.3,
+      "frozen_dev_minutes_band": [
+        12.5724,
+        35.6017
+      ],
+      "frozen_dev_fp_band": [
+        -1.27,
+        28.4306
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n248",
+      "team": "GSW",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 21.0,
+      "actual_fp_reconstructed": 10.0,
+      "actual_rate": 0.47619048,
+      "predicted_minutes": 21.29865,
+      "predicted_rate": 0.680586,
+      "predicted_decomposed_fp": 14.49555,
+      "predicted_direct_fp": 15.3,
+      "frozen_dev_minutes_band": [
+        9.784,
+        32.8133
+      ],
+      "frozen_dev_fp_band": [
+        -0.3548,
+        29.3459
+      ]
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n345",
+      "team": "GSW",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910204",
+      "actual_minutes": 12.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.33333333,
+      "predicted_minutes": 19.65,
+      "predicted_rate": 0.276788,
+      "predicted_decomposed_fp": 5.43889,
+      "predicted_direct_fp": 6.05,
+      "frozen_dev_minutes_band": [
+        8.1353,
+        31.1646
+      ],
+      "frozen_dev_fp_band": [
+        -9.4114,
+        20.2892
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n014",
+      "team": "PHI",
+      "position": "PG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 39.0,
+      "actual_fp_reconstructed": 45.0,
+      "actual_rate": 1.15384615,
+      "predicted_minutes": 36.33585,
+      "predicted_rate": 0.601754,
+      "predicted_decomposed_fp": 21.86525,
+      "predicted_direct_fp": 21.3,
+      "frozen_dev_minutes_band": [
+        24.8212,
+        47.8505
+      ],
+      "frozen_dev_fp_band": [
+        7.0149,
+        36.7156
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n020",
+      "team": "PHI",
+      "position": "C",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 31.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.35483871,
+      "predicted_minutes": 33.4629,
+      "predicted_rate": 0.82012,
+      "predicted_decomposed_fp": 27.44361,
+      "predicted_direct_fp": 28.5,
+      "frozen_dev_minutes_band": [
+        21.9482,
+        44.9775
+      ],
+      "frozen_dev_fp_band": [
+        12.5933,
+        42.2939
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n087",
+      "team": "PHI",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 37.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.43243243,
+      "predicted_minutes": 34.4905,
+      "predicted_rate": 0.511423,
+      "predicted_decomposed_fp": 17.63924,
+      "predicted_direct_fp": 18.05,
+      "frozen_dev_minutes_band": [
+        22.9758,
+        46.0052
+      ],
+      "frozen_dev_fp_band": [
+        2.7889,
+        32.4896
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n205",
+      "team": "LAC",
+      "position": "C",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 35.0,
+      "actual_fp_reconstructed": 20.0,
+      "actual_rate": 0.57142857,
+      "predicted_minutes": 27.46425,
+      "predicted_rate": 0.467781,
+      "predicted_decomposed_fp": 12.84727,
+      "predicted_direct_fp": 12.65,
+      "frozen_dev_minutes_band": [
+        15.9496,
+        38.9789
+      ],
+      "frozen_dev_fp_band": [
+        -2.003,
+        27.6976
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n292",
+      "team": "PHI",
+      "position": "C",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 14.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.5,
+      "predicted_minutes": 17.27215,
+      "predicted_rate": 0.493823,
+      "predicted_decomposed_fp": 8.52938,
+      "predicted_direct_fp": 9.7,
+      "frozen_dev_minutes_band": [
+        5.7575,
+        28.7868
+      ],
+      "frozen_dev_fp_band": [
+        -6.3209,
+        23.3797
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n338",
+      "team": "LAC",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 30.0,
+      "actual_fp_reconstructed": 4.0,
+      "actual_rate": 0.13333333,
+      "predicted_minutes": 6.28345,
+      "predicted_rate": 0.436136,
+      "predicted_decomposed_fp": 2.74044,
+      "predicted_direct_fp": 2.7,
+      "frozen_dev_minutes_band": [
+        0,
+        17.7981
+      ],
+      "frozen_dev_fp_band": [
+        -12.1099,
+        17.5907
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n348",
+      "team": "LAC",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 29.0,
+      "actual_fp_reconstructed": 6.0,
+      "actual_rate": 0.20689655,
+      "predicted_minutes": 16.2011,
+      "predicted_rate": 0.442775,
+      "predicted_decomposed_fp": 7.17345,
+      "predicted_direct_fp": 7.8,
+      "frozen_dev_minutes_band": [
+        4.6865,
+        27.7157
+      ],
+      "frozen_dev_fp_band": [
+        -7.6769,
+        22.0238
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n384",
+      "team": "PHI",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 26.0,
+      "actual_fp_reconstructed": 16.0,
+      "actual_rate": 0.61538462,
+      "predicted_minutes": 22.0278,
+      "predicted_rate": 0.437842,
+      "predicted_decomposed_fp": 9.6447,
+      "predicted_direct_fp": 10.05,
+      "frozen_dev_minutes_band": [
+        10.5131,
+        33.5425
+      ],
+      "frozen_dev_fp_band": [
+        -5.2056,
+        24.495
+      ]
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n415",
+      "team": "LAC",
+      "position": "C",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910205",
+      "actual_minutes": 13.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.53846154,
+      "predicted_minutes": 15.00465,
+      "predicted_rate": 0.621039,
+      "predicted_decomposed_fp": 9.31847,
+      "predicted_direct_fp": 8.3,
+      "frozen_dev_minutes_band": [
+        3.49,
+        26.5193
+      ],
+      "frozen_dev_fp_band": [
+        -5.5318,
+        24.1688
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n047",
+      "team": "LAL",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 36.0,
+      "actual_fp_reconstructed": 36.0,
+      "actual_rate": 1.0,
+      "predicted_minutes": 36.53035,
+      "predicted_rate": 0.552467,
+      "predicted_decomposed_fp": 20.18181,
+      "predicted_direct_fp": 19.5,
+      "frozen_dev_minutes_band": [
+        25.0157,
+        48.045
+      ],
+      "frozen_dev_fp_band": [
+        5.3315,
+        35.0321
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n170",
+      "team": "MEM",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 33.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.09090909,
+      "predicted_minutes": 24.18475,
+      "predicted_rate": 0.474094,
+      "predicted_decomposed_fp": 11.46583,
+      "predicted_direct_fp": 10.8,
+      "frozen_dev_minutes_band": [
+        12.6701,
+        35.6994
+      ],
+      "frozen_dev_fp_band": [
+        -3.3845,
+        26.3161
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n188",
+      "team": "LAL",
+      "position": "SF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 24.0,
+      "actual_fp_reconstructed": 13.0,
+      "actual_rate": 0.54166667,
+      "predicted_minutes": 26.91695,
+      "predicted_rate": 0.392525,
+      "predicted_decomposed_fp": 10.56556,
+      "predicted_direct_fp": 9.05,
+      "frozen_dev_minutes_band": [
+        15.4023,
+        38.4316
+      ],
+      "frozen_dev_fp_band": [
+        -4.2848,
+        25.4159
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n192",
+      "team": "MEM",
+      "position": "SF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 22.0,
+      "actual_fp_reconstructed": 3.0,
+      "actual_rate": 0.13636364,
+      "predicted_minutes": 25.11245,
+      "predicted_rate": 0.378554,
+      "predicted_decomposed_fp": 9.50642,
+      "predicted_direct_fp": 10.2,
+      "frozen_dev_minutes_band": [
+        13.5978,
+        36.6271
+      ],
+      "frozen_dev_fp_band": [
+        -5.3439,
+        24.3567
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n225",
+      "team": "MEM",
+      "position": "PG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 35.0,
+      "actual_fp_reconstructed": 8.0,
+      "actual_rate": 0.22857143,
+      "predicted_minutes": 23.36525,
+      "predicted_rate": 0.498242,
+      "predicted_decomposed_fp": 11.64156,
+      "predicted_direct_fp": 11.35,
+      "frozen_dev_minutes_band": [
+        11.8506,
+        34.8799
+      ],
+      "frozen_dev_fp_band": [
+        -3.2088,
+        26.4919
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n287",
+      "team": "MEM",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 15.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.46666667,
+      "predicted_minutes": 24.1406,
+      "predicted_rate": 0.413681,
+      "predicted_decomposed_fp": 9.9865,
+      "predicted_direct_fp": 10.45,
+      "frozen_dev_minutes_band": [
+        12.6259,
+        35.6552
+      ],
+      "frozen_dev_fp_band": [
+        -4.8638,
+        24.8368
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n401",
+      "team": "LAL",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 12.0,
+      "actual_fp_reconstructed": 7.0,
+      "actual_rate": 0.58333333,
+      "predicted_minutes": 6.3337,
+      "predicted_rate": 0.460005,
+      "predicted_decomposed_fp": 2.91353,
+      "predicted_direct_fp": 2.95,
+      "frozen_dev_minutes_band": [
+        0,
+        17.8483
+      ],
+      "frozen_dev_fp_band": [
+        -11.9368,
+        17.7638
+      ]
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n429",
+      "team": "MEM",
+      "position": "PG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "played",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:26Z",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910206",
+      "actual_minutes": 13.0,
+      "actual_fp_reconstructed": 11.0,
+      "actual_rate": 0.84615385,
+      "predicted_minutes": 24.81775,
+      "predicted_rate": 0.517715,
+      "predicted_decomposed_fp": 12.84852,
+      "predicted_direct_fp": 13.25,
+      "frozen_dev_minutes_band": [
+        13.3031,
+        36.3324
+      ],
+      "frozen_dev_fp_band": [
+        -2.0018,
+        27.6988
+      ]
+    },
+    {
       "game_id": "espn_401937079",
       "player_id": "n018",
       "team": "ATL",
@@ -119935,6 +123625,214 @@
       "not_scored_as_zero_FP": true
     },
     {
+      "game_id": "espn_401910196",
+      "player_id": "n467",
+      "team": "WAS",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n365",
+      "team": "CHA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n378",
+      "team": "MIA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n451",
+      "team": "MIA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n213",
+      "team": "POR",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n328",
+      "team": "MIN",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n380",
+      "team": "MIN",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n468",
+      "team": "GSW",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n381",
+      "team": "PHI",
+      "position": "SF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910205",
+      "player_id": "n403",
+      "team": "PHI",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n270",
+      "team": "LAL",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n334",
+      "team": "LAL",
+      "position": "SG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n461",
+      "team": "MEM",
+      "position": "SF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "explicit_DNP",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed",
+      "postgame_first_seen_at_utc": "2026-12-28T06:36:25Z",
+      "evidence": "explicit_espn_didNotPlay_true",
+      "not_scored_as_zero_FP": true
+    },
+    {
       "game_id": "espn_401937079",
       "player_id": "n301",
       "team": "ATL",
@@ -128596,6 +132494,552 @@
       "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
     },
     {
+      "game_id": "espn_401910196",
+      "player_id": "n167",
+      "team": "WAS",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910196",
+      "player_id": "n254",
+      "team": "WAS",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n066",
+      "team": "CHA",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n099",
+      "team": "CHA",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n151",
+      "team": "CHA",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910197",
+      "player_id": "n360",
+      "team": "MIA",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n223",
+      "team": "NYK",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n321",
+      "team": "BKN",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n326",
+      "team": "BKN",
+      "position": "PG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n341",
+      "team": "BKN",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910198",
+      "player_id": "n388",
+      "team": "NYK",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n040",
+      "team": "ORL",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n048",
+      "team": "ORL",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n094",
+      "team": "MIL",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n276",
+      "team": "MIL",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n291",
+      "team": "ORL",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n346",
+      "team": "ORL",
+      "position": "SG",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910199",
+      "player_id": "n358",
+      "team": "MIL",
+      "position": "SF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n108",
+      "team": "SAC",
+      "position": "PF",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910200",
+      "player_id": "n153",
+      "team": "UTA",
+      "position": "C",
+      "game_utc": "2026-12-27T23:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n013",
+      "team": "DET",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910201",
+      "player_id": "n019",
+      "team": "DET",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n005",
+      "team": "SAS",
+      "position": "C",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n018",
+      "team": "ATL",
+      "position": "PF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n054",
+      "team": "SAS",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n081",
+      "team": "ATL",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n183",
+      "team": "SAS",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n187",
+      "team": "ATL",
+      "position": "SF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n278",
+      "team": "ATL",
+      "position": "PF",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910202",
+      "player_id": "n315",
+      "team": "SAS",
+      "position": "PG",
+      "game_utc": "2026-12-28T00:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n031",
+      "team": "IND",
+      "position": "PF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n138",
+      "team": "IND",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n335",
+      "team": "IND",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n354",
+      "team": "IND",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n359",
+      "team": "DEN",
+      "position": "SF",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910203",
+      "player_id": "n445",
+      "team": "IND",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n016",
+      "team": "MIN",
+      "position": "SG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n119",
+      "team": "MIN",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n224",
+      "team": "GSW",
+      "position": "PG",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910204",
+      "player_id": "n290",
+      "team": "MIN",
+      "position": "C",
+      "game_utc": "2026-12-28T01:30:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n004",
+      "team": "LAL",
+      "position": "PG",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
+      "game_id": "espn_401910206",
+      "player_id": "n271",
+      "team": "MEM",
+      "position": "PF",
+      "game_utc": "2026-12-28T02:00:00Z",
+      "et_date": "2026-12-27",
+      "outcome": "UNKNOWN",
+      "p_play_first_issued_at_utc": "2026-12-26T23:41:08Z",
+      "minutes_issued_at_utc": "2026-12-26T23:41:27Z",
+      "official_status_first_known_asof_p_play_issue": "no_observed_official_status",
+      "preissue_club_link_evidence": "same_club_independent_ESPN_ID_observed"
+    },
+    {
       "game_id": "espn_401937079",
       "player_id": "n081",
       "team": "ATL",
@@ -129443,26 +133887,26 @@
   ],
   "date_cluster_uncertainty_if_exploratory_eligible": {
     "resampling_unit": "whole_NBA_ET_date_including_correlated_player_games",
-    "played_player_games": 3728,
-    "NBA_games": 295,
+    "played_player_games": 3851,
+    "NBA_games": 306,
     "independent_ET_dates": 43,
     "draws": 1000,
     "seed": 20261029,
     "mean_predicted_minus_actual_minutes_95pct_exploratory": [
-      0.3683,
-      0.9767
+      0.389,
+      0.9739
     ],
     "mean_predicted_minus_actual_FP_95pct_exploratory": [
-      1.3498,
-      1.8257
+      1.311,
+      1.7979
     ],
     "direct_FP_MAE_95pct_exploratory": [
-      7.0187,
-      7.3162
+      7.0019,
+      7.2873
     ],
     "direct_minus_decomposed_FP_MAE_95pct_exploratory": [
-      -0.0141,
-      0.0331
+      -0.0111,
+      0.0346
     ],
     "negative_direct_minus_decomposed_MAE_favors_direct": true,
     "posthoc_exploratory_not_pre_registered": true,
