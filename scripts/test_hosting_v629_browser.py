@@ -530,6 +530,17 @@ def main():
             assert model_card.locator(".model-ranges tbody tr").count() == 3
             assert [row.split("%")[0] for row in model_card.locator(".model-ranges tbody tr").all_text_contents()] == ["50", "80", "95"]
             check_page("desktop three quantities and 50/80/95 ranges"); shot("04_player_ranges_desktop.png")
+            dist = page.locator(".fp-distribution")
+            assert not dist.locator(".fp-dist-body").is_visible(), "Distribution must not clutter initial player view"
+            dist.locator("summary").click()
+            assert dist.locator(".fp-dist-unconditional-50").is_visible()
+            assert not dist.locator(".fp-dist-conditional-80").is_visible()
+            dist.locator('input[value="80"]').check()
+            assert dist.locator(".fp-dist-unconditional-80").is_visible()
+            dist.locator('input[value="conditional"]').check()
+            assert dist.locator(".fp-dist-conditional-80").is_visible()
+            assert not dist.locator(".fp-dist-unconditional-80").is_visible()
+            check_page("desktop distribution toggle"); shot("04b_player_distribution_desktop.png")
             page.locator('[data-action="close-modal"]').click()
 
             page.set_viewport_size({"width": 390, "height": 844})
@@ -541,6 +552,8 @@ def main():
             page.locator(f'.market-item [data-player="{target_id}"]').click()
             page.locator(".model-ranges summary").first.click()
             check_page("mobile player ranges without document overflow"); shot("06_player_ranges_mobile.png")
+            page.locator(".fp-distribution summary").click()
+            check_page("mobile player distribution without document overflow"); shot("06b_player_distribution_mobile.png")
             page.locator('[data-action="close-modal"]').click()
             assert page.locator("#modal-root").count() == 0
             for width, height in ((1280, 800), (768, 1024), (320, 700)):

@@ -150,3 +150,25 @@
 .cup-preview-note{font-size:11px;color:var(--muted);margin:6px 0!important;line-height:1.45}
 @media(max-width:750px){.cup-route-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.cup-preview-controls{grid-template-columns:minmax(0,1fr)}.cup-route-card{padding:10px}.cup-route-metrics{gap:4px}.cup-route-metrics>span{padding:5px}.cup-keep{padding:10px}}
+
+/* Optional per-player predictive intervals; all matches share an FP axis. */
+.fp-distribution{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--paper)}
+.fp-distribution>summary{padding:12px 14px;color:#834935;font-size:13px;font-weight:600;cursor:pointer}
+.fp-dist-body{padding:0 14px 12px}.fp-dist-options{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:0;padding:0;margin:8px 0;font-size:12px}
+.fp-dist-options legend{color:var(--muted);font-size:11px;margin:0 0 5px}
+.fp-dist-options label{display:flex;align-items:center;gap:5px;cursor:pointer}.fp-dist-options input{accent-color:#834935}
+.fp-dist-explain{margin:10px 0 18px;font-size:11px}
+.fp-dist-panel{display:none;--fp-label:98px;--fp-value:172px;--fp-gap:12px}
+.fp-dist-body:has(input[value="50"]:checked):has(input[value="unconditional"]:checked) .fp-dist-unconditional-50,
+.fp-dist-body:has(input[value="80"]:checked):has(input[value="unconditional"]:checked) .fp-dist-unconditional-80,
+.fp-dist-body:has(input[value="50"]:checked):has(input[value="conditional"]:checked) .fp-dist-conditional-50,
+.fp-dist-body:has(input[value="80"]:checked):has(input[value="conditional"]:checked) .fp-dist-conditional-80{display:block}
+.fp-dist-axis{position:relative;height:20px;margin-left:calc(var(--fp-label) + var(--fp-gap));margin-right:calc(var(--fp-value) + var(--fp-gap));font-size:10px;color:var(--muted)}
+.fp-dist-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fp-dist-row{display:grid;grid-template-columns:var(--fp-label) minmax(0,1fr) var(--fp-value);gap:var(--fp-gap);align-items:center;min-height:48px;border-top:1px solid var(--line);padding:7px 0}
+.fp-dist-game b,.fp-dist-value b{display:block;font-size:12px;font-variant-numeric:tabular-nums}.fp-dist-game small,.fp-dist-value small{display:block;font-size:10px;color:var(--muted);line-height:1.4;margin-top:3px}
+.fp-dist-track{height:24px;position:relative;background:linear-gradient(to right,#e9e1d8 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #e9e1d8}
+.fp-dist-track i{position:absolute;display:block}.fp-dist-band{height:9px;top:7px;border-radius:5px;background:#c8a28d;min-width:2px}.fp-dist-dot{width:9px;height:9px;top:7px;background:#7d4030;border:1px solid white;border-radius:50%;transform:translateX(-50%);z-index:2}.fp-dist-zero{height:24px;width:1px;background:#b4a394}.fp-dist-empty{opacity:.35}
+@media(max-width:600px){.fp-dist-panel{--fp-label:64px;--fp-value:110px;--fp-gap:8px}.fp-dist-body{padding:0 10px 10px}.fp-dist-value b{font-size:11px}.fp-dist-game small,.fp-dist-value small{font-size:9px}}
+
+@media(max-width:480px){.fp-dist-axis{margin:0 5px}.fp-dist-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;padding:8px 5px}.fp-dist-track{grid-column:1/-1;grid-row:2;height:24px}.fp-dist-value{text-align:right}.fp-dist-panel{margin:0 2px}.fp-dist-explain{margin-bottom:14px}}

@@ -551,8 +551,9 @@ function modelBar(){
 }
 function playerModelPanel(p,games){
  const api=window.NBAForecastRuntime;if(!api||!FORECAST_STORE?.ok||!games.length)return '';
- const cards=games.map(g=>api.gameCard(FORECAST_STORE,p,g,{tick:now(),active:!!researchForGame(p,g),probability:probability(p,g),mean:learnedMean(p,g),officialStatus:verifiedOfficialForGame(p,g)}));
- return `<section class="player-model-panel"><h3>Матчевые прогнозы</h3>${cards[0]}${cards.length>1?`<details class="model-more-games"><summary>Ещё ${cards.length-1} матчей в ближайшие 14 дней</summary>${cards.slice(1).join('')}</details>`:''}<p class="small">Ожидаемые FP за период складываются по матчам. Границы 50/80/95% по матчам не складываются: диапазон суммы недели ещё не подтверждён.</p></section>`;
+ const tick=now(),entries=games.map(g=>({game:g,active:!!researchForGame(p,g),probability:probability(p,g),mean:learnedMean(p,g),officialStatus:verifiedOfficialForGame(p,g)}));
+ const cards=entries.map(({game,...opts})=>api.gameCard(FORECAST_STORE,p,game,{tick,...opts}));
+ return `<section class="player-model-panel"><h3>Матчевые прогнозы</h3>${cards[0]}${api.distributionCard(FORECAST_STORE,p,entries,tick)}${cards.length>1?`<details class="model-more-games"><summary>Ещё ${cards.length-1} матчей в ближайшие 14 дней</summary>${cards.slice(1).join('')}</details>`:''}<p class="small">Ожидаемые FP за период складываются по матчам. Границы 50/80/95% по матчам не складываются: диапазон суммы недели ещё не подтверждён.</p></section>`;
 }
 function difficultyPage(){
  const api=window.NBAScheduleDifficulty;if(!api)return '<div class="card"><h2>Сложность соперников</h2><p>Загружается инструмент календаря…</p></div>';
