@@ -578,6 +578,25 @@ def main():
             final_state = page.evaluate("window.PythosNBA.getState()")
             for key in ["roster", "initialRoster", "cash", "executed", "medical", "prices", "teamOverrides"]:
                 assert final_state[key] == state[key], "UI changed synthetic owner data: " + key
+            # Quality is a separate read-only screen, independent of current profile/forecast freshness.
+            page.set_viewport_size({"width":1440,"height":1040})
+            before_quality=page.evaluate("JSON.stringify(window.PythosNBA.getState())")
+            page.locator("#more-menu summary").click()
+            page.locator('#more-menu [data-tabto="data"]').click()
+            assert page.locator(".quality-page").count()==0
+            page.locator('[data-action="data-quality-open"]').click()
+            assert page.locator(".quality-page").is_visible()
+            assert page.locator(".quality-band-row").count()==4
+            assert "Не внедрены" in page.locator(".quality-research").inner_text()
+            assert "Пока не доказана" in page.locator(".quality-decision").inner_text()
+            check_page("model quality desktop"); shot("16_model_quality_desktop.png")
+            page.set_viewport_size({"width":320,"height":700})
+            page.locator(".quality-method summary").click()
+            check_page("model quality 320px"); shot("17_model_quality_320.png")
+            page.locator('[data-action="data-quality-back"]').click()
+            assert page.locator(".quality-page").count()==0
+            assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==before_quality
+            report["checks"].append("model quality dated separate screen; calibration, missing outcomes and research status; 320px; no owner changes")
             # Isolated new guest, after existing-owner preservation assertions.
             high = page.evaluate("""() => {
                 const players=window.PythosNBA.base.players, pos=['PG','SG','SF','PF','C'];
