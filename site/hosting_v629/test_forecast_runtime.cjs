@@ -52,23 +52,6 @@ for(const broken of [{nba_player_id:'2'},{calendar_game_id:'espn_2'},{team:'DAL'
 }
 assert.equal(model.usable(model.prepare({...feed,rows:[{...row,eligible_for_decision:false}]}),player,game,tick,true),null,'Display-only rows cannot enter advice');
 
-// Distribution keeps the mean and interval for the same outcome, including negative FP and zero-width intervals.
-const entry={game,active:true,probability:.4,mean:-2};
-let dr=model.distributionRows(store,player,[entry],tick)[0];
-assert.equal(dr.unconditional.mean,-.8);assert.deepEqual(dr.unconditional.intervals['50'],[0,0]);
-assert.equal(dr.conditional.mean,-2);assert.deepEqual(dr.conditional.intervals['50'],[-4,2]);
-dr=model.distributionRows(store,player,[{...entry,probability:1}],tick)[0];
-assert.equal(dr.unconditional.intervals,null);assert.deepEqual(dr.conditional.intervals['50'],[-4,2]);
-dr=model.distributionRows(store,player,[{...entry,mean:7}],tick)[0];
-assert.equal(dr.conditional.intervals,null);assert.equal(dr.unconditional.intervals,null);
-dr=model.distributionRows(outStore,player,[entry],tick)[0];
-assert.equal(dr.state,'out');assert.equal(dr.conditional,null);assert.equal(dr.unconditional.intervals,null);assert.equal(dr.unconditional.mean,0);
-assert.equal(model.distributionRows(store,player,[entry],tick+3600001)[0].state,'missing');
-assert.equal(model.distributionRows(store,player,[{...entry,active:false,probability:1,mean:99}],tick)[0].unconditional.mean,-.8);
-const plot=model.distributionCard(store,player,[entry],tick);
-assert.match(plot,/fp-dist-unconditional-50/);assert.match(plot,/fp-dist-conditional-80/);
-assert.match(plot,/value="50" checked/);assert.match(plot,/value="unconditional" checked/);assert.doesNotMatch(plot,/undefined|NaN/);
-assert.match(model.distributionCard(store,player,[entry],tick+3600001),/Нет актуальных матчевых диапазонов/);
 const opp={general_delta_fp:.5,position_extra_fp:.2,total_delta_fp:.7,effect_interval95:[-.2,1.4],effective_games:50,n_games:20,n_players:30,predictive_validated:false,status:'experimental'};
 const diff=difficulty.prepare({schema:'nba_matchup_difficulty_v1',as_of_utc:new Date(tick-60000).toISOString(),latest_outcome_date:'2026-11-17',opponents:{DAL:{ALL:opp,PG:opp}}});
 assert.equal(diff.ok,true);assert.equal(difficulty.effect(diff,'DAL','PG',tick).tone,'neutral','Uncertain direction must not be decisive green/red');

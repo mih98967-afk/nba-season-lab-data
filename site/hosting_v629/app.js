@@ -549,11 +549,53 @@ function modelBar(){
  const detail=fresh.ok?'Модель v6.21 · срез '+dateText(FORECAST_STORE.issued)+' МСК · матчевые диапазоны в карточке игрока':fresh.reason+' · используется резервный расчёт';
  return `<div class="model-mode-bar"><div><strong>${esc(title)}</strong><span>${esc(detail)}</span></div><button type="button" class="ghost" data-model-choice="${active?'legacy':'research'}">${active?'Сравнить с прежней':'Включить новую модель'}</button></div>`;
 }
+ // Read-only player comparison. Use the exact same active scenario inputs as gameCard.
+ function playerDistributionRows(store,player,entries,tick=Date.now()){
+  const api=window.NBAForecastRuntime;
+  return entries.map(({game,active=false,probability=null,mean=null,officialStatus:resolvedOfficial=undefined})=>{
+   const base={label:(game.home===player.team?'':'@ ')+(game.home===player.team?game.away:game.home),date:dateText(game.epoch||game.utc),state:'missing',p:null,conditional:null,unconditional:null};
+   const row=api.usable(store,player,game,tick,false);
+   if(!row)return base;
+   const current=api.effective(store,player,game,tick,resolvedOfficial);
+   if(current.official_out)return {...base,state:'out',p:0,unconditional:{mean:0,intervals:null}};
+   const q=active&&Number.isFinite(probability)?probability:current.p_play,mu=active&&Number.isFinite(mean)?mean:row.mean_if_play;
+   const qChanged=Math.abs(q-current.p_play)>1e-7,muChanged=Math.abs(mu-row.mean_if_play)>1e-7;
+   return {...base,state:active?'active':'comparison',p:q,
+    conditional:{mean:mu,intervals:muChanged?null:row.conditional_intervals},
+    unconditional:{mean:q*mu,intervals:qChanged||muChanged?null:current.unconditional_intervals},
+    provisional:['provisional_bucket_no_coverage_claim','exact_saved_lead_limited_confirmation'].includes(row.interval_status)};
+  });
+ }
+ function playerDistributionCard(store,player,entries,tick=Date.now()){
+  if(!entries.length)return '';
+  const rows=playerDistributionRows(store,player,entries,tick);
+  if(!rows.some(r=>r.state!=='missing'))return '<details class="fp-distribution"><summary>Разброс FP по матчам</summary><p class="small">Нет актуальных матчевых диапазонов. Резервные оценки не показаны как распределение.</p></details>';
+  const number=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+  const quantities=[0];
+  for(const r of rows)for(const scope of ['conditional','unconditional']){
+   const v=r[scope];if(!v)continue;quantities.push(v.mean);
+   for(const k of ['50','80'])if(v.intervals?.[k])quantities.push(...v.intervals[k]);
+  }
+  const lo=Math.floor(Math.min(...quantities)/5)*5,hi=Math.max(lo+5,Math.ceil(Math.max(...quantities)/5)*5);
+  const pos=n=>Math.max(0,Math.min(100,100*(n-lo)/(hi-lo))).toFixed(4)+'%';
+  const panel=(scope,level)=>{
+   const ticks=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4);
+   return '<div class="fp-dist-panel fp-dist-'+scope+'-'+level+'"><div class="fp-dist-axis" aria-hidden="true">'+ticks.map(t=>'<span style="left:'+pos(t)+'">'+number(t,Number.isInteger(t)?0:1)+'</span>').join('')+'</div>'+rows.map(r=>{
+    const v=r[scope],pair=v?.intervals?.[level];
+    const note=r.state==='out'?'OUT · подтверждён':r.state==='missing'?'Нет актуальной модели':[r.state==='comparison'?'Модель для сравнения':'',r.provisional?'Предварительный диапазон':''].filter(Boolean).join(' · ');
+    const value=r.state==='out'?(scope==='unconditional'?'0 FP':'—'):v?number(v.mean)+' FP · '+(pair?number(pair[0])+'…'+number(pair[1]):'диапазон н/д'):'—';
+    const track=v?'<div class="fp-dist-track" aria-hidden="true"><i class="fp-dist-zero" style="left:'+pos(0)+'"></i>'+(pair?'<i class="fp-dist-band" style="left:'+pos(pair[0])+';width:'+pos(pair[1]-pair[0]+lo)+'"></i>':'')+'<i class="fp-dist-dot" style="left:'+pos(v.mean)+'"></i></div>':'<div class="fp-dist-track fp-dist-empty"></div>';
+    return '<div class="fp-dist-row" data-state="'+r.state+'"><div class="fp-dist-game"><b>'+esc(r.label)+'</b><small>'+esc(r.date)+'</small></div>'+track+'<div class="fp-dist-value"><b>'+esc(value)+'</b><small>'+(r.p===null?'':number(r.p*100,0)+'% выход')+(note?(r.p===null?'':' · ')+esc(note):'')+'</small></div></div>';
+   }).join('')+'</div>';
+  };
+  return '<details class="fp-distribution"><summary>Разброс FP по матчам</summary><div class="fp-dist-body"><fieldset class="fp-dist-options"><legend>Уровень</legend><label><input type="radio" name="fp-dist-level" value="50" checked> 50%</label><label><input type="radio" name="fp-dist-level" value="80"> 80%</label></fieldset><fieldset class="fp-dist-options"><legend>Условие</legend><label><input type="radio" name="fp-dist-scope" value="unconditional" checked> С учётом пропуска</label><label><input type="radio" name="fp-dist-scope" value="conditional"> При выходе</label></fieldset><p class="small fp-dist-explain">Точка — средний прогноз, полоса — центральный диапазон возможных FP за матч. 50% — примерно половина исходов при подтверждённой калибровке. Среднее может быть вне диапазона, особенно при риске пропуска.</p>'+['unconditional','conditional'].flatMap(scope=>['50','80'].map(level=>panel(scope,level))).join('')+'<p class="small">Одна шкала для всех матчей и режимов · время МСК. Диапазоны не суммируются.</p></div></details>';
+ }
+
 function playerModelPanel(p,games){
  const api=window.NBAForecastRuntime;if(!api||!FORECAST_STORE?.ok||!games.length)return '';
  const tick=now(),entries=games.map(g=>({game:g,active:!!researchForGame(p,g),probability:probability(p,g),mean:learnedMean(p,g),officialStatus:verifiedOfficialForGame(p,g)}));
  const cards=entries.map(({game,...opts})=>api.gameCard(FORECAST_STORE,p,game,{tick,...opts}));
- return `<section class="player-model-panel"><h3>Матчевые прогнозы</h3>${cards[0]}${api.distributionCard(FORECAST_STORE,p,entries,tick)}${cards.length>1?`<details class="model-more-games"><summary>Ещё ${cards.length-1} матчей в ближайшие 14 дней</summary>${cards.slice(1).join('')}</details>`:''}<p class="small">Ожидаемые FP за период складываются по матчам. Границы 50/80/95% по матчам не складываются: диапазон суммы недели ещё не подтверждён.</p></section>`;
+ return `<section class="player-model-panel"><h3>Матчевые прогнозы</h3>${cards[0]}${playerDistributionCard(FORECAST_STORE,p,entries,tick)}${cards.length>1?`<details class="model-more-games"><summary>Ещё ${cards.length-1} матчей в ближайшие 14 дней</summary>${cards.slice(1).join('')}</details>`:''}<p class="small">Ожидаемые FP за период складываются по матчам. Границы 50/80/95% по матчам не складываются: диапазон суммы недели ещё не подтверждён.</p></section>`;
 }
 function difficultyPage(){
  const api=window.NBAScheduleDifficulty;if(!api)return '<div class="card"><h2>Сложность соперников</h2><p>Загружается инструмент календаря…</p></div>';
