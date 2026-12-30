@@ -47,3 +47,17 @@ assert.match(source,/<h2>План замен<\/h2>/);
 assert.match(source,/Полный расчёт недоступен/);
 assert.match(source,/не итог периода и не нижняя граница/);
 console.log('PASS concise navigation and decision copy; material coverage warnings preserved');
+
+const quality=source.match(/const QUALITY_REPORT_V1=Object.freeze\((\{[^\n]+\})\);/);
+assert(quality,'Dated quality snapshot');
+const q=JSON.parse(quality[1]);
+assert.equal(q.archive.n+q.archive.explicitDnp,q.archive.verified);
+assert.equal(q.archive.verified+q.archive.unknown,q.archive.opportunities);
+assert.equal(q.participation.n+q.participation.unknown,q.participation.finished);
+assert(q.historical.mae<q.historical.baseline);
+assert.deepEqual(q.archive.bands.map(x=>x.nominal),[50,80,95]);
+assert(q.archive.bands[0].width<q.archive.bands[1].width);
+assert.match(source,/data-quality-open/);assert.match(source,/data-quality-back/);
+assert.match(source,/Исследовательские кандидаты/);assert.match(source,/Не внедрены/);
+assert.match(source,/Пока не доказана/);
+console.log('PASS dated evidence, separate quality screen and missing outcomes');

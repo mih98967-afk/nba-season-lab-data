@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-26",
+  "scope": "prelock Git-committed 4 selected snapshots, exact same team game and time, model support not provisional; no current population or decision value claim; raw model not override",
+  "model_hashes_verified": true,
+  "source_snapshots": [
+    {
+      "commit": "3ab1f65d00dfe8619d5f2f0379a9bd27740691c8",
+      "date": "2026-11-29T17:42:37Z",
+      "blob": "38441f7c4fc70929e99b3388ebfe143f84864fd8",
+      "truncated": false
+    },
+    {
+      "commit": "6fc1b8c08323b98f087c4c67fdc880e238c9b051",
+      "date": "2026-11-30T00:22:45Z",
+      "blob": "16b0683c207e21ed3f685d2a6987146b4f63a264",
+      "truncated": false
+    },
+    {
+      "commit": "ceb90a26eafb310b3d55d5f8db107594e007224d",
+      "date": "2026-11-30T16:18:01Z",
+      "blob": "c045c336ea3d75598f37f234a26a4d251bb5b2fc",
+      "truncated": false
+    },
+    {
+      "commit": "6db470658bdea95ef50ad7c5be36b7ffc04ae788",
+      "date": "2026-12-25T21:08:57Z",
+      "blob": "48838596bc9c64c405ed438edc1599e2c1c1b159",
+      "truncated": false
+    }
+  ],
+  "current_live_blob": "f1c6720e0fa7516c0167b733dd0e44c74403fb2f",
+  "n": 3276,
+  "counts": {
+    "played": 2022,
+    "unknown": 977,
+    "explicit_dnp": 277
+  },
+  "results": {
+    "conditional": {
+      "n": 2022,
+      "games": 110,
+      "dates": 17,
+      "players": 355,
+      "mae": 6.477329591505738,
+      "rmse": 8.31907190314828,
+      "bias": -0.31381943487736097,
+      "band50": {
+        "coverage": 0.5004945598417408,
+        "width": 11.111394540672599
+      },
+      "band80": {
+        "coverage": 0.798219584569733,
+        "width": 21.03436512427533
+      },
+      "band95": {
+        "coverage": 0.9431256181998022,
+        "width": 32.176091487127465
+      }
+    },
+    "unconditional": {
+      "n": 2299,
+      "games": 110,
+      "dates": 17,
+      "players": 365,
+      "mae": 6.384593488481521,
+      "rmse": 8.40837857811772,
+      "bias": -1.4523988140849564,
+      "band50": {
+        "coverage": 0.5541539799913006,
+        "width": 11.090494769720065
+      },
+      "band80": {
+        "coverage": 0.8094823836450631,
+        "width": 19.924870151926857
+      },
+      "band95": {
+        "coverage": 0.9399739016963897,
+        "width": 29.657065174424712
+      },
+      "brier": 0.10493117560682198,
+      "observed_play": 0.8795128316659417,
+      "mean_p": 0.7755525791686311
+    }
+  },
+  "limitations": [
+    "Four selected Git-committed forecast snapshots before individual locks; not the entire 2026/27 population.",
+    "One Nov 30 issue supplies 2032 of 2299 verified observations. UNKNOWN is never imputed as 0 FP or DNP.",
+    "FP calculated from NBA box scores, not owner credits on Sports.ru; raw unconditional means, no fresh OUT overlay.",
+    "No prospective KEEP/TRANSFER economic value claim; no matched retrospective baseline on this sample."
+  ]
+}
