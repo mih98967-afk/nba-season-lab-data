@@ -3,27 +3,27 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2026-12-30T02:43:31.124700Z",
+  "updated_at_utc": "2026-12-30T11:55:05.741150Z",
   "scope": "same_first_issued_prelock_selected_prospective_minutes_if_play_only",
   "frozen_issue_sha256": "cf2d5203a741cb0138062c1ca8493ea2d59085a573ede9c7a513dc91e7462b54",
   "frozen_model_sha256": "96fe3f30009c36de525ec089d03cad6b8bd14fb07f46137ae991031568d5e6f0",
-  "input_evaluation_last_updated_at_utc": "2026-12-30T02:42:57.480667Z",
+  "input_evaluation_last_updated_at_utc": "2026-12-30T11:54:39.091734Z",
   "summary": {
     "frozen_issues_total": 5303,
-    "finished_checked": 5045,
-    "played_scored_conditional": 3902,
-    "explicit_DNP_not_scored_as_zero": 405,
-    "UNKNOWN_not_imputed": 738,
-    "independent_ET_date_clusters": 44,
-    "distinct_NBA_games": 310,
-    "observed_pairwise_direct_minus_decomposed_FP_MAE_gain": 0.0095,
+    "finished_checked": 5188,
+    "played_scored_conditional": 4009,
+    "explicit_DNP_not_scored_as_zero": 413,
+    "UNKNOWN_not_imputed": 766,
+    "independent_ET_date_clusters": 45,
+    "distinct_NBA_games": 319,
+    "observed_pairwise_direct_minus_decomposed_FP_MAE_gain": 0.0094,
     "relative_gain_pct_descriptive_ONLY": 0.13,
     "positive_gain_does_not_prove_future_generalization": true
   },
   "frozen_bands_descriptive_played_only": {
-    "minutes_coverage": 0.864941,
-    "minutes_mean_width": 22.8563,
-    "FP_coverage": 0.910046,
+    "minutes_coverage": 0.863557,
+    "minutes_mean_width": 22.8557,
+    "FP_coverage": 0.909703,
     "FP_mean_width": 29.7006,
     "not_validated_prospective_individual_intervals": true
   },
@@ -467,6 +467,16 @@
       "minutes_MAE": 5.5574,
       "minutes_frozen_band_empirical_coverage": 0.862745,
       "FP_frozen_band_empirical_coverage": 0.921569
+    },
+    "2026-12-29": {
+      "played": 107,
+      "distinct_NBA_games": 9,
+      "paired_direct_minus_decomposed_FP_MAE": 0.0051,
+      "decomposed_FP_MAE": 7.1285,
+      "direct_FP_MAE": 7.1336,
+      "minutes_MAE": 6.73,
+      "minutes_frozen_band_empirical_coverage": 0.813084,
+      "FP_frozen_band_empirical_coverage": 0.897196
     }
   },
   "fixed_research_thresholds": {
@@ -479,7 +489,7 @@
     "first_exploratory_interval_eligible": true
   },
   "ET_date_cluster_paired_MAE_gain_95pct_interval_if_eligible": {
-    "lower": -0.0116,
+    "lower": -0.0113,
     "upper": 0.0339,
     "resamples": 2000,
     "seed": 20261028,
