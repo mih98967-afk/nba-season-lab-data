@@ -725,3 +725,49 @@ button.primary:not(:disabled):active,.button:not(:disabled):active{transform:tra
 
 /* One common display horizon for the entire roster; partial calendar is explicit. */
 .team-forecast-period{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}.team-forecast-period .view-switch{max-width:100%;flex-wrap:wrap}.team-forecast-period .view-switch button{min-width:44px;padding:6px 9px}.today-window p.small{margin-top:6px}.court-player-pred{overflow-wrap:anywhere}.team-forecast-period>.small{overflow-wrap:anywhere}@media(max-width:480px){.team-forecast-period{align-items:flex-start}.team-forecast-period .view-switch{width:100%;justify-content:space-between}}
+
+/* Today v4: neutral game cells, deliberately spaced, scoped to Today only. */
+#root:has(.today-roster-v4){max-width:1530px}
+.today-roster-v4{margin:0 0 24px;min-width:0}
+.today-roster-toolbar,.today-roster-balance,.today-fp-legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.today-roster-toolbar{justify-content:space-between;margin-bottom:12px}
+.today-roster-balance{font-size:13px;color:var(--muted)}
+.today-roster-balance b{color:var(--fg)}
+.today-roster-signals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.today-roster-signals button{border:1px solid #e8b9a8;background:#fff1e9;color:#93361e;padding:6px 10px;border-radius:7px;font-size:12px}
+.today-courts-v4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.today-surface-v4{position:relative;isolation:isolate;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(192px,auto));gap:13px 14px;justify-items:center;padding:18px 20px;background:repeating-linear-gradient(90deg,#91623107 0 26px,transparent 26px 52px),#ebe2d5;border:1px solid #d9cbb8;color:#b2a18b;border-radius:16px}
+.today-surface-v4 .court-lines{opacity:.64}
+.today-player-v4{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;width:100%;max-width:310px;min-height:192px;overflow:hidden;border:1px solid #d6ccbf;border-radius:14px;background:#fffefa;color:#302b27;box-shadow:0 2px 3px #4d3f2c0b,0 4px 9px #48372009;padding:0;text-align:left;line-height:1.18}
+.today-player-v4:hover,.today-player-v4:focus-visible{border-color:#ad846a;box-shadow:0 5px 12px #58342319}
+.today-player-v4.has-risk{border-color:#be4a31;box-shadow:0 0 0 2px #b441262c,0 3px 6px #76322017}
+.today-position-pg{grid-column:1/-1}
+.today-player-band{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:33px;padding:0 12px;color:var(--club);background:color-mix(in srgb,var(--club) 12%,#fff);font-size:13px;font-weight:600}
+.today-pos{margin-left:9px;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--club) 26%,transparent)}
+.today-player-identity{display:grid;gap:6px;margin:9px 12px 7px;min-width:0}
+.today-player-identity>strong{font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.4px}
+.today-next-v4{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:#655c53;white-space:nowrap}
+.today-next-v4 b{font-weight:600;color:#4c453c}
+.today-player-alert{font-size:11px;font-weight:650;color:#a43822;line-height:1}
+.today-matchgrid-v4{display:grid;flex:1;align-content:stretch;grid-template-rows:repeat(3,minmax(25px,auto));margin:0 8px 8px;padding-top:6px;border-top:1px solid #e8e3d9;gap:4px;font-variant-numeric:tabular-nums}
+.today-fp-week{display:grid;grid-template-columns:34px 18px repeat(7,minmax(0,1fr));gap:4px;align-items:stretch;text-align:center;min-width:0}
+.today-fp-week>span{min-width:0}
+.today-fp-date,.today-fp-count{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:11px;color:#766c60}
+.today-fp-date{justify-content:flex-start}
+.today-fp-count{background:#f6f3ef;color:#574c3c;border-radius:4px;font-weight:650}
+.today-fp-slot{display:grid;gap:3px}
+.today-fp-cell{display:flex;align-items:center;justify-content:center;min-height:23px;border-radius:4px;background:#f1eee9;color:#433b34;font-size:12px;font-weight:560;letter-spacing:-.45px;white-space:nowrap;line-height:1;position:relative}
+.today-fp-cell.is-compact{font-size:10px}.today-fp-cell sup{position:absolute;font-size:7px;top:1px;right:1px}
+.today-fp-cell.is-past{background:#f0ede7;color:#796f62;font-weight:500;opacity:.77}
+.today-fp-cell.is-empty{background:transparent;color:#b2a696}
+.today-fp-cell.is-out{background:#f9d8cf;color:#a43822;font-weight:700}
+.today-fp-cell.is-unknown{background:#f3efe9;color:#8a6a3e}
+.today-fp-unplaced{font-size:10px;color:#8a6a3e}
+.today-fp-summary{grid-template-columns:1fr repeat(3,minmax(0,1fr))}
+.today-matchgrid-v4.is-summary{grid-template-rows:14px repeat(3,minmax(21px,auto));gap:3px}
+.today-fp-labels{font-size:10px;color:#766c60;align-items:center}
+.today-fp-labels span:first-child{text-align:left}
+.today-fp-legend{justify-content:space-between;color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:1250px){.today-courts-v4{grid-template-columns:1fr}.today-surface-v4{max-width:700px;width:100%;margin:auto}}
+@media(max-width:650px){.today-surface-v4{padding:13px 8px;gap:12px 9px}.today-player-band{padding:0 9px}.today-player-identity{margin-inline:9px}}
+@media(max-width:570px){.today-surface-v4{grid-template-columns:1fr;grid-template-rows:auto;gap:10px}.today-player-v4{max-width:335px}.today-position-pg{grid-column:auto}.today-fp-cell{font-size:12px}.today-fp-week{gap:4px}.today-fp-legend{gap:6px}.today-next-v4{font-size:12px}}
