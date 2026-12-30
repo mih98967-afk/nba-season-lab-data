@@ -3473,7 +3473,7 @@ function loadScientificTools(){
  return Promise.all(tasks).then(loadScientificFeeds).catch(()=>{});
 }
 window.NBA.setForecasts=setModelForecasts;window.NBA.setDifficulty=setDifficulty;
-Object.assign(window.PythosNBA,{modelForecasts:()=>MODEL_FORECASTS,matchupDifficulty:()=>DIFFICULTY_FEED,forecastForGame:(id,g)=>window.NBAForecastRuntime?.find(FORECAST_STORE,P[id],g)||null,setModelForecasts,setDifficulty,refreshScientificFeeds:loadScientificFeeds});
+Object.assign(window.PythosNBA,{playerDistributionRows,playerDistributionCard,modelForecasts:()=>MODEL_FORECASTS,matchupDifficulty:()=>DIFFICULTY_FEED,forecastForGame:(id,g)=>window.NBAForecastRuntime?.find(FORECAST_STORE,P[id],g)||null,setModelForecasts,setDifficulty,refreshScientificFeeds:loadScientificFeeds});
 view();if(location.protocol==='http:'||location.protocol==='https:'){restorePublicCache();loadFeed();loadAux();loadCalendar();loadOfficialStatus();loadScientificTools();}
 setInterval(()=>{if(location.protocol!=='file:'){loadFeed();loadAux();loadCalendar();loadOfficialStatus();loadScientificTools();}},15*60000);
 
