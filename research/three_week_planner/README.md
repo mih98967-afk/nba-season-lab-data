@@ -18,3 +18,32 @@ Tests include exact one/two-move exhaustive fixture oracles and the actual trans
 - Treat coverage as a gating issue before integrating a comparison. No promotion to production, model retraining or recommendation to execute transfers on the basis of this snapshot alone.
 
 Next: independently audit date-level eligibility and fallback; test historical as-of starts with known actual outcomes and exact original constraints, compare against the incumbent on the same start states, quantify uncertainty and reserve value; then add read-only comparison to Today v4 with appropriate source/missing warnings. Keep the 50% predictive interval in the model/player detail, not on the first-glance court.
+
+## Pathwise coverage experiment (2026-12-31)
+The original default remains unchanged; opt into `pathwise:true`. A temporary
+owner can be considered even if a later match is unsupported. A partial route
+is only a search state; it is not a forecast total or a recommendation. Unknown
+matches whose lock has happened cannot be repaired. An incomplete KEEP never
+receives a total or gain; a complete alternative may be reported separately,
+but readiness remains false. Candidate lists and beam are bounded. Exact
+one/two-move fixtures include a temporary purchase/sale and an independent oracle.
+`horizonWeeks:2` explicitly evaluates only the first two fantasy weeks; it does
+not masquerade as a three-week result.
+
+A necessary weekly coverage bound counts possible unchanged slots with at most
+two per club, relaxing price, position, availability and candidate limits.
+After at most three moves, at least seven of ten slots must be unchanged for
+that week's game locks. If the relaxed upper bound is smaller, no completely
+covered route exists on that fixed forecast. On the pinned 30 Dec release,
+week-3 lock coverage is 6 vs 7 (ATL/LAC/PHX), so even unbounded strict search
+cannot solve this horizon. Weeks 1/2 have 60 vs 7. Three synthetic rosters with
+all eligible games in the first two weeks yield complete two-week paths using
+six hypothetical moves, not validated Sports.ru economic decisions.
+
+Reproduce: `node research/three_week_planner/replay_release.cjs /path/to/extracted/hosting --pathwise-audit`.
+The replay uses frozen eligible rows only, exact transfer guard, synthetic
+quotes and quota; no owner state. No eligibility relaxation. On archived
+prelock exact 18/19-day provisional rows, conditional 80% coverage was 80.9%
+(n=225 played) and 80.0% (n=240 played); just two ET dates per lead and ~32%
+unknown outcomes. This exploratory evidence does not justify promotion or
+a joint weekly interval. Full historical economic replay is still required.
