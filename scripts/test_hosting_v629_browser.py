@@ -597,6 +597,55 @@ def main():
             assert page.locator(".quality-page").count()==0
             assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==before_quality
             report["checks"].append("model quality dated separate screen; calibration, missing outcomes and research status; 320px; no owner changes")
+            # Synthetic Sports.ru reference built exclusively from public fixture identities.
+            # Never include a user export or change actual owner state.
+            page.set_viewport_size({"width":1440,"height":1040})
+            original_by_id = {x["id"]: x for x in base["players"]}
+            runtime = page.evaluate("""() => ({players:window.PythosNBA.base.players.map(p=>({id:p.id,team:p.team})),feed:window.PythosNBA.getFeed()})""")
+            finals = {g["id"]: {k:g[k] for k in ("utc","home","away")}
+                      for g in runtime["feed"]["games"] if g["status"]=="final"}
+            assert finals
+            runtime_by_id = {p["id"]:p for p in runtime["players"]}
+            stable = [pid for pid in state["roster"] if runtime_by_id[pid]["team"] == original_by_id[pid]["team"]
+                      and any(runtime_by_id[pid]["team"] in (g["home"],g["away"]) for g in finals.values())]
+            assert len(stable)>=2, "Reference fixture needs two stable players"
+            pid, blocked_id = stable[:2]
+            player = original_by_id[pid]
+            game_id, game = next((gid,g) for gid,g in reversed(list(finals.items())) if player["team"] in (g["home"],g["away"]))
+            def quote(id, positive):
+                x=original_by_id[id]
+                return {"name":x["name"],"pos":x["pos"],"base_team":x["team"],"sports_team":x["team"],
+                        "start_price":x["start_price"],"price":x["start_price"]+17 if positive else 0,
+                        "pts":17 if positive else 0,"status":"dated_quote" if positive else "zero_quote"}
+            ref={"schema_version":3,"kind":"sportsru_reference","season":"2026/27",
+                 "source_sha256":"a"*64,"nba_reference_blob":"b"*40,"observed_label":"SYNTHETIC UI QA ONLY",
+                 "last_final_utc":max(g["utc"] for g in finals.values()),"final_games":finals,
+                 "players":{pid:quote(pid,True),blocked_id:quote(blocked_id,False)},
+                 "events":{pid:{game_id:{"utc":game["utc"],"team":player["team"],"fp":-3}}}}
+            owner_before = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
+            page.locator("#sports-reference-file").set_input_files({"name":"qa_reference.json","mimeType":"application/json","buffer":encoded(ref)})
+            page.wait_for_function("window.PythosNBA.getSportsReference()?.quoteCount===1")
+            assert page.evaluate("(id)=>window.PythosNBA.sportsPriceInfo(id).value",pid)==player["start_price"]+17
+            assert page.evaluate("(id)=>Number.isNaN(window.PythosNBA.sportsPriceInfo(id).value)",blocked_id)
+            assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+            check_page("Sports.ru import desktop");shot("18_sports_reference_desktop.png")
+            page.set_viewport_size({"width":320,"height":700})
+            check_page("Sports.ru import 320px");shot("19_sports_reference_320.png")
+            page.locator('#navigation [data-tab="players"]').click()
+            page.locator('[data-market-view="mine"]').click()
+            page.locator(f'.market-item [data-player="{pid}"]').click()
+            assert "Sports.ru · FP по календарной привязке" in page.locator(".modalpanel").inner_text()
+            check_page("Sports.ru player 320px")
+            page.locator('[data-action="close-modal"]').click()
+            page.locator("#more-menu summary").click()
+            page.locator('#more-menu [data-tabto="data"]').click()
+            page.locator("#sports-reference-file").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":b"{}"})
+            page.wait_for_function("document.body.textContent.includes('Срез не принят')")
+            assert page.evaluate("window.PythosNBA.getSportsReference().quoteCount")==1
+            page.locator('[data-action="sports-reference-clear"]').click()
+            assert page.evaluate("window.PythosNBA.getSportsReference()") is None
+            assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+            report["checks"].append("Sports.ru synthetic local import, quote and zero gate, player FP, invalid import atomic, 320px, no owner changes")
             # Isolated new guest, after existing-owner preservation assertions.
             high = page.evaluate("""() => {
                 const players=window.PythosNBA.base.players, pos=['PG','SG','SF','PF','C'];

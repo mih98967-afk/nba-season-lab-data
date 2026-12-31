@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const api=require('./sports_reference.js');
+const p={id:'n1',name:'Example',pos:'PG',team:'BOS',start_price:1000},q={id:'n2',name:'Other',pos:'PG',team:'BOS',start_price:1000},w={id:'n3',name:'Third',pos:'SG',team:'ATL',start_price:1000};
+const original={n1:'BOS',n2:'BOS',n3:'ATL'},g0={utc:'2026-12-29T03:00:00Z',home:'BOS',away:'ATL'},g1={utc:'2026-12-30T03:00:00Z',home:'ATL',away:'BOS'},finals=[{id:'g0',status:'final',...g0},{id:'g1',status:'final',...g1}];
+const raw={schema_version:3,kind:'sportsru_reference',season:'2026/27',source_sha256:'a'.repeat(64),nba_reference_blob:'b'.repeat(40),observed_label:'date only',last_final_utc:g1.utc,final_games:{g0,g1},players:{n1:{name:'Example',pos:'PG',base_team:'BOS',sports_team:'BOS',start_price:1000,price:1100,pts:100,status:'dated_quote'},n2:{name:'Other',pos:'PG',base_team:'BOS',sports_team:'BOS',start_price:1000,price:0,pts:0,status:'zero_quote'}},events:{n1:{g0:{utc:g0.utc,team:'BOS',fp:0},g1:{utc:g1.utc,team:'BOS',fp:-4}}}};
+const ref=api.validate(raw,[p,q,w],original);assert.equal(ref.quoteCount,1);assert.equal(ref.eventCount,2);
+const cost=(player,manual,games=finals,ready=true)=>api.price(ref,player,manual,900,games,ready);
+assert.equal(cost(p).value,1100);assert.equal(cost(p,1100).value,1100);assert.ok(Number.isNaN(cost(p,1200).value));assert.match(cost(p,1200).source,/≠/);
+assert.ok(Number.isNaN(cost(q,1000).value));assert.ok(Number.isNaN(cost({...p,team:'ATL'},1100).value));
+assert.ok(Number.isNaN(cost(p,null,[...finals,{id:'late',status:'final',utc:'2026-12-28T03:00:00Z',home:'BOS',away:'ATL'}]).value),'late publication with older tip must invalidate');
+assert.ok(Number.isNaN(cost(p,null,[{...finals[0],utc:'2026-12-29T04:00:00Z'},finals[1]]).value),'corrected exact time invalidates');
+assert.ok(Number.isNaN(cost(p,null,[finals[0]]).value),'feed lag invalidates');assert.ok(Number.isNaN(cost(p,null,finals,false).value));
+assert.ok(Number.isNaN(cost(w).value));assert.equal(api.fp(ref,p,finals[0]),0);assert.equal(api.fp(ref,p,finals[1]),-4);
+assert.equal(api.fp(ref,p,{...finals[1],utc:'2026-12-30T03:30:00Z'}),null);
+assert.equal(api.fp(ref,p,{...finals[1],home:'BOS',away:'ATL'}),null);assert.equal(api.fp(ref,p,{id:'unknown',status:'final'}),null);
+for(const f of [x=>x.players.n1.pos='C',x=>x.players.n1.price=0,x=>x.players.n1.price=1101,x=>x.events.n1.g0.fp=null,x=>x.events.n1.g0.utc='2026-12-31T03:00:00Z',x=>x.players.n1.sports_team='xxx',x=>delete x.final_games.g0,x=>x.last_final_utc='2026-12-31T03:00:00Z']){const x=structuredClone(raw);f(x);assert.throws(()=>api.validate(x,[p,q,w],original));}
+console.log('PASS Sports.ru reference: exact identity, quote conflict, zero, late/corrected final, stale/lagging feed, 0/-FP, absent/changed game, strict schema');
