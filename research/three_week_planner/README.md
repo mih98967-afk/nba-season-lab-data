@@ -43,7 +43,7 @@ six hypothetical moves, not validated Sports.ru economic decisions.
 Reproduce: `node research/three_week_planner/replay_release.cjs /path/to/extracted/hosting --pathwise-audit`.
 The replay uses frozen eligible rows only, exact transfer guard, synthetic
 quotes and quota; no owner state. No eligibility relaxation. On archived
-prelock exact 18/19-day provisional rows, conditional 80% coverage was 80.9%
-(n=225 played) and 80.0% (n=240 played); just two ET dates per lead and ~32%
+prelock exact 18/19-day provisional rows, conditional 80% coverage was 81.3%
+(n=224 played) and 80.7% (n=238 played); just two ET dates per lead and ~32%
 unknown outcomes. This exploratory evidence does not justify promotion or
 a joint weekly interval. Full historical economic replay is still required.
