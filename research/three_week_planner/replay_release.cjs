@@ -92,6 +92,33 @@ function syntheticRoster(percentile,candidates){
  }
  return walk(0);
 }
+
+if(process.argv.includes('--pathwise-audit')){
+ const nearEligible=Object.keys(players).filter(id=>{
+  const gs=future.filter(g=>[g.home,g.away].includes(players[id].team)&&g.epoch<spans[1].end);
+  return gs.length>0&&gs.every(g=>strictForecast(id,g));
+ });
+ const anyEligible=Object.keys(players).filter(id=>future.some(g=>[g.home,g.away].includes(players[id].team)&&strictForecast(id,g)));
+ const results=[];
+ for(const percentile of [.25,.55,.75]){
+  const roster=syntheticRoster(percentile,nearEligible);assert(roster);
+  const cash=500,executed=[];
+  const validateDraft=draft=>guard.validate({players,roster,cash,executed,draft,games,scheduleVerified:true,nowEpoch:tick});
+  const opts={tick,players,roster,games,candidates:anyEligible,forecast:strictForecast,coverage:(a,b)=>({ok:a>=tick&&b<=end&&b>a}),validateDraft,priceOf,quotaKnown:true,ownDraft:[],diverse:true,beamWidth:12,maxChecks:2400,maxMoves:9,pathwise:true};
+  const r=compare(opts);if(r.bestPlan){
+   assert(validateDraft(r.bestPlan.route).valid);assert.equal(r.bestPlan.missing,0);
+   assert(r.bestPlan.weeks.every(w=>w.missing===0&&w.fallback===0));
+   if(r.keep.total===null)assert.equal(r.bestPlan.gain,null);
+  }
+  const near=compare({...opts,horizonWeeks:2,maxMoves:6});
+  assert(near.ready&&near.bestPlan&&near.bestPlan.missing===0&&near.bestPlan.weeks.every(w=>w.fallback===0));
+  assert(validateDraft(near.bestPlan.route).valid);
+  results.push({percentile,synthetic_roster:roster,estimated_cash:cash,ready:r.ready,reason:r.reason,keep:r.keep,bestPlan:r.bestPlan??null,stats:r.stats??null,coverageBounds:r.coverageBounds??null,impossibleWeek:r.impossibleWeek??null,comparison:r.comparison??null,twoWeek:{keep:near.keep.total,best:near.bestPlan.total,gain:near.bestPlan.gain,moves:near.bestPlan.moves,weekly:near.comparison,route:near.bestPlan.route,stats:near.stats}});
+  console.error('strict pathwise',percentile,r.reason||'complete comparison',r.bestPlan?.total??'no complete route',r.stats);
+ }
+ console.log(JSON.stringify({status:'research_only_not_deployed',source_revision:manifest.source_revision,source_built_at_utc:manifest.built_at_utc,near_two_week_eligible:nearEligible.length,any_eligible:anyEligible.length,all_horizon_eligible:strictCandidates.length,scope:'strict eligible rows only; synthetic current roster and estimated quotes; no realized FP; weekly coverage capacity certificate proves impossibility where returned; otherwise bounded search is not a proof',results},null,2));
+ process.exit(0);
+}
 const scenarios=[
  {name:'mixed_mid_global_beam',scope:'mixed',percentile:.55,cash:500,used:0,penalty:0,diverse:false},
  {name:'mixed_mid_diverse_beam',scope:'mixed',percentile:.55,cash:500,used:0,penalty:0,diverse:true},
