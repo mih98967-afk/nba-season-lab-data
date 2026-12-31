@@ -106,3 +106,77 @@ function walk(moves,ids,last){
 walk([],roster,tick);assert.equal(z.bestPlan.total,exhaustive);assert.equal(z.bestPlan.moves,2);
 assert(z.bestPlan.route.some(m=>m.in_==='sgNew'));
 console.log('PASS exhaustive two-move oracle across two fantasy weeks');
+
+// Pathwise test: a player can be purchased for a profitable first game,
+// then sold before the later unsupported game. No absent forecasts converted to 0.
+const pwPlayers={...players,temp:{id:'temp',pos:'PG',team:'temp'},safe:{id:'safe',pos:'PG',team:'safe'}};
+const pwGames=[
+ {id:'ownEarly',home:'PG0',away:'OP1',epoch:tick+2*H,status:'scheduled'},
+ {id:'tempEarly',home:'temp',away:'OP2',epoch:tick+3*H,status:'scheduled'},
+ {id:'tempUnknown',home:'temp',away:'OP3',epoch:tick+5*D,status:'scheduled'},
+ {id:'safeLate',home:'safe',away:'OP4',epoch:tick+6*D,status:'scheduled'},
+ {id:'ownLate',home:'PG0',away:'OP5',epoch:tick+7*D,status:'scheduled'}
+];
+const momentsPW=[tick,tick+4*D];
+const pwForecast=(id,g)=>g.id==='tempUnknown'?null:{fp:g.id==='tempEarly'?100:g.id==='safeLate'?40:5,source:'model'};
+const pwValidate=draft=>guard.validate({players:pwPlayers,roster,cash:0,executed:[],draft,games:pwGames,scheduleVerified:true,nowEpoch:tick});
+const pwOpts={...options,players:pwPlayers,games:pwGames,forecast:pwForecast,validateDraft:pwValidate,candidates:['temp','safe'],moments:momentsPW,maxMoves:2,beamWidth:100,maxChecks:1000,top:5,pathwise:true};
+const pw=compare(pwOpts);
+assert.equal(pw.ready,true);assert.equal(pw.bestPlan.total,150);
+assert.deepEqual(pw.bestPlan.route.map(m=>m.in_),['temp','safe']);
+assert.equal(pw.bestPlan.missing,0);assert(pw.stats.partialRetained>0);
+// Independent exhaustive oracle does not score an incomplete route, even
+// when it otherwise has more known FP. Guard validates each exact route.
+function pathOracle(opts){
+ let best=-Infinity;
+ function walk(moves,owner,last){
+  if(!opts.validateDraft(moves).valid)return;
+  let sum=0,complete=true;
+  for(const g of opts.games.filter(g=>g.epoch>=opts.tick&&g.epoch<end)){
+   const own=opts.roster.slice();
+   for(const m of moves)if(m.epoch<=g.epoch-1800000)own[own.indexOf(m.out)]=m.in_;
+   for(const id of own)if([g.home,g.away].includes(opts.players[id].team)){
+    const f=opts.forecast(id,g);if(!f||!Number.isFinite(f.fp))complete=false;else sum+=f.fp;
+   }
+  }
+  if(complete)best=Math.max(best,sum);
+  if(moves.length===opts.maxMoves)return;
+  for(const t of opts.moments.filter(t=>t>=last))for(const out of owner)for(const into of opts.candidates){
+   if(owner.includes(into)||opts.players[out].pos!==opts.players[into].pos||moves.some(m=>m.epoch===t&&m.in_===out))continue;
+   walk([...moves,{out,in_:into,epoch:t,sell:10,buy:10}],owner.map(id=>id===out?into:id),t);
+  }
+ }
+ walk([],opts.roster,opts.tick);return best;
+}
+assert.equal(pw.bestPlan.total,pathOracle(pwOpts));
+const oldPw=compare({...pwOpts,pathwise:false});assert(oldPw.bestPlan.total<pw.bestPlan.total);
+// Incomplete KEEP: successful complete route remains research-only and
+// does not imply a gain vs KEEP. No benchmark subtraction from null.
+const missKeep={...pwOpts,forecast:(id,g)=>g.id==='ownLate'?null:pwForecast(id,g)};
+const repaired=compare(missKeep);assert.equal(repaired.ready,false);assert.equal(repaired.routeFound,true);
+assert.equal(repaired.keep.total,null);assert.equal(repaired.bestPlan.gain,null);assert.equal(repaired.bestPlan.total,pathOracle(missKeep));
+assert.equal(repaired.comparison[2].cumBest,null);
+const noRoute=compare({...missKeep,maxMoves:0});assert.equal(noRoute.reason,'no_complete_route_found');assert.equal(noRoute.keep.total,null);assert(!noRoute.bestPlan);
+// An already locked missing game cannot be eliminated by a transfer after lock.
+const locked={...pwOpts,games:[...pwGames,{id:'pastLock',home:'SG0',away:'OP6',epoch:tick+15*60000,status:'scheduled'}],forecast:(id,g)=>g.id==='pastLock'?null:pwForecast(id,g)};
+const lockedResult=compare(locked);assert.equal(lockedResult.reason,'no_complete_route_found');assert.equal(lockedResult.keep.total,null);assert(!lockedResult.bestPlan);
+// No knowledge of current quota still blocks the research search.
+assert.equal(compare({...pwOpts,quotaKnown:false}).reason,'current_quota_not_confirmed');
+console.log('PASS pathwise temporary purchase/sale, exact oracle, incomplete KEEP, irreparable lock, and missing quota');
+// Necessity proof independent of the ranking: at most 3 moves in week 3,
+// hence at least 7 unchanged slots. With only 6 safe club-cap slots no
+// complete strict route exists, even ignoring budget and position.
+const capPlayers={...players};
+const safeSet=new Set(roster.slice(0,6));
+const capGames=roster.map((id,i)=>({id:'cap'+i,home:players[id].team,away:'Xcap'+i,epoch:spans[2].start+D+i*H,status:'scheduled'}));
+const capForecast=(id,g)=>safeSet.has(id)?{fp:1,source:'model'}:null;
+const capValidate=draft=>guard.validate({players:capPlayers,roster,cash:0,executed:[],draft,games:capGames,scheduleVerified:true,nowEpoch:tick});
+// Only roster players are in the catalog. All ten teams have week-3 games.
+for(const id of Object.keys(capPlayers))if(!roster.includes(id))delete capPlayers[id];
+const cr=compare({...options,pathwise:true,players:capPlayers,games:capGames,candidates:roster,forecast:capForecast,validateDraft:capValidate});
+assert.equal(cr.reason,'weekly_coverage_capacity_bound');
+assert.equal(cr.coverageBounds[2].safeCapacity,6);assert.equal(cr.coverageBounds[2].minimumUnchanged,7);
+const near=compare({...options,horizonWeeks:2,pathwise:true});
+assert(near.ready);assert.equal(near.spans.length,2);assert.equal(near.end,spans[1].end);
+assert.equal(near.bestPlan.weeks.length,2);assert.equal(compare({...options,horizonWeeks:0}).reason,'invalid_input');
+console.log('PASS necessary weekly coverage capacity bound; explicit shorter horizon');
