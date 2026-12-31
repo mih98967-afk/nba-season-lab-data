@@ -206,7 +206,7 @@ function calendarMoscowWeek(ms){return window.NBATransferGuard.weekKey(ms,0);}
 function moscowEpoch(value){if(!value)return NaN;const v=String(value).slice(0,16);const a=Date.parse(v+':00+03:00');return Number.isFinite(a)?a:NaN;}
 function moscowInput(epoch){const d=new Date(epoch+3*3600000);return d.toISOString().slice(0,16);}
 let SPORTS_REFERENCE=null;
-try{const api=window.NBASportsReference,raw=api&&localStorage.getItem(api.KEY);if(raw)SPORTS_REFERENCE=api.validate(JSON.parse(raw),BASE.players,ORIGINAL_TEAMS);}catch{}
+try{const api=window.NBASportsReference,raw=api&&localStorage.getItem(api.KEY);if(raw){const ref=api.validate(JSON.parse(raw),BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)<=now()&&(!ref.archive_evidence||Date.parse(ref.archive_evidence.captured_at_utc)<=now()))SPORTS_REFERENCE=ref;}}catch{}
 function estimatedNBAprice(id){const p=P[id];if(!p)return 0;const total=(LIVE.rows||[]).filter(r=>r.id===id).reduce((s,r)=>s+(Number(r.fp)||0),0);return Math.max(0,p.start_price+total);}
 function sportsPriceInfo(id){const override=S.prices[id],api=window.NBASportsReference,p=P[id];
  if(!api||!SPORTS_REFERENCE)return {value:override!=null&&Number.isFinite(Number(override))?Number(override):estimatedNBAprice(id),source:override!=null&&Number.isFinite(Number(override))?'Ручная цена':'NBA · оценка'};
@@ -215,19 +215,33 @@ function sportsPriceInfo(id){const override=S.prices[id],api=window.NBASportsRef
 function prices(id){return sportsPriceInfo(id).value;}
 function sportsPriceLabel(id){return SPORTS_REFERENCE?sportsPriceInfo(id).source:'цена*';}
 function sportsReferenceInvalidate(){UI.todayResult=null;UI.todayCalculatedAt=null;UI.todayAutoAttempt=null;UI.chainResult=null;UI.multiResult=null;UI.multiCalculatedAt=null;UI.budgetResult=null;UI.quickPreview=null;cache=null;}
-function importSportsReference(raw){const api=window.NBASportsReference;if(!api)throw Error('Модуль Sports.ru не загрузился');const ref=api.validate(raw,BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)>now())throw Error('Срез из будущего');
+function importSportsReference(raw){const api=window.NBASportsReference;if(!api)throw Error('Модуль Sports.ru не загрузился');const ref=api.validate(raw,BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)>now()||(ref.archive_evidence&&Date.parse(ref.archive_evidence.captured_at_utc)>now()))throw Error('Срез из будущего');
  localStorage.setItem(api.KEY,JSON.stringify(ref));SPORTS_REFERENCE=ref;sportsReferenceInvalidate();view();return ref.quoteCount;}
 function clearSportsReference(){const api=window.NBASportsReference;if(!api)return;localStorage.removeItem(api.KEY);SPORTS_REFERENCE=null;sportsReferenceInvalidate();view();}
 function sportsReferencePanel(){const ref=SPORTS_REFERENCE,api=window.NBASportsReference;if(!api)return '';
  const usable=ref?BASE.players.filter(p=>Number.isFinite(prices(p.id))).length:0;
  return '<section class="card" id="sports-reference"><h2>Выгрузка Sports.ru</h2>'+
- (ref?'<p><b>'+esc(ref.observed_label)+'</b></p><p class="small">'+ref.quoteCount+' положительных котировок · '+usable+' доступны для сценариев · '+ref.eventCount+' привязанных FP</p>':'<p class="small">Нет локальной выгрузки: цены расчётные.</p>')+
+ (ref?'<p><b>'+esc(ref.observed_label)+'</b></p><p class="small">'+ref.quoteCount+' положительных котировок · '+usable+' доступны для сценариев · '+ref.eventCount+' привязанных FP</p>'+(ref.schema_version===4?'<p class="small">'+ref.candidateCount+' строк дополнения · '+ref.candidateEventCount+' FP в дополнении · '+ref.reviewCount+' сверок NBA/ESPN</p>':''):'<p class="small">Нет локальной выгрузки: цены расчётные.</p>')+
  '<div class="horizontal"><label class="button">Импорт сверенного JSON<input id="sports-reference-file" type="file" accept="application/json,.json" style="display:none"></label>'+
  (ref?'<button class="ghost" data-action="sports-reference-clear">Удалить срез</button>':'')+'</div><p class="small">Только в этом браузере. Состав, касса и черновики не меняются. Новый или уточнённый матч, отставание NBA-фида и несовпадение ручной цены блокируют автоподбор. Ручные цены сохраняются. Срез не подтверждает право на трансфер.</p></section>';}
 function sportsPlayerReference(id){const q=SPORTS_REFERENCE?.players?.[id];if(!q)return '';
- const items=Object.entries(SPORTS_REFERENCE.events[id]||{}).map(([gid,e])=>{const g=(LIVE.games||[]).find(g=>g.id===gid);return publicFeedValidated&&Number.isFinite(window.NBASportsReference?.fp(SPORTS_REFERENCE,P[id],g))?e:null;}).filter(Boolean).sort((a,b)=>b.utc.localeCompare(a.utc)).slice(0,10);
+ const api=window.NBASportsReference;
+ const items=Object.entries(SPORTS_REFERENCE.events[id]||{}).map(([gid,e])=>{const g=(LIVE.games||[]).find(g=>g.id===gid);return publicFeedValidated&&Number.isFinite(api?.fp(SPORTS_REFERENCE,P[id],g))?{...e,audit:api.fpAudit?.(SPORTS_REFERENCE,P[id],g)}:null;}).filter(Boolean).sort((a,b)=>b.utc.localeCompare(a.utc));
+ const table=xs=>'<div class="tablewrap"><table><thead><tr><th>Дата МСК</th><th class="num">Sports.ru FP</th>'+(xs.some(e=>e.audit)?'<th>Независимая сверка</th>':'')+'</tr></thead><tbody>'+xs.map(e=>'<tr><td>'+dateText(e.utc)+'</td><td class="num">'+round(e.fp)+'</td>'+(xs.some(x=>x.audit)?'<td>'+esc(api.auditLabel(e.audit)||'—')+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
  return '<div class="info"><b>Sports.ru · '+esc(SPORTS_REFERENCE.observed_label)+'</b><div>Цена в срезе: '+round(q.price)+' · всего FP: '+round(q.pts)+'</div><div class="small">'+esc(sportsPriceInfo(id).source)+'</div></div>'+
- (items.length?'<h3 class="subheading">Sports.ru · FP по календарной привязке</h3><div class="tablewrap"><table><thead><tr><th>Дата МСК</th><th class="num">FP</th></tr></thead><tbody>'+items.map(e=>'<tr><td>'+dateText(e.utc)+'</td><td class="num">'+round(e.fp)+'</td></tr>').join('')+'</tbody></table></div>':'');}
+ (items.length?'<h3 class="subheading">Sports.ru · FP по календарной привязке</h3>'+table(items.slice(0,10))+(items.length>10?'<details><summary>Ещё '+(items.length-10)+' матчей</summary>'+table(items.slice(10))+'</details>':''):'');}
+function sportsCatalogCandidates(){
+ const ref=SPORTS_REFERENCE,api=window.NBASportsReference;if(!ref?.candidateCount||!api||S.roster.length===10&&UI.marketView!=='all')return '';
+ const query=UI.search.trim().toLocaleLowerCase('ru-RU');
+ let rows=Object.values(ref.market_candidates).filter(c=>(UI.position==='all'||c.pos===UI.position)&&(UI.club==='all'||c.team===UI.club)&&(!query||(c.name+' '+c.english+' '+c.team).toLocaleLowerCase('ru-RU').includes(query)));
+ if(UI.marketWeekFilters?.some(w=>w!=='any'))return '<p class="small">Дополнение каталога скрыто при фильтрах по числу матчей: доступность новых игроков не подтверждена.</p>';
+ if(!rows.length)return '';
+ rows.sort((a,b)=>(UI.sort==='price'?b.price-a.price:0)||a.name.localeCompare(b.name,'ru'));
+ const render=c=>{const events=Object.keys(c.events).map(gid=>api.candidateFp(ref,c,(LIVE.games||[]).find(g=>g.id===gid))).filter(e=>publicFeedValidated&&e).sort((a,b)=>b.utc.localeCompare(a.utc));
+ const title=esc(c.name)+' · '+esc(c.team)+' · '+esc(c.pos)+' · '+round(c.price);
+ return '<details class="sports-candidate"><summary>'+title+'</summary><p class="small">'+esc(c.english)+' · NBA ID '+esc(c.nba_id)+' · цена и '+round(c.pts)+' FP в срезе Sports.ru. '+(c.catalog_id?'Кандидат на сопоставление с существующей карточкой. ':c.identity_level==='historical_only'?'Только историческая принадлежность к клубу. ':'Два источника идентификации. ')+'Не участвует в подборе замен, прогнозов нет в рабочем каталоге.</p>'+(events.length?'<div class="tablewrap"><table><thead><tr><th>Дата МСК</th><th>Sports.ru FP</th><th>NBA архив</th></tr></thead><tbody>'+events.map(e=>'<tr><td>'+dateText(e.utc)+'</td><td>'+round(e.fp)+'</td><td>'+(e.archive_fp===null?'н/д':round(e.archive_fp))+'</td></tr>').join('')+'</tbody></table></div>':'')+'</details>';};
+ return '<details class="card sports-catalog-candidates" '+(query?'open':'')+'><summary>Дополнение каталога · '+rows.length+' из '+ref.candidateCount+'</summary><p class="small">Цены из датированной выгрузки. Только просмотр, без замены и прогноза.</p>'+rows.map(render).join('')+'</details>';
+}
 // No synthetic games: the verified ESPN calendar supersedes the 197-game seed.
 // Live final scores take precedence over the daily calendar snapshot.
 function normalizedGames(){
@@ -1068,7 +1082,7 @@ function todayGameFPV4(p,g,tick,feedReady,calendarReady,actuals){
  let fp=null,source='Н/д',kind='unknown';
  if(past){
   const sports=publicFeedValidated&&typeof SPORTS_REFERENCE!=='undefined'&&SPORTS_REFERENCE?window.NBASportsReference?.fp(SPORTS_REFERENCE,p,g):null;
-  if(Number.isFinite(sports)){fp=sports;source='Sports.ru · срез, привязка по календарю';kind='actual';}
+  if(Number.isFinite(sports)){fp=sports;source='Sports.ru · срез, привязка по календарю';const audit=window.NBASportsReference?.fpAudit(SPORTS_REFERENCE,p,g);if(audit)source+=' · '+window.NBASportsReference.auditLabel(audit);kind='actual';}
   else if(publicFeedValidated&&g.status==='final'&&exact&&exact.played===true&&Number.isFinite(exact.fp)){
    fp=exact.fp;source='Факт NBA (не начисление Sports.ru)';kind='actual';
   }
@@ -1524,6 +1538,7 @@ function playersPage(){
  ${UI.marketAdvanced?`<div class="toolbar market-advanced"><label>Позиция<select id="pos"><option value="all">Любая позиция</option>${options}</select></label><label>Клуб<select id="club"><option value="all">Все клубы</option>${clubs}</select></label></div>`:''}
  ${full&&UI.marketView==='candidates'?'<p class="small">Показаны игроки, которых можно условно приобрести, продав одного игрока той же позиции при текущей кассе и расчётных ценах. Блокировки, статус и реальную стоимость нужно проверить на Sports.ru.</p>':''}
  ${UI.compare.length?`<div class="market-compare-bar">${UI.compare.map(id=>`<button data-uncompare="${esc(id)}">× ${esc(P[id]?.name||id)}</button>`).join('')}<button class="primary" data-action="compare">Сравнить (${UI.compare.length})</button></div>`:'<p class="small">Сравнение: отметьте 2–4 игроков кнопкой «+» справа.</p>'}
+ ${sportsCatalogCandidates()}
  <div class="market-items" aria-label="Игроки">${cards||'<p class="empty">Для заданных условий игроков не найдено. Попробуйте другой фильтр.</p>'}</div>
  <div class="market-footer"><span class="small">Показано ${visible.length} из ${rows.length}. «н/д» — нет подтверждённого прогноза, не 0 FP.</span>${rows.length>visible.length?`<button class="button" data-action="market-more">Показать ещё ${Math.min(50,rows.length-visible.length)}</button>`:''}</div>
  </div>`;

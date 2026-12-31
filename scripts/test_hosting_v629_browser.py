@@ -617,11 +617,16 @@ def main():
                 return {"name":x["name"],"pos":x["pos"],"base_team":x["team"],"sports_team":x["team"],
                         "start_price":x["start_price"],"price":x["start_price"]+17 if positive else 0,
                         "pts":17 if positive else 0,"status":"dated_quote" if positive else "zero_quote"}
-            ref={"schema_version":3,"kind":"sportsru_reference","season":"2026/27",
+            ref={"schema_version":4,"kind":"sportsru_reference","season":"2026/27",
                  "source_sha256":"a"*64,"nba_reference_blob":"b"*40,"observed_label":"SYNTHETIC UI QA ONLY",
                  "last_final_utc":max(g["utc"] for g in finals.values()),"final_games":finals,
                  "players":{pid:quote(pid,True),blocked_id:quote(blocked_id,False)},
                  "events":{pid:{game_id:{"utc":game["utc"],"team":player["team"],"fp":-3}}}}
+            ref.update(archive_evidence={"sha256":"c"*64,"captured_at_utc":game["utc"]},
+                       market_candidates={"999999999999":{"name":"QA Новый игрок","english":"QA New Player","pos":player["pos"],
+                       "team":player["team"],"price":1234,"pts":10,"catalog_id":None,"identity_level":"dual_source",
+                       "sequence_level":"anchor_corroborated_candidate","events":{game_id:{"utc":game["utc"],"fp":0,"archive_fp":0}}}},
+                       score_review={pid:{game_id:{"espn_fp":-2,"archive_fp":-3}}})
             owner_before = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
             page.locator("#sports-reference-file").set_input_files({"name":"qa_reference.json","mimeType":"application/json","buffer":encoded(ref)})
             page.wait_for_function("window.PythosNBA.getSportsReference()?.quoteCount===1")
@@ -632,9 +637,21 @@ def main():
             page.set_viewport_size({"width":320,"height":700})
             check_page("Sports.ru import 320px");shot("19_sports_reference_320.png")
             page.locator('#navigation [data-tab="players"]').click()
+            page.locator('[data-market-view="all"]').click()
+            for i in range(3):
+                page.locator(f"#market-week-{i}").select_option("any")
+            assert page.evaluate("window.PythosNBA.getSportsReference().candidateCount")==1
+            assert page.evaluate("window.PythosNBA.base.players.length")==len(base["players"])
+            page.locator(".sports-catalog-candidates > summary").click()
+            page.locator(".sports-candidate > summary").click()
+            assert "QA Новый игрок" in page.locator(".sports-candidate").inner_text()
+            assert page.locator(".sports-candidate button, .sports-candidate [data-player]").count()==0
+            check_page("Sports.ru supplementary market 320px")
             page.locator('[data-market-view="mine"]').click()
+            assert page.locator(".sports-catalog-candidates").count()==0
             page.locator(f'.market-item [data-player="{pid}"]').click()
             assert "Sports.ru · FP по календарной привязке" in page.locator(".modalpanel").inner_text()
+            assert "ESPN: -2 · NBA архив: -3" in page.locator(".modalpanel").inner_text()
             check_page("Sports.ru player 320px")
             page.locator('[data-action="close-modal"]').click()
             page.locator("#more-menu summary").click()

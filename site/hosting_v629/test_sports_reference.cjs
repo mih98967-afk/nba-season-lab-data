@@ -15,3 +15,13 @@ assert.equal(api.fp(ref,p,{...finals[1],utc:'2026-12-30T03:30:00Z'}),null);
 assert.equal(api.fp(ref,p,{...finals[1],home:'BOS',away:'ATL'}),null);assert.equal(api.fp(ref,p,{id:'unknown',status:'final'}),null);
 for(const f of [x=>x.players.n1.pos='C',x=>x.players.n1.price=0,x=>x.players.n1.price=1101,x=>x.events.n1.g0.fp=null,x=>x.events.n1.g0.utc='2026-12-31T03:00:00Z',x=>x.players.n1.sports_team='xxx',x=>delete x.final_games.g0,x=>x.last_final_utc='2026-12-31T03:00:00Z']){const x=structuredClone(raw);f(x);assert.throws(()=>api.validate(x,[p,q,w],original));}
 console.log('PASS Sports.ru reference: exact identity, quote conflict, zero, late/corrected final, stale/lagging feed, 0/-FP, absent/changed game, strict schema');
+const v4={...structuredClone(raw),schema_version:4,archive_evidence:{sha256:'c'.repeat(64),captured_at_utc:g1.utc},market_candidates:{123:{name:'New',english:'New Player',pos:'SG',team:'ATL',price:1200,pts:-4,catalog_id:'n3',identity_level:'dual_source',sequence_level:'anchor_corroborated_candidate',events:{g0:{utc:g0.utc,fp:0,archive_fp:null},g1:{utc:g1.utc,fp:-4,archive_fp:-3}}}},score_review:{n1:{g1:{espn_fp:-3,archive_fp:-4}}}};
+const r4=api.validate(v4,[p,q,w],original),c=r4.market_candidates[123];
+assert.equal(r4.quoteCount,1);assert.equal(r4.eventCount,2);assert.equal(r4.candidateCount,1);assert.equal(r4.candidateEventCount,2);assert.equal(r4.reviewCount,1);
+assert.equal(api.fp(r4,p,finals[1]),-4);assert.equal(api.fpAudit(r4,p,finals[1]).archive_fp,-4);assert.equal(api.fpAudit(ref,p,finals[1]),null);
+assert.ok(Number.isNaN(api.price(r4,w,null,900,finals,true).value));assert.equal(api.fp(r4,w,finals[0]),null);
+assert.equal(api.candidateFp(r4,c,finals[0]).fp,0);assert.equal(api.candidateFp(r4,c,finals[1]).fp,-4);
+assert.equal(api.candidateFp(r4,c,{...finals[0],utc:g1.utc}),null);assert.equal(api.candidateFp(r4,c,{...finals[0],status:'scheduled'}),null);
+assert.equal(api.validate(JSON.parse(JSON.stringify(r4)),[p,q,w],original).candidateCount,1);
+for(const f of [x=>x.market_candidates.bad=x.market_candidates[123],x=>x.market_candidates[124]=x.market_candidates[123],x=>x.market_candidates[123].catalog_id='n1',x=>x.market_candidates[123].pos='C',x=>x.market_candidates[123].sequence_level='weak_or_unanchored_candidate',x=>x.market_candidates[123].events.g0.fp=null,x=>x.score_review.n1.missing={espn_fp:0,archive_fp:0},x=>x.score_review.n1.g1.archive_fp='-4']){const x=structuredClone(v4);f(x);assert.throws(()=>api.validate(x,[p,q,w],original));}
+console.log('PASS v4 overlay: legacy compatibility, no price/FP promotion, independent audit, exact final, zero/negative, malformed/duplicate rejection');
