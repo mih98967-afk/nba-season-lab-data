@@ -109,6 +109,21 @@ function price(ref,p,manual,estimated,finals,feedReady=false){
  for(const [id,g] of Object.entries(ref.final_games))if(relevant(g)&&!same(g,current.get(id)))return blocked('NBA-фид отстаёт от среза');
  return {value:q.price,source:'Sports.ru · срез',confirmed:false,reference:q.price};
 }
+// Automatic planning may not bypass the imported quote via a form price.
+// Without an import, the legacy scenario remains explicitly an estimate.
+function scenarioPrice(hasReference,quote,entered){
+ const actual=quote?.value;
+ if(!hasReference)return entered==null?actual:entered;
+ if(!Number.isFinite(actual)||actual<=0||quote.source!=='Sports.ru · срез')return NaN;
+ return entered==null||entered===actual?actual:NaN;
+}
+function planningPriceCheck(hasReference,roster,draft,quoteOf){
+ if(!hasReference)return {ready:true,estimated:true,rosterBlocked:[],draftBlocked:[]};
+ const valid=(id,entered)=>Number.isFinite(scenarioPrice(true,quoteOf(id),entered));
+ const rosterBlocked=roster.filter(id=>!valid(id,null));
+ const draftBlocked=draft.map((m,i)=>valid(m.out,m.sell)&&valid(m.in_,m.buy)&&Number.isFinite(m.sell)&&Number.isFinite(m.buy)?null:i).filter(i=>i!==null);
+ return {ready:!rosterBlocked.length&&!draftBlocked.length,estimated:false,rosterBlocked,draftBlocked};
+}
 function fp(ref,p,g){
  const e=ref?.events?.[p?.id]?.[g?.id],original=ref?.final_games?.[g?.id];if(!e||!original||g.status!=='final'||e.utc!==g.utc||original.home!==g.home||original.away!==g.away||(e.team!==g.home&&e.team!==g.away))return null;
  return e.fp;
@@ -123,5 +138,5 @@ function candidateForecasts(ref,c,games,feed,tick,ready){
  const result=rows.filter(r=>{const g=by.get(r.game_id);return tick<Date.parse(r.lock_utc)&&g?.status==='scheduled'&&g.utc===r.game_utc&&g.home===(r.home?c.team:r.opponent)&&g.away===(r.home?r.opponent:c.team);});
  return {status:result.length?'research':'no_future_exact_games',rows:result.sort((a,b)=>a.game_utc.localeCompare(b.game_utc))};
 }
-return {KEY,validate,price,fp,fpAudit,auditLabel,candidateFp,candidateForecasts};
+return {KEY,validate,price,scenarioPrice,planningPriceCheck,fp,fpAudit,auditLabel,candidateFp,candidateForecasts};
 });

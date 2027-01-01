@@ -25,3 +25,18 @@ assert.equal(api.candidateFp(r4,c,{...finals[0],utc:g1.utc}),null);assert.equal(
 assert.equal(api.validate(JSON.parse(JSON.stringify(r4)),[p,q,w],original).candidateCount,1);
 for(const f of [x=>x.market_candidates.bad=x.market_candidates[123],x=>x.market_candidates[124]=x.market_candidates[123],x=>x.market_candidates[123].catalog_id='n1',x=>x.market_candidates[123].pos='C',x=>x.market_candidates[123].sequence_level='weak_or_unanchored_candidate',x=>x.market_candidates[123].events.g0.fp=null,x=>x.score_review.n1.missing={espn_fp:0,archive_fp:0},x=>x.score_review.n1.g1.archive_fp='-4']){const x=structuredClone(v4);f(x);assert.throws(()=>api.validate(x,[p,q,w],original));}
 console.log('PASS v4 overlay: legacy compatibility, no price/FP promotion, independent audit, exact final, zero/negative, malformed/duplicate rejection');
+
+// Strict automatic-path quote gate, distinct from recording an already executed move.
+const quote=id=>api.price(ref,{n1:p,n2:q,n3:w}[id],null,900,finals,true);
+assert.equal(api.scenarioPrice(true,quote('n1'),1100),1100);
+assert.ok(Number.isNaN(api.scenarioPrice(true,quote('n1'),1099)));
+assert.ok(Number.isNaN(api.scenarioPrice(true,quote('n2'),1100)));
+assert.ok(Number.isNaN(api.scenarioPrice(true,{value:1100,source:'NBA · оценка'},null)));
+assert.equal(api.scenarioPrice(false,{value:900},850),850);
+assert.equal(api.planningPriceCheck(false,['n2'],[],quote).estimated,true);
+assert.equal(api.planningPriceCheck(true,['n1'],[],quote).ready,true);
+assert.deepEqual(api.planningPriceCheck(true,['n1','n2'],[],quote).rosterBlocked,['n2']);
+assert.deepEqual(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:1099,buy:1100}],quote).draftBlocked,[0]);
+assert.deepEqual(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:null,buy:1100}],quote).draftBlocked,[0]);
+assert.equal(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:1100,buy:1100}],quote).ready,true);
+console.log('PASS imported exact scenario quote gate and draft reconciliation; legacy estimate stays separate');

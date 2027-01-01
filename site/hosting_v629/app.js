@@ -213,6 +213,13 @@ function sportsPriceInfo(id){const override=S.prices[id],api=window.NBASportsRef
  const age=now()-Date.parse(LIVE.updated_at_utc||'');const ready=publicFeedValidated&&LIVE.mode==='live_sync'&&Number.isFinite(age)&&age>=0&&age<=24*3600000&&Date.parse(SPORTS_REFERENCE.last_final_utc)<=now();
  return api.price(SPORTS_REFERENCE,p,override,NaN,LIVE.games,ready);}
 function prices(id){return sportsPriceInfo(id).value;}
+function scenarioPrice(id,entered=null){return window.NBASportsReference?.scenarioPrice(!!SPORTS_REFERENCE,sportsPriceInfo(id),entered)??prices(id);}
+function planningPriceCheck(){return window.NBASportsReference?.planningPriceCheck(!!SPORTS_REFERENCE,S.roster,S.draft,sportsPriceInfo)||{ready:!SPORTS_REFERENCE,estimated:!SPORTS_REFERENCE,rosterBlocked:[],draftBlocked:[]};}
+function plannerPriceStatus(){const check=planningPriceCheck();
+ if(check.estimated)return '<div class="info warning" role="status"><b>Цены расчётные.</b> Для планирования по ценам площадки импортируй свежий срез Sports.ru. <button class="ghost" data-tabto="data">Данные и цены</button></div>';
+ if(!check.ready)return '<div class="info warning" role="status"><b>Автоподбор по ценам среза заблокирован.</b> '+esc(check.rosterBlocked.map(id=>(P[id]?.name||id)+': '+sportsPriceInfo(id).source).join(' · '))+(check.draftBlocked.length?' · Черновик: цена не совпадает в шагах '+check.draftBlocked.map(i=>i+1).join(', '):'')+' <button class="ghost" data-tabto="data">Сверить цены</button></div>';
+ return '<div class="info" role="status"><b>Цены Sports.ru · датированный срез.</b> '+esc(SPORTS_REFERENCE.observed_label)+' · будущие цены и право на замену нужно проверить на площадке.</div>';
+}
 function sportsPriceLabel(id){return SPORTS_REFERENCE?sportsPriceInfo(id).source:'цена*';}
 function sportsReferenceInvalidate(){UI.todayResult=null;UI.todayCalculatedAt=null;UI.todayAutoAttempt=null;UI.chainResult=null;UI.multiResult=null;UI.multiCalculatedAt=null;UI.budgetResult=null;UI.quickPreview=null;cache=null;}
 function importSportsReference(raw){const api=window.NBASportsReference;if(!api)throw Error('Модуль Sports.ru не загрузился');const ref=api.validate(raw,BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)>now()||(ref.archive_evidence&&Date.parse(ref.archive_evidence.captured_at_utc)>now()))throw Error('Срез из будущего');
@@ -375,8 +382,10 @@ function shortWindowButtonV629(tick=now()){
 function advicePreflight(days=21,startEpoch=now()){
  const readiness=window.NBAAdviceReadiness;
  if(!readiness)return {ready:false,rosterReady:false,feedReady:false,reasons:['Модуль проверки данных не загрузился.']};
- return readiness.inspect({nowEpoch:now(),feed:LIVE,sourceVerified:publicFeedValidated,
+ const result=readiness.inspect({nowEpoch:now(),feed:LIVE,sourceVerified:publicFeedValidated,
   roster:S.roster,players:P,cash:S.cash,startEpoch,calendarReady:calendarCoverage(startEpoch,days).ok});
+ const quote=planningPriceCheck();if(!quote.ready){result.ready=false;result.reasons.push('Цены состава или черновика не совпадают с выгрузкой Sports.ru. Проверьте «Данные и цены».');}
+ return result;
 }
 function coverageMessage(start,days){const x=calendarCoverage(start,days);return `<div class="info ${x.ok?'':'warning'}" role="status"><b>Календарь ${days} дней:</b> ${esc(x.reason)}. Источник: <a href="https://github.com/mih98967-afk/nba-season-lab-data/blob/main/data/schedule.json" rel="noopener noreferrer" target="_blank">GitHub / ESPN</a>.</div>`;}
 function actualByPlayer(){
@@ -1882,10 +1891,11 @@ function scenarioPanel(draft,checked){
 function shortlistPanel(out,when,available){
  if(!window.NBAShortlist || S.roster.length!==10)return '';
  const current=planResult(S.draft);
+ if(!planningPriceCheck().ready)return plannerPriceStatus();
  const base={
   out,available,players:P,candidates:BASE.players,
   draft:S.draft,cash:current.cash,whenEpoch:when,nowEpoch:now(),max:5,
-  priceOf:id=>id===out&&UI.plannerSell!=null?UI.plannerSell:prices(id),
+  priceOf:id=>scenarioPrice(id,id===out?UI.plannerSell:null),
   validateDraft:planResult,
   coverage:calendarCoverage,
   project:(moves,start,end)=>rangeMean(S.roster,moves,start,end),
@@ -1898,10 +1908,10 @@ function shortlistPanel(out,when,available){
  const rows=ranked.rows.map(x=>{
   const p=P[x.id];const gain=v=>`<span class="${v>=0?'delta-plus':'delta-minus'}">${v>=0?'+':''}${round(v,1)} FP</span>`;
   const risk=S.medical[x.id]==='out'?'Ручной OUT':S.medical[x.id]==='questionable'?'Ручной статус: под вопросом':p.risk>=3?'Проверить статус':'Статус не подтверждён';
-  return `<tr><td><b>${esc(p.name)}</b><div class="small">${esc(p.team)} · ${esc(risk)}</div></td><td>${round(x.price)}<div class="small">оценка, не цена Sports.ru</div></td><td>${x.games7} / ${x.games14}</td><td>${gain(x.gain7)}</td><td>${gain(x.gain14)}</td><td><button class="ghost" data-shortlist="${esc(x.id)}">Подставить</button></td></tr>`;
+  return `<tr><td><b>${esc(p.name)}</b><div class="small">${esc(p.team)} · ${esc(risk)}</div></td><td>${round(x.price)}<div class="small">${esc(sportsPriceLabel(x.id))}</div></td><td>${x.games7} / ${x.games14}</td><td>${gain(x.gain7)}</td><td>${gain(x.gain14)}</td><td><button class="ghost" data-shortlist="${esc(x.id)}">Подставить</button></td></tr>`;
  }).join('');
  return `<div class="shortlist-panel" style="margin-top:18px"><div class="titledetail"><h3>Проверить альтернативы</h3><span class="small">Оценка замен (Пн 15:00): ${remaining===null?'н/д':remaining+'/3'} · проверьте Sports.ru</span></div>
- <p class="small">Тот же слот, бюджет и лимит команд. Разница FP рассчитана с выбранного момента замены относительно KEEP, с учётом уже существующего черновика. Цены приблизительные; покупка всегда проверяется на Sports.ru.</p>
+ <p class="small">Тот же слот, бюджет и лимит команд. Разница FP рассчитана с выбранного момента замены относительно KEEP, с учётом уже существующего черновика. ${SPORTS_REFERENCE?'Цены из датированного среза':'Цены приблизительные'}; покупка всегда проверяется на Sports.ru.</p>
  ${rows?`<div class="tablewrap"><table><thead><tr><th>Кандидат</th><th>Цена</th><th>Игр 7/14 дней</th><th>Δ 7 дней</th><th>Δ 14 дней</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="info warning">Нет условно допустимых кандидатов. Сохранение игрока (KEEP) — допустимое решение.</div>'}
  <div class="small" style="margin-top:8px">${ranked.eligible} условно допустимых из ${ranked.checked} рассмотренных. Это сценарные оценки, не доказанные вероятности и не гарантия выгодного трансфера. Если нет положительной разницы — KEEP.</div></div>`;
 }
@@ -2007,6 +2017,7 @@ function calculateBudget(){
  if(!P[target])return showMsg('Выбери игрока, которого хочешь купить.');
  const buy=num(document.getElementById('budget-buy')?.value);
  if(!Number.isFinite(buy)||buy<0)return showMsg('Впишите фактическую цену целевой покупки.');
+ if(!Number.isFinite(scenarioPrice(target,buy)))return showMsg('Цена целевой покупки недоступна или не совпадает со срезом Sports.ru.');
  UI.plannerWhen=t;UI.budgetTarget=target;UI.budgetBuy=buy;
  const forced=UI.budgetOut!=='auto'?UI.budgetOut:null;
  const games=normalizedGames();
@@ -2017,7 +2028,7 @@ function calculateBudget(){
   existingDraft:S.draft,nowEpoch:now(),whenEpoch:t,targetId:target,
   forcedOutId:forced,maxMoves:UI.budgetMoves,horizonDays:UI.budgetDays,
   opportunityPenalty:UI.budgetPenalty,
-  priceOf:id=>id===target?buy:prices(id),validateDraft:planResult,
+  priceOf:id=>scenarioPrice(id,id===target?buy:null),validateDraft:planResult,
   coverage:calendarCoverage,scorePlayer:scenarioScorePlayer,
   project:(moves,start,end)=>rangeMean(S.roster,moves,start,end),
   isCandidateAvailable:id=>S.medical[id]!=='out',isBlocked:atLock});
@@ -2669,9 +2680,10 @@ function calculateChains(){
  const roster=checked.valid?checked.roster:S.roster;
  const scorePlayer=scenarioScorePlayer;
  const sellInput=num(document.getElementById('sell')?.value);
+ if(!Number.isFinite(scenarioPrice(out,Number.isFinite(sellInput)?sellInput:null)))return showMsg('Цена продажи недоступна или не совпадает со срезом Sports.ru.');
  const reply=window.NBAChainPlanner.rank({out,roster,players:P,candidates:BASE.players,
   existingDraft:S.draft,nowEpoch:now(),whenEpoch:t,horizonDays:UI.chainDays,
-  opportunityPenalty:UI.chainPenalty,priceOf:id=>id===out&&Number.isFinite(sellInput)?sellInput:prices(id),
+  opportunityPenalty:UI.chainPenalty,priceOf:id=>scenarioPrice(id,id===out&&Number.isFinite(sellInput)?sellInput:null),
   validateDraft:planResult,coverage:calendarCoverage,scorePlayer,
   project:(moves,start,end)=>rangeMean(S.roster,moves,start,end)});
  reply.signature=chainSignature();UI.chainResult=reply;
@@ -2953,9 +2965,9 @@ function plannerPage(){
    retroPanel()+`<div class="card"><h2>Последние записанные замены</h2>${S.executed.length?S.executed.slice(-5).reverse().map(t=>`<div class="donut"><span>${esc(recordedTransferWhen(t))} · ${esc(P[t.out]?.name||t.out)} → ${esc(P[t.in_]?.name||t.in_)}</span><b>${round(t.sell)} → ${round(t.buy)}</b></div>`).join(''):'<p>Пока нет выполненных операций в журнале.</p>'}</div>`;
  }else{UI.plannerTask='advice';content=multiPanel();}
  return header('Моя команда','Замены','Выберите задачу — сервис покажет только нужные действия. Ни один сценарий сам не совершает трансферы.')+
-  plannerStateBar()+plannerTaskNav()+content+
+  plannerStateBar()+plannerTaskNav()+(UI.plannerTask==='record'?'':plannerPriceStatus())+content+
   `<div class="planner-reveal"><button type="button" class="ghost" data-action="planner-advanced-toggle" aria-expanded="${UI.plannerAdvanced}">${UI.plannerAdvanced?'Скрыть настройки расчётов':'Настройки модели и ограничения'}</button></div>`+
-  (UI.plannerAdvanced?planningControls()+`<div class="card"><h2>Что важно знать</h2><p>Прогнозы и вероятности участия пока не доказаны для всей совокупности игроков. Цены кроме ручных подтверждений — оценки. Рабочая граница недель и квоты — Пн 15:00 МСК. Счётчик Sports.ru нужно сверять вручную.</p><button class="button" data-tabto="data">Проверить данные и цены</button></div>`:'');
+  (UI.plannerAdvanced?planningControls()+`<div class="card"><h2>Что важно знать</h2><p>Прогнозы и вероятности участия пока не доказаны для всей совокупности игроков. Цены из выгрузки — датированный срез, без неё — расчётные оценки. Рабочая граница недель и квоты — Пн 15:00 МСК. Счётчик Sports.ru нужно сверять вручную.</p><button class="button" data-tabto="data">Проверить данные и цены</button></div>`:'');
 }
 function sourceHealth(){
  const h=NBA_HISTORY,news=TG_NEWS,m=MODEL_REPORT;
