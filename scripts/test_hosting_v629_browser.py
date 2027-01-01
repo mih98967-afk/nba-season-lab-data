@@ -197,6 +197,12 @@ def main():
     blocked_writes, blocked_external, reads, errors = [], [], [], []
     try:
         base = json.loads((site / "data/base.json").read_text())
+        extension_path=Path(__file__).resolve().parents[1]/"research_extension/production_20261118/CATALOG_EXTENSION_V1.json"
+        extension_raw=extension_path.read_bytes()
+        extension=json.loads(extension_raw)
+        additions=extension["players"]
+        expected_ids={p["id"] for p in base["players"]}|{p["id"] for p in additions}
+        assert len(expected_ids)==len(base["players"])+len(additions)
         data, payloads, tick, purpose = browser_inputs(args.mode, data_root, base)
         forecast, difficulty, schedule, live = (data[name] for name in DATA_NAMES)
         assert forecast["schema_version"] == 1 and forecast["kind"] == "nba_per_game_model_forecasts"
@@ -209,7 +215,7 @@ def main():
         state = guest_state(base, forecast, tick)
         report.update({"clock_utc": stamp(tick), "clock_purpose": purpose,
                        "data_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
-                       "source_sha256": {name: hashlib.sha256((site / name).read_bytes()).hexdigest() for name in ["index.html", "styles.css", "app.js", "forecast_runtime.js", "schedule_difficulty.js", "forecast_styles.css"]},
+                       "source_sha256": {name: hashlib.sha256((site / name).read_bytes()).hexdigest() for name in ["index.html", "styles.css", "app.js", "forecast_runtime.js", "schedule_difficulty.js", "forecast_styles.css", "sports_reference.js"]},
                        "forecast_rows": len(forecast["rows"]), "schedule_games": len(schedule["games"]),
                        "position_ratings": sum(len(row) for row in difficulty["opponents"].values()),
                        "desktop": [1440, 1040], "mobile": [390, 844]})
@@ -272,6 +278,13 @@ def main():
 
             page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="networkidle", timeout=60000)
             page.wait_for_function("window.PythosNBA && window.PythosNBA.modelForecasts() && window.PythosNBA.matchupDifficulty()", timeout=30000)
+            actual_players=page.evaluate("window.PythosNBA.base.players.map(p=>({id:p.id,nba_id:p.nba_id,catalog_extension:!!p.catalog_extension,start_price:p.start_price,legacy_seed_use_allowed:p.legacy_seed_use_allowed}))")
+            assert {p["id"] for p in actual_players}==expected_ids and len(actual_players)==len(expected_ids)
+            extra={p["id"]:p for p in actual_players if p["catalog_extension"]}
+            assert set(extra)=={p["id"] for p in additions}
+            assert all(extra[p["id"]]["nba_id"]==p["nba_id"] and extra[p["id"]]["start_price"] is None and extra[p["id"]]["legacy_seed_use_allowed"] is False for p in additions)
+            assert page.evaluate("(ids)=>ids.every(id=>Number.isNaN(window.PythosNBA.sportsPriceInfo(id).value))",list(extra))
+            report["checks"].append("identity-only catalog additions, no invented price or seed")
             assert page.locator(".model-mode-bar").count() == 1
             assert "Новая модель FP и участия" in page.locator(".model-mode-bar").inner_text()
             check_page("desktop new-model default"); shot("01_today_desktop.png")
@@ -642,7 +655,7 @@ def main():
             for i in range(3):
                 page.locator(f"#market-week-{i}").select_option("any")
             assert page.evaluate("window.PythosNBA.getSportsReference().candidateCount")==1
-            assert page.evaluate("window.PythosNBA.base.players.length")==len(base["players"])
+            assert page.evaluate("window.PythosNBA.base.players.length")==len(expected_ids)
             page.locator(".sports-catalog-candidates > summary").click()
             page.locator(".sports-candidate > summary").click()
             assert "QA Новый игрок" in page.locator(".sports-candidate").inner_text()
@@ -667,7 +680,7 @@ def main():
                 assert "Рассчитанный прогноз · только просмотр" in page.locator(".sports-candidate").inner_text()
                 assert "Ож. FP" in page.locator(".sports-candidate").inner_text()
                 assert page.locator(".sports-candidate button, .sports-candidate [data-player]").count()==0
-                assert page.evaluate("window.PythosNBA.base.players.length")==len(base["players"])
+                assert page.evaluate("window.PythosNBA.base.players.length")==len(expected_ids)
                 check_page("Sports.ru candidate projection 320px")
                 projection["candidate_forecasts"]["evidence"]["source_manifest_sha256"]="e"*64
                 page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",projection)
@@ -678,6 +691,38 @@ def main():
                 assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
                 page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",ref)
                 report["checks"].append("Sports.ru v5 synthetic projection, stale provenance hides, owner unchanged")
+            # Exact local v4 -> new stable catalogue identity, no roster mutation.
+            addon=next((p for p in additions if any(p["team"] in (g["home"],g["away"]) for g in finals.values())),None)
+            assert addon is not None
+            addon_game_id,addon_game=next((gid,g) for gid,g in finals.items() if addon["team"] in (g["home"],g["away"]))
+            migrated=json.loads(json.dumps(ref))
+            migrated["market_candidates"][addon["nba_id"]]={
+                "name":addon["name"],"english":addon["english"],"pos":addon["pos"],"team":addon["team"],
+                "price":1234,"pts":-3,"catalog_id":None,"identity_level":"dual_source",
+                "sequence_level":"anchor_corroborated_candidate",
+                "events":{addon_game_id:{"utc":addon_game["utc"],"fp":-3,"archive_fp":-2}}}
+            page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",migrated)
+            assert page.evaluate("window.PythosNBA.getSportsReference().quoteCount")==2
+            assert page.evaluate("window.PythosNBA.getSportsReference().candidateCount")==1
+            assert page.evaluate("(id)=>window.PythosNBA.sportsPriceInfo(id).value",addon["id"])==1234
+            assert page.evaluate("([id,g])=>window.PythosNBA.getSportsReference().events[id][g].fp",[addon["id"],addon_game_id])==-3
+            assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+            # Case: a mismatched manual price must not override imported exact local quote.
+            # The old actual/replay feed can still support the old catalogue; never support an extension row.
+            eligible=[r for r in forecast["rows"] if r["player_id"] in extra and r["eligible_for_decision"] and parse_time(r["lock_utc"])>tick]
+            matching=forecast.get("input_manifest",{}).get("catalog_extension")==hashlib.sha256(extension_raw).hexdigest()
+            if matching:
+                assert eligible,"No fresh supported extension rows"
+                result=page.evaluate("""rows=>rows.map(r=>{
+                    const game={id:r.game_id,utc:r.game_utc,home:r.home?r.team:r.opponent,away:r.home?r.opponent:r.team};
+                    return window.PythosNBA.forecastForGame(r.player_id,game)?.expected_fp??null;
+                })""",eligible)
+                assert len(result)==len(eligible) and all(v is not None and abs(v-r["expected_fp"])<1e-7 for v,r in zip(result,eligible))
+            else:
+                assert not eligible
+            page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",ref)
+            assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+            report["checks"].append("legacy v4 exact extension migration, dated price and negative FP; forecast provenance gate")
             page.locator('[data-market-view="mine"]').click()
             assert page.locator(".sports-catalog-candidates").count()==0
             page.locator(f'.market-item [data-player="{pid}"]').click()

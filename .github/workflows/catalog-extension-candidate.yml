@@ -1,0 +1,78 @@
+name: NBA catalog extension exact frozen candidate QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research_extension/production_20261118/**'
+      - 'site/hosting_v629/**'
+      - 'scripts/*v629.py'
+      - '.github/workflows/catalog-extension-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nba-catalog-extension-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: ${{ github.head_ref == 'feat/catalog-identity-extension-32-20270101' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      NBA_CODE_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: research_extension/production_20261118/runtime_requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/nba-model-history-cache
+          key: nba-frozen-history-${{ hashFiles('research_extension/production_20261118/HISTORICAL_SOURCE_MANIFEST.json') }}
+      - name: Install pinned frozen inference and browser dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r research_extension/production_20261118/runtime_requirements.txt
+          python -m pip install --only-binary=:all: 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+      - name: Frozen candidate inference and same-input parity, no publication
+        run: |
+          set -eu
+          python research_extension/production_20261118/run_daily.py --work "$RUNNER_TEMP/nba-catalog-candidate" --cache "$RUNNER_TEMP/nba-model-history-cache" --snapshot-data data --base site/hosting_v620/data/base.json --out data/model_forecasts_v1.json --site-gate research_extension/production_20261118/SITE_DEFAULT_GATE.json --verify-catalog-parity
+          ASOF_ET=$(python -c "import json; print(json.load(open('data/model_forecasts_v1.json'))['asof_date_et'])")
+          python research_extension/position_20261118/build_difficulty.py --future-frame "$RUNNER_TEMP/nba-catalog-candidate/inference/future_features.pkl" --source "$RUNNER_TEMP/nba-catalog-candidate/sources/derived/source" --asof-date "$ASOF_ET" --work "$RUNNER_TEMP/nba-catalog-candidate/difficulty" --output data/matchup_difficulty_v1.json
+          python research_extension/production_20261118/verify_release.py --feed data/model_forecasts_v1.json --research-feed "$RUNNER_TEMP/nba-catalog-candidate/inference/full_research_forecasts.json" --features "$RUNNER_TEMP/nba-catalog-candidate/inference/future_features.pkl" --snapshot-data data --base site/hosting_v620/data/base.json --out "$RUNNER_TEMP/nba-catalog-candidate/inference/RELEASE_QA.json"
+      - name: Actual candidate browser and fresh release-input gates
+        run: |
+          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output catalog-browser-actual --mode actual
+          python scripts/build_hosting_v629.py --write-source-manifest --verify-source-only
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from build_hosting_v629 import snapshots
+          result,metadata=snapshots(Path('data'))
+          print('PASS fresh catalog-bound Hosting inputs',metadata['forecast_rows'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-catalog-extension-candidate-evidence
+          path: |
+            ${{ runner.temp }}/nba-catalog-candidate/inference/CATALOG_PARITY.json
+            ${{ runner.temp }}/nba-catalog-candidate/inference/CATALOG_COVERAGE.json
+            ${{ runner.temp }}/nba-catalog-candidate/inference/RELEASE_QA.json
+            ${{ runner.temp }}/nba-catalog-candidate/inference/EXPORT_REPORT.json
+            catalog-browser-actual/BROWSER_QA.json
+            data/model_forecasts_v1.json
+            data/matchup_difficulty_v1.json
+            data/schedule.json
+            data/live.json
+          retention-days: 3
+          if-no-files-found: warn

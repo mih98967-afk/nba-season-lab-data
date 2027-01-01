@@ -16,7 +16,7 @@ import pandas as pd
 from export_feed import ET,MSK,utc,iso,live_payload,windows_for_rows,SEED_EXCLUSIONS
 from inference import predict_current,SUPPORTED_LEADS
 from model_store import HERE,KNOWN_MODELS,load_model,load_manifest,sha256
-from catalog_identity import OVERLAY_PATH,apply_reviewed_identity
+from catalog_identity import OVERLAY_PATH,EXTENSION_PATH,apply_reviewed_identity,apply_catalog_extension
 
 
 def require(condition,message):
@@ -78,9 +78,14 @@ def verify(feed_path,research_path,features_path,snapshot_data,base_path,now=Non
     comparable={k:v for k,v in feed.items() if k!='refresh_fingerprint'}
     require(comparable==expected_client,'LIVE_FEED_DIFFERS_FROM_PRESERVED_SCIENTIFIC_RESULT')
     require(feed['coverage']['feature_rows_without_exact_utc_game_join']==0,'UNJOINED_FEATURE_ROWS')
-    catalog={r['id']:r for r in json.loads(base_path.read_text())['players']}
+    base_data=json.loads(base_path.read_text());catalog={r['id']:r for r in base_data['players']}
     effective_identity,identity_qa=apply_reviewed_identity(json.loads((snapshot_data/'identity.json').read_text())['players'],
         catalog,feed['issued_at_utc'],source_catalog_sha256=sha256((snapshot_data/'catalog.json').read_bytes()))
+    extension_qa=None
+    if 'catalog_extension' in effective_inputs:
+        require(sha256(EXTENSION_PATH.read_bytes())==effective_inputs['catalog_extension'],'CATALOG_EXTENSION_HASH_MISMATCH')
+        effective_identity,catalog,extension_qa=apply_catalog_extension(effective_identity,catalog,feed['issued_at_utc'],json.loads(EXTENSION_PATH.read_text()),{t['team'] for t in base_data['teams']})
+        require(feed['source_quality'].get('catalog_extension')==extension_qa,'CATALOG_EXTENSION_QA_MISMATCH')
     frame=pd.read_pickle(features_path).reset_index(drop=True)
     require(frame.issue_date.astype(str).eq(feed['asof_date_et']).all(),'FEATURE_ISSUE_DATE_MISMATCH')
     near,long=load_model('near_latest'),load_model('long_latest')
@@ -121,7 +126,7 @@ def verify(feed_path,research_path,features_path,snapshot_data,base_path,now=Non
             require(row['model_id']==('near_latest' if actual==0 else 'long_latest'),'WRONG_MODEL_BY_ACTUAL_LEAD')
             if actual in SUPPORTED_LEADS:require(row['support']=='exact_lead','EXACT_LEAD_MISLABELLED')
         elif row['model_id']=='legacy_seed_fallback':
-            require(row['player_id'] not in SEED_EXCLUSIONS,'CONTAMINATED_SEED_FALLBACK')
+            require(row['player_id'] not in SEED_EXCLUSIONS and not catalog.get(row['player_id'],{}).get('catalog_extension'),'CONTAMINATED_OR_EXTENSION_SEED_FALLBACK')
             require(row['conditional_intervals'] is None and row['unconditional_intervals'] is None,'FABRICATED_FALLBACK_INTERVAL')
         else:
             require(row['model_id']=='unavailable','UNKNOWN_MODEL')
@@ -137,6 +142,9 @@ def verify(feed_path,research_path,features_path,snapshot_data,base_path,now=Non
         if row.get('nba_id'):
             require(str(effective_identity[row['player_id']]['nba_id'])==row['nba_id']
                     and effective_identity[row['player_id']]['confidence']=='high','UNREVIEWED_CATALOG_NBA_IDENTITY')
+        if catalog[row['player_id']].get('catalog_extension'):
+            require(row.get('nba_id')==catalog[row['player_id']]['nba_id'] and row['team']==catalog[row['player_id']]['team'] if row['eligible_for_decision'] else True,'EXTENSION_DECISION_IDENTITY_MISMATCH')
+            require(row['model_id']!='legacy_seed_fallback','EXTENSION_NO_LEGACY_FALLBACK')
         if row['model_id'] in ('near_latest','long_latest'):counts['model_rows']+=1
         elif row['model_id']=='legacy_seed_fallback':counts['fallback_rows']+=1
         else:counts['unavailable_rows']+=1
@@ -153,7 +161,7 @@ def verify(feed_path,research_path,features_path,snapshot_data,base_path,now=Non
             'feed_valid_until_utc':feed['valid_until_utc'],'full_research_sha256':sha256(research_path.read_bytes()),
             'feature_frame_sha256':sha256(features_path.read_bytes()),'counts':counts,
             'max_abs_base_prediction_delta':largest_delta,'original_model_sha256':KNOWN_MODELS,
-            'reviewed_current_catalog_identity':identity_qa,'blocked_contaminated_seed_ids':sorted(SEED_EXCLUSIONS),
+            'reviewed_current_catalog_identity':identity_qa,'catalog_extension':extension_qa,'blocked_contaminated_seed_ids':sorted(SEED_EXCLUSIONS),
             'checks':{'unchanged_selected_base_predictions':True,'exact_official_status_identity_and_source':True,
                       'independent_core_source_expiry':True,'no_unknown_as_zero':True,'no_shadow_variant_selected':True,
                       'catalog_only_client':True,'no_joint_interval_endpoint_sums':True,'input_hashes_match':True},
@@ -177,3 +185,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

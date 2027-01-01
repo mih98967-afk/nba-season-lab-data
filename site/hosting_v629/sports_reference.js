@@ -14,7 +14,27 @@ const archiveClock=x=>typeof x==='string'&&/^202[67]-\d\d-\d\dT\d\d:\d\d:\d\d(?:
 const auditLabel=a=>a?`ESPN: ${a.espn_fp===null?'н/д':a.espn_fp} · NBA архив: ${a.archive_fp===null?'н/д':a.archive_fp}`:'';
 function candidateFp(ref,c,g){const e=c?.events?.[g?.id],f=ref?.final_games?.[g?.id];return e&&f&&g.status==='final'&&g.utc===f.utc&&g.home===f.home&&g.away===f.away?e:null;}
 
+// Migrate a validated v4/v5 browser-local candidate into a new identity-only
+// catalog row. No prices or FP leave the browser; no owner state is altered.
+function migrateCandidates(raw,catalog,originalTeams){
+ const additions=catalog.filter(p=>p.catalog_extension),eligible=additions.filter(p=>raw?.market_candidates?.[p.nba_id]);
+ if(!eligible.length)return raw;
+ // Independently validate the old payload before interpreting any candidate fields.
+ const legacy=catalog.filter(p=>!p.catalog_extension);
+ const prior=validate(raw,legacy,originalTeams),next=JSON.parse(JSON.stringify(prior));
+ for(const p of eligible){
+  const c=prior.market_candidates[p.nba_id];
+  if(!c||c.catalog_id!==null||c.identity_level!=='dual_source'||c.sequence_level!=='anchor_corroborated_candidate'||c.name!==p.name||c.english!==p.english||c.pos!==p.pos||c.team!==originalTeams[p.id]||next.players[p.id])fail();
+  const seed=c.price-c.pts,events=Object.entries(c.events);if(!integer(seed,1,20000)||!events.length||events.reduce((sum,[,e])=>sum+e.fp,0)!==c.pts)fail();
+  next.players[p.id]={name:p.name,pos:p.pos,base_team:originalTeams[p.id],sports_team:c.team,start_price:seed,price:c.price,pts:c.pts,status:'dated_quote'};
+  next.events[p.id]=Object.fromEntries(events.map(([gid,e])=>[gid,{utc:e.utc,team:c.team,fp:e.fp}]));
+  const reviews=events.filter(([,e])=>e.archive_fp!==e.fp);if(reviews.length)next.score_review[p.id]=Object.fromEntries(reviews.map(([gid,e])=>[gid,{espn_fp:null,archive_fp:e.archive_fp}]));
+  delete next.market_candidates[p.nba_id];if(next.candidate_forecasts)delete next.candidate_forecasts.players[p.nba_id];
+ }
+ return next;
+}
 function validate(raw,catalog,originalTeams){
+ raw=migrateCandidates(raw,catalog,originalTeams);
  if(!obj(raw)||![3,4,5].includes(raw.schema_version)||raw.kind!=='sportsru_reference'||raw.season!=='2026/27'||!hash(raw.source_sha256,64)||!hash(raw.nba_reference_blob,40)||
   typeof raw.observed_label!=='string'||!raw.observed_label.trim()||raw.observed_label.length>160||!iso(raw.last_final_utc)||!obj(raw.players)||!obj(raw.events)||!obj(raw.final_games))fail();
  const byId=new Map(catalog.map(p=>[p.id,p]));if(byId.size!==catalog.length)fail();
@@ -28,7 +48,7 @@ function validate(raw,catalog,originalTeams){
  }
  if(last!==raw.last_final_utc)fail();
  for(const [id,q] of Object.entries(raw.players)){
-  const p=byId.get(id);if(!safeKey(id)||!p||!obj(q)||q.name!==p.name||q.pos!==p.pos||q.base_team!==originalTeams[id]||q.start_price!==p.start_price||
+  const p=byId.get(id);if(!safeKey(id)||!p||!obj(q)||q.name!==p.name||q.pos!==p.pos||q.base_team!==originalTeams[id]||(p.catalog_extension?(!integer(q.start_price,1,20000)||q.status!=='dated_quote'||q.sports_team!==originalTeams[id]):q.start_price!==p.start_price)||
    !knownTeams.has(q.sports_team)||!integer(q.price,0,20000)||!integer(q.pts,-10000,20000)||!['dated_quote','team_conflict','zero_quote'].includes(q.status)||
    (q.status==='zero_quote')!==(q.price===0)||(q.price>0&&q.price!==q.start_price+q.pts))fail();
   players[id]=Object.freeze({name:q.name,pos:q.pos,base_team:q.base_team,start_price:q.start_price,sports_team:q.sports_team,price:q.price,pts:q.pts,status:q.status});
@@ -43,6 +63,9 @@ function validate(raw,catalog,originalTeams){
    v[gid]=Object.freeze({utc:e.utc,team:e.team,fp:e.fp});eventCount++;
    if(eventCount>50000)fail();
   }events[id]=Object.freeze(v);
+ }
+ for(const [id,q] of Object.entries(players))if(byId.get(id)?.catalog_extension){
+  const es=Object.values(events[id]||{});if(!es.length||es.reduce((sum,e)=>sum+e.fp,0)!==q.pts)fail();
  }
  const candidates=Object.create(null),scoreReview=Object.create(null);let candidateEventCount=0,reviewCount=0;
  let evidence=null;
@@ -95,6 +118,7 @@ function validate(raw,catalog,originalTeams){
 function price(ref,p,manual,estimated,finals,feedReady=false){
  const fallback={value:estimated,source:'NBA · оценка',confirmed:false};
  const hasManual=manual!==null&&manual!==undefined&&manual!==''&&Number.isFinite(Number(manual));
+ if(!ref&&p?.catalog_extension)return {value:NaN,source:'Нет цены Sports.ru',confirmed:false};
  if(!ref)return hasManual?{value:Number(manual),source:'Ручная цена',confirmed:false}:fallback;
  const q=ref.players[p?.id],blocked=(source)=>({value:NaN,source,confirmed:false,manual:hasManual?Number(manual):null,reference:q?.price??null});
  if(!q)return blocked('Нет цены Sports.ru');

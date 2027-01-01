@@ -17,7 +17,7 @@ import pandas as pd
 from feature_build import build_current
 from inference import SUPPORTED_LEADS,calibration_bucket,predict_current
 from model_store import HERE,ROOT,KNOWN_MODELS,load_manifest,load_model,sha256
-from catalog_identity import OVERLAY_PATH,apply_reviewed_identity
+from catalog_identity import OVERLAY_PATH,EXTENSION_PATH,apply_reviewed_identity,apply_catalog_extension
 
 UTC=dt.timezone.utc
 ET=ZoneInfo('America/New_York')
@@ -167,7 +167,7 @@ def legacy_fallback(player,game,live,issued_at):
 
     This is explicitly an uncalibrated fallback. Missing seed != zero FP.
     """
-    if not player or not player.get('forecast') or player.get('id') in SEED_EXCLUSIONS:return None
+    if not player or not player.get('forecast') or player.get('catalog_extension') or player.get('id') in SEED_EXCLUSIONS:return None
     old=None
     for item in player.get('games',[]):
         same=(item.get('id')==game['id'])
@@ -225,13 +225,16 @@ def windows_for_rows(rows,issued_at,schedule_complete=False):
     return out
 
 
-def make_feed(frame,raw,source,source_qa,capture,snapshot,base,issued_at,bucket_report=None,site_gate=None,injury_snapshot=None):
+def make_feed(frame,raw,source,source_qa,capture,snapshot,base,issued_at,bucket_report=None,site_gate=None,injury_snapshot=None,catalog_extension_path=None):
     now=utc(issued_at);asof=now.astimezone(ET).date().isoformat()
     if not (frame.issue_date.astype(str)==asof).all():raise ValueError('FRAME_ISSUE_DATE_MISMATCH')
     if (pd.to_datetime(frame.date.astype(str))-pd.Timestamp(asof)).dt.days.ne(frame.horizon_days).any():raise ValueError('ACTUAL_HORIZON_MISMATCH')
     snapshot=Path(snapshot);live=read_json(snapshot/'live.json');schedule=read_json(snapshot/'schedule.json')
-    identity=read_json(snapshot/'identity.json')['players'];catalog={p['id']:p for p in read_json(base)['players']}
+    identity=read_json(snapshot/'identity.json')['players'];base_data=read_json(base);catalog={p['id']:p for p in base_data['players']}
     identity,identity_qa=apply_reviewed_identity(identity,catalog,issued_at,source_catalog_sha256=sha256((snapshot/'catalog.json').read_bytes()))
+    extension_qa=None
+    if catalog_extension_path is not None:
+        identity,catalog,extension_qa=apply_catalog_extension(identity,catalog,issued_at,read_json(catalog_extension_path),{t['team'] for t in base_data['teams']})
     public=effective_public_games(schedule,live)
     schedule=dict(schedule,games=public)
     injury_data=read_json(injury_snapshot) if injury_snapshot else None
@@ -239,6 +242,7 @@ def make_feed(frame,raw,source,source_qa,capture,snapshot,base,issued_at,bucket_
     # Keep the core intake clock for its own freshness gate and expiry.
     fresh=check_freshness(source,source_qa,capture,schedule,live,issued_at,asof)
     fresh['reviewed_current_catalog_identity']=identity_qa
+    if extension_qa is not None:fresh['catalog_extension']=extension_qa
     latest_capture=utc(fresh['capture_completed_at_utc'])
     if injury_data:
         latest_capture=max(latest_capture,utc(injury_data['source_available_at_utc']))
@@ -370,6 +374,7 @@ def make_feed(frame,raw,source,source_qa,capture,snapshot,base,issued_at,bucket_
         'fresh_official_status':sha256(Path(injury_snapshot).read_bytes()) if injury_snapshot else None,
         'feature_builder_code':sha256((HERE/'feature_build.py').read_bytes()),
         'exporter_code':sha256(Path(__file__).read_bytes())}
+    if catalog_extension_path is not None:input_manifest['catalog_extension']=sha256(Path(catalog_extension_path).read_bytes())
     input_manifest_sha=sha256(json.dumps(input_manifest,sort_keys=True,separators=(',',':')).encode())
     # Site gate must be a concrete report from root's exact-deployed baseline review.
     site_default=verify_site_gate(site_gate)
@@ -497,7 +502,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--capture',type=Path,required=True)
     p.add_argument('--source-qa',type=Path,required=True);p.add_argument('--snapshot-data',type=Path,required=True);p.add_argument('--base',type=Path,required=True)
     p.add_argument('--asof-date');p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True)
-    p.add_argument('--bucket-report',type=Path);p.add_argument('--site-gate',type=Path);p.add_argument('--injury-snapshot',type=Path);a=p.parse_args()
+    p.add_argument('--bucket-report',type=Path);p.add_argument('--site-gate',type=Path);p.add_argument('--injury-snapshot',type=Path);p.add_argument('--verify-catalog-parity',action='store_true');a=p.parse_args()
     a.work.mkdir(parents=True,exist_ok=True)
     asof=a.asof_date or dt.datetime.now(UTC).astimezone(ET).date().isoformat()
     if asof!=dt.datetime.now(UTC).astimezone(ET).date().isoformat():raise ValueError('LIVE_EXPORT_REQUIRES_TODAYS_ASOF')
@@ -505,9 +510,23 @@ def main():
     frame,raw,qa=build_current(a.source,asof)
     frame.to_pickle(a.work/'future_features.pkl')
     (a.work/'FEATURE_QA.json').write_text(json.dumps(qa,indent=2,default=int)+'\n')
-    feed=make_feed(frame,raw,a.source,read_json(a.source_qa),read_json(a.capture),a.snapshot_data,a.base,iso(dt.datetime.now(UTC)),
-                   read_json(a.bucket_report) if a.bucket_report else None,read_json(a.site_gate) if a.site_gate else None,a.injury_snapshot)
-    finalize_issuance(feed,dt.datetime.now(UTC))
+    issue=iso(dt.datetime.now(UTC))
+    shared=(frame,raw,a.source,read_json(a.source_qa),read_json(a.capture),a.snapshot_data,a.base,issue,
+            read_json(a.bucket_report) if a.bucket_report else None,read_json(a.site_gate) if a.site_gate else None,a.injury_snapshot)
+    feed=make_feed(*shared,catalog_extension_path=EXTENSION_PATH)
+    if a.verify_catalog_parity:
+        from catalog_extension_qa import check_parity,check_coverage
+        baseline=make_feed(*shared)
+        finalized=dt.datetime.now(UTC)
+        finalize_issuance(baseline,finalized)
+        finalize_issuance(feed,finalized)
+        extension=read_json(EXTENSION_PATH)
+        parity=check_parity(baseline,feed,{p['id'] for p in read_json(a.base)['players']},extension)
+        coverage=check_coverage(feed,effective_public_games(read_json(a.snapshot_data/'schedule.json'),read_json(a.snapshot_data/'live.json')),extension)
+        (a.work/'CATALOG_PARITY.json').write_text(json.dumps(parity,indent=2)+'\n')
+        (a.work/'CATALOG_COVERAGE.json').write_text(json.dumps(coverage,indent=2)+'\n')
+    else:
+        finalize_issuance(feed,dt.datetime.now(UTC))
     research_raw=json.dumps(feed,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()+b'\n'
     (a.work/'full_research_forecasts.json').write_bytes(research_raw)
     feed=live_payload(feed)
@@ -522,3 +541,4 @@ def main():
 
 
 if __name__=='__main__':main()
+
