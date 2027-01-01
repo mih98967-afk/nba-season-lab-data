@@ -126,6 +126,7 @@ def make_fixture(base):
              "issued_at_utc": stamp(issued), "source_capture_completed_at_utc": stamp(issued - timedelta(minutes=1)),
              "valid_until_utc": stamp(issued + timedelta(hours=24)), "asof_date_et": "2026-11-18",
              "model_manifest_sha256": "a" * 64, "source_manifest_sha256": "b" * 64,
+             "core_source_capture_completed_at_utc": stamp(issued - timedelta(minutes=1)), "source_quality": {"fresh": True},
              "model_policy": {"site_default": True, "purpose": "SYNTHETIC UI FIXTURE ONLY"}, "rows": forecasts, "windows": []}
     opponents = {}
     for index, team in enumerate(teams):
@@ -647,6 +648,36 @@ def main():
             assert "QA Новый игрок" in page.locator(".sports-candidate").inner_text()
             assert page.locator(".sports-candidate button, .sports-candidate [data-player]").count()==0
             check_page("Sports.ru supplementary market 320px")
+            # v5 is a synthetic local projection bound to this exact public feed; no new catalogue ID.
+            if forecast.get("source_quality", {}).get("fresh") is True and forecast.get("core_source_capture_completed_at_utc"):
+                evidence_keys = ("issued_at_utc", "valid_until_utc", "core_source_capture_completed_at_utc", "source_manifest_sha256", "model_manifest_sha256")
+                future = next(g for g in schedule["games"] if g["status"] == "scheduled" and
+                              player["team"] in (g["home"],g["away"]) and parse_time(g["utc"]) > tick + timedelta(minutes=30))
+                home = future["home"] == player["team"]
+                projection = json.loads(json.dumps(ref))
+                projection["schema_version"] = 5
+                projection["market_candidates"]["999999999999"]["pts"] = 0
+                projection["candidate_forecasts"] = {"evidence": {**{k:forecast[k] for k in evidence_keys}, "full_research_sha256":"d"*64},
+                    "players":{"999999999999":[{"game_id":future["id"],"game_utc":future["utc"],"lock_utc":stamp(parse_time(future["utc"])-timedelta(minutes=30)),
+                        "home":home,"opponent":future["away"] if home else future["home"],"p_play":0.5,"mean_if_play":-4,"expected_fp":-2,
+                        "model_id":"near_latest","support":"exact_lead","eligible_for_decision":False}]}}
+                page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",projection)
+                page.locator(".sports-catalog-candidates > summary").click()
+                page.locator(".sports-candidate > summary").click()
+                assert "Рассчитанный прогноз · только просмотр" in page.locator(".sports-candidate").inner_text()
+                assert "Ож. FP" in page.locator(".sports-candidate").inner_text()
+                assert page.locator(".sports-candidate button, .sports-candidate [data-player]").count()==0
+                assert page.evaluate("window.PythosNBA.base.players.length")==len(base["players"])
+                check_page("Sports.ru candidate projection 320px")
+                projection["candidate_forecasts"]["evidence"]["source_manifest_sha256"]="e"*64
+                page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",projection)
+                page.locator(".sports-catalog-candidates > summary").click()
+                page.locator(".sports-candidate > summary").click()
+                assert "Прогноз устарел или не совпадает" in page.locator(".sports-candidate").inner_text()
+                assert "Ож. FP" not in page.locator(".sports-candidate").inner_text()
+                assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+                page.evaluate("(r)=>window.PythosNBA.importSportsReference(r)",ref)
+                report["checks"].append("Sports.ru v5 synthetic projection, stale provenance hides, owner unchanged")
             page.locator('[data-market-view="mine"]').click()
             assert page.locator(".sports-catalog-candidates").count()==0
             page.locator(f'.market-item [data-player="{pid}"]').click()
