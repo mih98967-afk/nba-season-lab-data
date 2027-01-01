@@ -647,6 +647,13 @@ def main():
             assert page.evaluate("(id)=>window.PythosNBA.sportsPriceInfo(id).value",pid)==player["start_price"]+17
             assert page.evaluate("(id)=>Number.isNaN(window.PythosNBA.sportsPriceInfo(id).value)",blocked_id)
             assert page.evaluate("JSON.stringify(window.PythosNBA.getState())")==owner_before
+            # Explicitly reproduce legacy manual mismatch and stale-source loss of price.
+            assert page.evaluate("""(id)=>{const a=window.PythosNBA, r=a.getSportsReference(), p=a.base.players.find(x=>x.id===id), q=r.players[id], f=a.getFeed();
+              const old=window.NBASportsReference.price(r,p,q.price-9,NaN,f.games,true,f.rows);
+              const stale=window.NBASportsReference.price(r,p,null,NaN,f.games,false,f.rows);
+              const manual=window.NBASportsReference.price(r,p,{value:q.price+5,reference:r.source_sha256},NaN,f.games,true,f.rows);
+              return old.value===q.price && stale.value===q.price && stale.kind==='last_known' && manual.value===q.price+5 && manual.kind==='manual' &&
+                window.NBASportsReference.scenarioPrice(true,stale,null)===q.price;}""",pid)
             check_page("Sports.ru import desktop");shot("18_sports_reference_desktop.png")
             page.set_viewport_size({"width":320,"height":700})
             check_page("Sports.ru import 320px");shot("19_sports_reference_320.png")

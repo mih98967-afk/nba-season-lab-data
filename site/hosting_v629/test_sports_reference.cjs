@@ -5,11 +5,11 @@ const original={n1:'BOS',n2:'BOS',n3:'ATL'},g0={utc:'2026-12-29T03:00:00Z',home:
 const raw={schema_version:3,kind:'sportsru_reference',season:'2026/27',source_sha256:'a'.repeat(64),nba_reference_blob:'b'.repeat(40),observed_label:'date only',last_final_utc:g1.utc,final_games:{g0,g1},players:{n1:{name:'Example',pos:'PG',base_team:'BOS',sports_team:'BOS',start_price:1000,price:1100,pts:100,status:'dated_quote'},n2:{name:'Other',pos:'PG',base_team:'BOS',sports_team:'BOS',start_price:1000,price:0,pts:0,status:'zero_quote'}},events:{n1:{g0:{utc:g0.utc,team:'BOS',fp:0},g1:{utc:g1.utc,team:'BOS',fp:-4}}}};
 const ref=api.validate(raw,[p,q,w],original);assert.equal(ref.quoteCount,1);assert.equal(ref.eventCount,2);
 const cost=(player,manual,games=finals,ready=true)=>api.price(ref,player,manual,900,games,ready);
-assert.equal(cost(p).value,1100);assert.equal(cost(p,1100).value,1100);assert.ok(Number.isNaN(cost(p,1200).value));assert.match(cost(p,1200).source,/≠/);
+assert.equal(cost(p).value,1100);assert.equal(cost(p,1100).value,1100);assert.equal(cost(p,1200).value,1100);assert.equal(cost(p,{value:1200,reference:ref.source_sha256}).value,1200);assert.equal(cost(p,{value:1200,reference:'other'}).value,1100);
 assert.ok(Number.isNaN(cost(q,1000).value));assert.ok(Number.isNaN(cost({...p,team:'ATL'},1100).value));
-assert.ok(Number.isNaN(cost(p,null,[...finals,{id:'late',status:'final',utc:'2026-12-28T03:00:00Z',home:'BOS',away:'ATL'}]).value),'late publication with older tip must invalidate');
-assert.ok(Number.isNaN(cost(p,null,[{...finals[0],utc:'2026-12-29T04:00:00Z'},finals[1]]).value),'corrected exact time invalidates');
-assert.ok(Number.isNaN(cost(p,null,[finals[0]]).value),'feed lag invalidates');assert.ok(Number.isNaN(cost(p,null,finals,false).value));
+assert.equal(cost(p,null,[...finals,{id:'late',status:'final',utc:'2026-12-28T03:00:00Z',home:'BOS',away:'ATL'}]).kind,'last_known');
+assert.equal(cost(p,null,[{...finals[0],utc:'2026-12-29T04:00:00Z'},finals[1]]).kind,'last_known');
+assert.equal(cost(p,null,[finals[0]]).kind,'last_known');assert.equal(cost(p,null,finals,false).kind,'last_known');
 assert.ok(Number.isNaN(cost(w).value));assert.equal(api.fp(ref,p,finals[0]),0);assert.equal(api.fp(ref,p,finals[1]),-4);
 assert.equal(api.fp(ref,p,{...finals[1],utc:'2026-12-30T03:30:00Z'}),null);
 assert.equal(api.fp(ref,p,{...finals[1],home:'BOS',away:'ATL'}),null);assert.equal(api.fp(ref,p,{id:'unknown',status:'final'}),null);
@@ -55,9 +55,23 @@ assert.equal(api.fp(promoted,addon,finals[1]),-4);
 assert.equal(api.fpAudit(promoted,addon,finals[1]).archive_fp,-3);
 assert.equal(api.validate(JSON.parse(JSON.stringify(promoted)),expanded,teams2).quoteCount,2);
 assert.ok(Number.isNaN(api.price(null,addon,1200,1000,finals,true).value));
-assert.ok(Number.isNaN(api.price(promoted,addon,1201,NaN,finals,true).value));
-assert.ok(Number.isNaN(api.price(promoted,addon,null,NaN,[...finals,{id:'g2',utc:'2026-12-31T03:00:00Z',home:'BOS',away:'ATL',status:'final'}],true).value));
+assert.equal(api.price(promoted,addon,1201,NaN,finals,true).value,1200);
+assert.equal(api.price(promoted,addon,null,NaN,[...finals,{id:'g2',utc:'2026-12-31T03:00:00Z',home:'BOS',away:'ATL',status:'final'}],true).kind,'last_known');
 for(const f of [x=>x.market_candidates[123].price=0,x=>x.market_candidates[123].pts=0,x=>x.market_candidates[123].name='Wrong',x=>x.market_candidates[123].pos='C',x=>x.market_candidates[123].catalog_id='n3']){
  const bad=structuredClone(unlinked);f(bad);assert.throws(()=>api.validate(bad,expanded,teams2));
 }
 console.log('PASS exact v4 migration, numeric 0/negative FP, no-price/no-fallback, malformed and stale quote gates');
+
+const newer={id:'g2',utc:'2026-12-31T03:00:00Z',home:'BOS',away:'ATL',status:'final'},match={id:'n1',game_id:'g2',utc:newer.utc,team:'BOS',played:true,minutes:12,fp:-5};
+const provisional=(rows)=>api.price(ref,p,null,NaN,[...finals,newer],true,rows);
+assert.equal(provisional([match]).value,1095);
+assert.equal(provisional([match]).kind,'estimated');
+assert.equal(provisional([{...match,fp:0}]).value,1100);
+for(const rows of [[],[match,match],[{...match,played:false}],[{...match,utc:g0.utc}],[{...match,team:'ATL'}],[{...match,fp:null}]]){
+ const v=provisional(rows);assert.equal(v.value,1100);assert.equal(v.kind,'last_known');
+}
+assert.equal(api.scenarioPrice(true,provisional([match]),1095),1095);
+assert.equal(api.planningPriceCheck(true,['n1'],[],()=>provisional([match])).estimated,true);
+assert.equal(api.planningPriceCheck(true,['n1'],[],()=>provisional([])).ready,true);
+assert.equal(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:1100,buy:1100}],()=>provisional([match])).ready,false);
+console.log('PASS provisional prices: exact new FP including negative/zero, unknown/duplicate/changed row fallback, legacy overrides ignored, explicit current manual, draft mismatch guard');

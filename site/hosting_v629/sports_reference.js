@@ -115,30 +115,54 @@ function validate(raw,catalog,originalTeams){
  }
  return Object.freeze({schema_version:raw.schema_version,kind:raw.kind,season:raw.season,source_sha256:raw.source_sha256,observed_label:raw.observed_label,nba_reference_blob:raw.nba_reference_blob,last_final_utc:raw.last_final_utc,final_games:Object.freeze(finalGames),players:Object.freeze(players),events:Object.freeze(events),quoteCount,eventCount,...(evidence?{archive_evidence:evidence,market_candidates:Object.freeze(candidates),score_review:Object.freeze(scoreReview),candidateCount:Object.keys(candidates).length,candidateEventCount,reviewCount}:{}),...(projection?{candidate_forecasts:projection}:{})});
 }
-function price(ref,p,manual,estimated,finals,feedReady=false){
- const fallback={value:estimated,source:'NBA · оценка',confirmed:false};
- const hasManual=manual!==null&&manual!==undefined&&manual!==''&&Number.isFinite(Number(manual));
- if(!ref&&p?.catalog_extension)return {value:NaN,source:'Нет цены Sports.ru',confirmed:false};
- if(!ref)return hasManual?{value:Number(manual),source:'Ручная цена',confirmed:false}:fallback;
- const q=ref.players[p?.id],blocked=(source)=>({value:NaN,source,confirmed:false,manual:hasManual?Number(manual):null,reference:q?.price??null});
+// A snapshot is evidence of a dated quote, not live Sports.ru confirmation.
+// Keep a usable provisional value unless identity/availability is actually unresolved.
+function price(ref,p,manual,estimated,finals,feedReady=false,rows=[]){
+ const validPrice=x=>integer(x,1,20000);
+ const manualValue=obj(manual)?manual.value:manual;
+ const hasManual=manualValue!==null&&manualValue!==undefined&&manualValue!==''&&validPrice(Number(manualValue));
+ const result=(value,source,kind,extra={})=>({value,source,kind,confirmed:false,...extra});
+ if(!p)return result(NaN,'Игрок не найден','blocked');
+ if(!ref){
+  if(p.catalog_extension)return result(NaN,'Нет цены Sports.ru','blocked');
+  return hasManual?result(Number(manualValue),'Ручная цена · сверить','manual'):result(validPrice(estimated)?estimated:NaN,'NBA · оценка','estimated');
+ }
+ const q=ref.players[p.id],blocked=(source)=>result(NaN,source,'blocked',{reference:q?.price??null});
  if(!q)return blocked('Нет цены Sports.ru');
  if(q.status==='zero_quote')return blocked('Нулевая цена · нужна сверка');
  if(q.status!=='dated_quote'||q.sports_team!==p.team)return blocked('Клуб не подтверждён');
- if(!feedReady)return blocked('NBA-фид не подтверждён');
- if(hasManual&&Number(manual)!==q.price)return blocked('Ручная цена ≠ срез');
+ const extra={reference:q.price,observed_label:ref.observed_label};
+ const last=reason=>result(q.price,'Sports.ru · последняя цена','last_known',{...extra,reason});
+ // Legacy manual numbers have no observation timestamp. Do not call them current.
+ if(hasManual&&obj(manual)&&manual.reference===ref.source_sha256&&Number(manualValue)!==q.price)return result(Number(manualValue),'Ручная цена · сверить','manual',{...extra,reason:'Ручная цена отличается от среза'});
+ if(!feedReady)return last('NBA-фид не подтверждён');
  const current=new Map((finals||[]).filter(g=>g.status==='final').map(g=>[g.id,g]));
  const same=(a,b)=>a&&b&&a.utc===b.utc&&a.home===b.home&&a.away===b.away;
  const relevant=g=>g.home===p.team||g.away===p.team;
- for(const [id,g] of current)if(relevant(g)&&!same(g,ref.final_games[id]))return blocked('Новый / уточнённый матч');
- for(const [id,g] of Object.entries(ref.final_games))if(relevant(g)&&!same(g,current.get(id)))return blocked('NBA-фид отстаёт от среза');
- return {value:q.price,source:'Sports.ru · срез',confirmed:false,reference:q.price};
+ for(const [id,g] of Object.entries(ref.final_games))if(relevant(g)&&!same(g,current.get(id)))return last('NBA-фид отстаёт или матч уточнён');
+ const newer=[];
+ for(const [id,g] of current)if(relevant(g)&&!same(g,ref.final_games[id])){
+  if(ref.final_games[id]||!iso(g.utc)||g.utc<=ref.last_final_utc)return last('Новый или уточнённый старый матч');
+  newer.push(g);
+ }
+ if(!newer.length)return result(q.price,'Sports.ru · срез','dated',extra);
+ let delta=0;
+ for(const g of newer){
+  const match=(rows||[]).filter(r=>r.id===p.id&&r.game_id===g.id);
+  // No missing rows as zero; a played row must match the exact game and team.
+  if(match.length!==1||match[0].team!==p.team||match[0].utc!==g.utc||match[0].played!==true||
+     !(match[0].minutes>0)||!integer(match[0].fp,-200,250))return last('Не все новые FP подтверждены');
+  delta+=match[0].fp;
+ }
+ const value=q.price+delta;
+ return validPrice(value)?result(value,'Sports.ru + NBA · расчётная','estimated',{...extra,delta,reason:'Новые NBA FP; цена площадки не проверена'}):last('Расчёт за пределами допустимой цены');
 }
-// Automatic planning may not bypass the imported quote via a form price.
-// Without an import, the legacy scenario remains explicitly an estimate.
+// Scenario inputs cannot silently override accepted quotes; change the manual
+// value explicitly in the player card instead. All non-blocked modes are provisional.
 function scenarioPrice(hasReference,quote,entered){
  const actual=quote?.value;
  if(!hasReference)return entered==null?actual:entered;
- if(!Number.isFinite(actual)||actual<=0||quote.source!=='Sports.ru · срез')return NaN;
+ if(!integer(actual,1,20000)||!['dated','estimated','manual','last_known'].includes(quote.kind))return NaN;
  return entered==null||entered===actual?actual:NaN;
 }
 function planningPriceCheck(hasReference,roster,draft,quoteOf){
@@ -146,7 +170,8 @@ function planningPriceCheck(hasReference,roster,draft,quoteOf){
  const valid=(id,entered)=>Number.isFinite(scenarioPrice(true,quoteOf(id),entered));
  const rosterBlocked=roster.filter(id=>!valid(id,null));
  const draftBlocked=draft.map((m,i)=>valid(m.out,m.sell)&&valid(m.in_,m.buy)&&Number.isFinite(m.sell)&&Number.isFinite(m.buy)?null:i).filter(i=>i!==null);
- return {ready:!rosterBlocked.length&&!draftBlocked.length,estimated:false,rosterBlocked,draftBlocked};
+ const involved=[...new Set([...roster,...draft.flatMap(m=>[m.out,m.in_])])];
+ return {ready:!rosterBlocked.length&&!draftBlocked.length,estimated:involved.some(id=>quoteOf(id)?.kind!=='dated'),rosterBlocked,draftBlocked};
 }
 function fp(ref,p,g){
  const e=ref?.events?.[p?.id]?.[g?.id],original=ref?.final_games?.[g?.id];if(!e||!original||g.status!=='final'||e.utc!==g.utc||original.home!==g.home||original.away!==g.away||(e.team!==g.home&&e.team!==g.away))return null;
