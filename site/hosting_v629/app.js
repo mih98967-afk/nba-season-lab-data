@@ -123,6 +123,14 @@
 
 (()=>{'use strict';
 const BASE=JSON.parse(document.getElementById('bootstrap-data').textContent);
+// Identity-only additions paired with the fresh export's exact manifest.
+const CATALOG_EXTENSION={"observed_at_utc":"2027-01-01T16:45:49.450702Z","players":[{"english":"Ryan Dunn","espn_person_id":"4888725","id":"nba_1642346","name":"Райан Данн","nba_id":"1642346","pos":"SF","team":"PHX"},{"english":"Trevon Brazile","espn_person_id":"4698719","id":"nba_1642350","name":"Брэзил","nba_id":"1642350","pos":"PF","team":"DEN"},{"english":"Meleek Thomas","espn_person_id":"5041951","id":"nba_1643509","name":"Мелик Томас","nba_id":"1643509","pos":"SG","team":"CLE"},{"english":"Jalen Slawson","espn_person_id":"4398207","id":"nba_1641771","name":"Слоусон","nba_id":"1641771","pos":"SF","team":"IND"},{"english":"Mo Bamba","espn_person_id":"4277919","id":"nba_1628964","name":"Бамба","nba_id":"1628964","pos":"C","team":"UTA"},{"english":"Ryan Conwell","espn_person_id":"5107157","id":"nba_1643553","name":"Конуэлл","nba_id":"1643553","pos":"SG","team":"MIA"},{"english":"Baba Miller","espn_person_id":"5075626","id":"nba_1642394","name":"Миллер","nba_id":"1642394","pos":"PF","team":"LAC"},{"english":"Grant Nelson","espn_person_id":"4702670","id":"nba_1641761","name":"Грант Нельсон","nba_id":"1641761","pos":"C","team":"BKN"},{"english":"Leaky Black","espn_person_id":"4395650","id":"nba_1641778","name":"Лики Блэк","nba_id":"1641778","pos":"SF","team":"SAC"},{"english":"James Wiseman","espn_person_id":"4432808","id":"nba_1630164","name":"Уайзмен","nba_id":"1630164","pos":"C","team":"NYK"},{"english":"Ja'Kobi Gillespie","espn_person_id":"5107968","id":"nba_1643551","name":"Джакоби Гиллеспи","nba_id":"1643551","pos":"PG","team":"SAS"},{"english":"Graham Ike","espn_person_id":"4703396","id":"nba_1643633","name":"Ике","nba_id":"1643633","pos":"PF","team":"GSW"},{"english":"Josh Dix","espn_person_id":"5105800","id":"nba_1643717","name":"Дикс","nba_id":"1643717","pos":"SG","team":"OKC"},{"english":"Bruce Thornton","espn_person_id":"5105837","id":"nba_1643570","name":"Торнтон","nba_id":"1643570","pos":"PG","team":"HOU"},{"english":"Tyler Bilodeau","espn_person_id":"5105626","id":"nba_1643548","name":"Билодо","nba_id":"1643548","pos":"PF","team":"BKN"},{"english":"Elijah Harkless","espn_person_id":"4397449","id":"nba_1641989","name":"Харклесс","nba_id":"1641989","pos":"SG","team":"DET"},{"english":"Jaylin Sellers","espn_person_id":"4898010","id":"nba_1643637","name":"Селлерс","nba_id":"1643637","pos":"SG","team":"CHI"},{"english":"Isaiah Evans","espn_person_id":"5061585","id":"nba_1642912","name":"Эванс","nba_id":"1642912","pos":"SF","team":"MIN"},{"english":"Malachi Smith","espn_person_id":"4397784","id":"nba_1641869","name":"Смит","nba_id":"1641869","pos":"SG","team":"TOR"},{"english":"Jaden Bradley","espn_person_id":"4432737","id":"nba_1643558","name":"Джейден Брэдли","nba_id":"1643558","pos":"PG","team":"TOR"},{"english":"Tobe Awaka","espn_person_id":"5105555","id":"nba_1643591","name":"Авака","nba_id":"1643591","pos":"PF","team":"CHI"},{"english":"Isaac Jones","espn_person_id":"5107818","id":"nba_1642403","name":"Айзек Джонс","nba_id":"1642403","pos":"PF","team":"DET"},{"english":"Nick Martinelli","espn_person_id":"5105832","id":"nba_1643568","name":"Мартинелли","nba_id":"1643568","pos":"SF","team":"LAC"},{"english":"Cam Whitmore","espn_person_id":"5105592","id":"nba_1641715","name":"Уитмор","nba_id":"1641715","pos":"SF","team":"DEN"},{"english":"John Tonje","espn_person_id":"4593043","id":"nba_1642910","name":"Тонджей","nba_id":"1642910","pos":"SG","team":"POR"},{"english":"Duop Reath","espn_person_id":"4066268","id":"nba_1641871","name":"Рит","nba_id":"1641871","pos":"C","team":"PHX"},{"english":"Emanuel Sharp","espn_person_id":"5106058","id":"nba_1643567","name":"Шарп","nba_id":"1643567","pos":"SG","team":"SAC"},{"english":"Jaron Pierre Jr.","espn_person_id":"4703115","id":"nba_1643555","name":"Пьер","nba_id":"1643555","pos":"SG","team":"NOP"},{"english":"Julian Reese","espn_person_id":"4683742","id":"nba_1642882","name":"Риз","nba_id":"1642882","pos":"PF","team":"NOP"},{"english":"Cormac Ryan","espn_person_id":"4397114","id":"nba_1642504","name":"Райан","nba_id":"1642504","pos":"SG","team":"MIL"},{"english":"Felix Okpara","espn_person_id":"5105841","id":"nba_1643590","name":"Окпара","nba_id":"1643590","pos":"C","team":"WAS"},{"english":"AJ Johnson","espn_person_id":"5170947","id":"nba_1642358","name":"Джонсон","nba_id":"1642358","pos":"PG","team":"NOP"}],"schema":"nba_catalog_extension_v1"};
+const CATALOG_EXTENSION_SHA='1e4f625a82975cdef9e12a4cd85c7941c051c8b6ed15776471493a08f7c2d144';
+for(const p of CATALOG_EXTENSION.players){
+ if(BASE.players.some(x=>x.id===p.id||x.english&&x.english.toLocaleLowerCase('en-US')===p.english.toLocaleLowerCase('en-US')))throw Error('Catalog extension collision');
+ const club=BASE.teams.find(t=>t.team===p.team);if(!club)throw Error('Catalog extension team');
+ BASE.players.push({...p,team_ru:club.name_ru,start_price:null,pop:null,expert_pop:null,mean_if_play:null,core:null,minutes_projection:null,risk:3,news:'',news_date:null,reviewed:true,forecast:true,availability_p0:null,availability_p1:null,noise:[],games:[],history:[],legacy_seed_use_allowed:false,catalog_extension:true});
+}
 const SEED=JSON.parse(document.getElementById('bootstrap-live').textContent);
 const P=Object.fromEntries(BASE.players.map(p=>[p.id,p]));
 // Exact season/worksheet/team/FP fingerprints identify unrelated namesakes.
@@ -173,7 +181,12 @@ let HISTORY_INDEX=null,HISTORY_STATUS='Загружается индекс…',H
 let MODEL_V2=null,HISTORY_LOADED_SHARDS=new Set(),HISTORY_FETCHING_SHARDS=new Set(),HISTORY_SHARD_ERRORS=new Map();
 let MODEL_FORECASTS=null,FORECAST_STORE=null,DIFFICULTY_FEED=null,DIFFICULTY_STORE=null;
 const researchRequested=()=>S.modelMode==='research'||((S.modelMode||'current')==='current'&&MODEL_FORECASTS?.model_policy?.site_default===true);
-const researchForGame=(p,g)=>researchRequested()?window.NBAForecastRuntime?.usable(FORECAST_STORE,p,g,now(),true)||null:null;
+const researchForGame=(p,g)=>{
+ if(!researchRequested())return null;
+ const row=window.NBAForecastRuntime?.usable(FORECAST_STORE,p,g,now(),true)||null;
+ if(p?.catalog_extension&&(!row||MODEL_FORECASTS?.input_manifest?.catalog_extension!==CATALOG_EXTENSION_SHA||MODEL_FORECASTS?.source_quality?.fresh!==true||Date.parse(MODEL_FORECASTS.issued_at_utc)<Date.parse(CATALOG_EXTENSION.observed_at_utc)||row.nba_id!==p.nba_id||row.game_id!==g.id||row.team!==p.team))return null;
+ return row;
+};
 
 let UI={search:'',position:'all',club:'all',sort:'week',compare:[],window:7,calendarStart:'',calendarEnd:'',calendarDays:14,calendarOwn:false,calendarMode:'tours',calendarTour:0,calendarTourCount:3,calendarTourSort:'games',playerId:null,histSeason:'all',histOpponent:'all',histLimit:25,plannerOut:null,plannerIn:null,plannerWhen:null,plannerSell:null,plannerBuy:null,quickPreview:null,chainDays:21,chainPenalty:4,chainResult:null,multiDays:7,multiPenalty:4,multiMoves:3,multiFocus:'all',multiResult:null,budgetPosition:'all',budgetTarget:null,budgetOut:'auto',budgetBuy:null,budgetDays:14,budgetPenalty:4,budgetMoves:3,budgetResult:null,retroOpen:false,retroRows:[],retroPreview:null,plannerTask:'advice',plannerTaskListOpen:false,plannerAdvanced:false,plannerSequenceTool:'none',plannerManualOpen:false,plannerDetail:false,multiOptions:false,multiCalculatedAt:null,todayResult:null,todayCalculatedAt:null,todayAutoAttempt:null,todayAutoError:null,teamView:'court',marketView:'candidates',marketAdvanced:false,marketPeriod:'preset',marketDays:10,marketFrom:'',marketTo:'',marketWeekFilters:['any','any','any'],marketLimit:50,marketFocusPlayer:null,calendarQuick:'team',calendarTeamDays:7,difficultyShowAll:false,calendarFocusPlayer:null,statusScope:'mine',sportsOpen:false,sportsResult:null,sportsInputs:{fp:'',cash:'',remaining:''},creditDecisionAt:null,creditPanelOpen:false,journalPanelOpen:false,creditDirty:false,creditPage:0};
 let rosterSetup=blankRosterSetup();
@@ -195,7 +208,7 @@ function hardCheck(ids,prices=null,cash=null){
  const errors=[],cnt=Object.fromEntries(POS.map(k=>[k,0])),teams={};let sum=0;
  if(!Array.isArray(ids)||ids.length!==10)errors.push('В составе должно быть ровно десять игроков');
  if(new Set(ids).size!==ids.length)errors.push('Игрок не может занимать два слота');
- for(const id of ids||[]){const p=P[id];if(!p){errors.push('Неизвестный игрок');continue;}cnt[p.pos]++;teams[p.team]=(teams[p.team]||0)+1;sum+=(prices&&prices[id]!=null?Number(prices[id]):p.start_price);}
+ for(const id of ids||[]){const p=P[id];if(!p){errors.push('Неизвестный игрок');continue;}cnt[p.pos]++;teams[p.team]=(teams[p.team]||0)+1;const price=prices&&prices[id]!=null?Number(prices[id]):p.start_price;sum+=Number.isFinite(price)?price:NaN;}
  for(const [k,v] of Object.entries(cnt))if(v!==2)errors.push(`${k}: необходимо два игрока, сейчас ${v}`);
  for(const [k,v] of Object.entries(teams))if(v>2)errors.push(`${k}: максимум два баскетболиста`);
  if(cash!=null&&cash<-0.001)errors.push('Недостаточно свободных средств');
@@ -207,20 +220,28 @@ function moscowEpoch(value){if(!value)return NaN;const v=String(value).slice(0,1
 function moscowInput(epoch){const d=new Date(epoch+3*3600000);return d.toISOString().slice(0,16);}
 let SPORTS_REFERENCE=null;
 try{const api=window.NBASportsReference,raw=api&&localStorage.getItem(api.KEY);if(raw){const ref=api.validate(JSON.parse(raw),BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)<=now()&&(!ref.archive_evidence||Date.parse(ref.archive_evidence.captured_at_utc)<=now()))SPORTS_REFERENCE=ref;}}catch{}
-function estimatedNBAprice(id){const p=P[id];if(!p)return 0;const total=(LIVE.rows||[]).filter(r=>r.id===id).reduce((s,r)=>s+(Number(r.fp)||0),0);return Math.max(0,p.start_price+total);}
+function estimatedNBAprice(id){const p=P[id];if(!p||p.catalog_extension||!Number.isFinite(p.start_price))return NaN;const total=(LIVE.rows||[]).filter(r=>r.id===id).reduce((s,r)=>s+(Number(r.fp)||0),0);return Math.max(0,p.start_price+total);}
 function sportsPriceInfo(id){const override=S.prices[id],api=window.NBASportsReference,p=P[id];
+ if(p?.catalog_extension&&(!api||!SPORTS_REFERENCE))return {value:NaN,source:'Нет цены Sports.ru',confirmed:false};
  if(!api||!SPORTS_REFERENCE)return {value:override!=null&&Number.isFinite(Number(override))?Number(override):estimatedNBAprice(id),source:override!=null&&Number.isFinite(Number(override))?'Ручная цена':'NBA · оценка'};
  const age=now()-Date.parse(LIVE.updated_at_utc||'');const ready=publicFeedValidated&&LIVE.mode==='live_sync'&&Number.isFinite(age)&&age>=0&&age<=24*3600000&&Date.parse(SPORTS_REFERENCE.last_final_utc)<=now();
  return api.price(SPORTS_REFERENCE,p,override,NaN,LIVE.games,ready);}
 function prices(id){return sportsPriceInfo(id).value;}
-function scenarioPrice(id,entered=null){return window.NBASportsReference?.scenarioPrice(!!SPORTS_REFERENCE,sportsPriceInfo(id),entered)??prices(id);}
-function planningPriceCheck(){return window.NBASportsReference?.planningPriceCheck(!!SPORTS_REFERENCE,S.roster,S.draft,sportsPriceInfo)||{ready:!SPORTS_REFERENCE,estimated:!SPORTS_REFERENCE,rosterBlocked:[],draftBlocked:[]};}
+function scenarioPrice(id,entered=null){if(P[id]?.catalog_extension&&!SPORTS_REFERENCE)return NaN;return window.NBASportsReference?.scenarioPrice(!!SPORTS_REFERENCE,sportsPriceInfo(id),entered)??prices(id);}
+function planningPriceCheck(){
+ if(!SPORTS_REFERENCE){
+  const rosterBlocked=S.roster.filter(id=>P[id]?.catalog_extension);
+  const draftBlocked=S.draft.map((m,i)=>P[m.out]?.catalog_extension||P[m.in_]?.catalog_extension?i:null).filter(x=>x!==null);
+  if(rosterBlocked.length||draftBlocked.length)return {ready:false,estimated:false,rosterBlocked,draftBlocked};
+ }
+ return window.NBASportsReference?.planningPriceCheck(!!SPORTS_REFERENCE,S.roster,S.draft,sportsPriceInfo)||{ready:!SPORTS_REFERENCE,estimated:!SPORTS_REFERENCE,rosterBlocked:[],draftBlocked:[]};
+}
 function plannerPriceStatus(){const check=planningPriceCheck();
  if(check.estimated)return '<div class="info warning" role="status"><b>Цены расчётные.</b> Для планирования по ценам площадки импортируй свежий срез Sports.ru. <button class="ghost" data-tabto="data">Данные и цены</button></div>';
  if(!check.ready)return '<div class="info warning" role="status"><b>Автоподбор по ценам среза заблокирован.</b> '+esc(check.rosterBlocked.map(id=>(P[id]?.name||id)+': '+sportsPriceInfo(id).source).join(' · '))+(check.draftBlocked.length?' · Черновик: цена не совпадает в шагах '+check.draftBlocked.map(i=>i+1).join(', '):'')+' <button class="ghost" data-tabto="data">Сверить цены</button></div>';
  return '<div class="info" role="status"><b>Цены Sports.ru · датированный срез.</b> '+esc(SPORTS_REFERENCE.observed_label)+' · будущие цены и право на замену нужно проверить на площадке.</div>';
 }
-function sportsPriceLabel(id){return SPORTS_REFERENCE?sportsPriceInfo(id).source:'цена*';}
+function sportsPriceLabel(id){return SPORTS_REFERENCE||P[id]?.catalog_extension?sportsPriceInfo(id).source:'цена*';}
 function sportsReferenceInvalidate(){UI.todayResult=null;UI.todayCalculatedAt=null;UI.todayAutoAttempt=null;UI.chainResult=null;UI.multiResult=null;UI.multiCalculatedAt=null;UI.budgetResult=null;UI.quickPreview=null;cache=null;}
 function importSportsReference(raw){const api=window.NBASportsReference;if(!api)throw Error('Модуль Sports.ru не загрузился');const ref=api.validate(raw,BASE.players,ORIGINAL_TEAMS);if(Date.parse(ref.last_final_utc)>now()||(ref.archive_evidence&&Date.parse(ref.archive_evidence.captured_at_utc)>now()))throw Error('Срез из будущего');
  localStorage.setItem(api.KEY,JSON.stringify(ref));SPORTS_REFERENCE=ref;sportsReferenceInvalidate();view();return ref.quoteCount;}
@@ -488,7 +509,7 @@ function verifiedOfficialForGame(p,g){
   // Catalog-only historical joins are insufficient for a corrected namesake.
   // The model feed carries the exact reviewed NBA player/game identity.
   const old=!WRONG_HISTORY_SEASONS[p.id]&&OFFICIAL_FEED&&window.NBAOfficialStatus?.forGame?window.NBAOfficialStatus.forGame(OFFICIAL_FEED,p,g,P,now()):null;
-  const current=window.NBAForecastRuntime?.officialStatus(FORECAST_STORE,p,g,now())||null;
+  const current=!p.catalog_extension||researchForGame(p,g)?window.NBAForecastRuntime?.officialStatus(FORECAST_STORE,p,g,now())||null:null;
   const latest=[old,current].filter(Boolean).sort((a,b)=>b.reportEpoch-a.reportEpoch||b.firstSeenEpoch-a.firstSeenEpoch)[0]||null;
   officialGameCache.set(key,latest);
  }
@@ -499,6 +520,7 @@ function probability(p,g){
  // A recent, exactly matched NBA OUT is a game-specific fact, never a season-long OUT.
  if(verifiedOfficialForGame(p,g)?.status==='out')return 0;
  let pp=researchForGame(p,g)?.p_play;
+ if(p.catalog_extension&&!Number.isFinite(pp))return NaN;
  if(!Number.isFinite(pp))pp=oldGameProjection(p,g)?.p_play;
  if(!Number.isFinite(pp))pp=Number.isFinite(p.availability_p1)?clamp(p.availability_p1,0.5,.98):.86;
  const status=S.medical[p.id]||'default';
@@ -556,6 +578,7 @@ function displayRisk(p){if((S.medical[p.id]||'')==='out')return '<span class="pi
  if(p.risk>=2)return '<span class="pill warn">Повышенный риск</span>';
  return '<span class="pill good">Базовый сценарий</span>';}
 function summaryRange(ids,start=now(),days=7,n=1400){
+ if(ids.some(id=>P[id]?.catalog_extension))return null;
  const groups=[];for(const id of ids){const p=P[id];if(!p||!p.forecast)continue;const games=futureGames(id,start,days),a=playerActual(id);const ref=p.noise?.length?p.noise:(p.history||[]).flatMap(x=>x.log_valid?x.log:[]).filter(Number.isFinite).map(x=>x-p.mean_if_play);const noise=(ref||[]).filter(Number.isFinite);
   groups.push({p,games,q:games.map(g=>probability(p,g)),mu:games.map(g=>learnedMean(p,g)),noise,sd:Math.max(5,(p.mean_if_play||15)*.45)});}
  let seed=123456789;function rand(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;}
@@ -641,7 +664,8 @@ function modelBar(){
 
 function playerModelPanel(p,games){
  const api=window.NBAForecastRuntime;if(!api||!FORECAST_STORE?.ok||!games.length)return '';
- const tick=now(),entries=games.map(g=>({game:g,active:!!researchForGame(p,g),probability:probability(p,g),mean:learnedMean(p,g),officialStatus:verifiedOfficialForGame(p,g)}));
+ if(p.catalog_extension&&!games.some(g=>researchForGame(p,g)))return '<section class="player-model-panel"><h3>Матчевые прогнозы</h3><p>Нет подтверждённых прогнозов</p></section>';
+ const tick=now(),entries=(p.catalog_extension?games.filter(g=>researchForGame(p,g)):games).map(g=>({game:g,active:!!researchForGame(p,g),probability:probability(p,g),mean:learnedMean(p,g),officialStatus:verifiedOfficialForGame(p,g)}));
  const cards=entries.map(({game,...opts})=>api.gameCard(FORECAST_STORE,p,game,{tick,...opts}));
  return `<section class="player-model-panel"><h3>Матчевые прогнозы</h3>${cards[0]}${playerDistributionCard(FORECAST_STORE,p,entries,tick)}${cards.length>1?`<details class="model-more-games"><summary>Ещё ${cards.length-1} матчей в ближайшие 14 дней</summary>${cards.slice(1).join('')}</details>`:''}<p class="small">Ожидаемые FP за период складываются по матчам. Границы 50/80/95% по матчам не складываются: диапазон суммы недели ещё не подтверждён.</p></section>`;
 }
@@ -1360,7 +1384,7 @@ function weekEnd(ms){return fantasyWeekStartV629(ms)+7*86400000;} // Sports.ru w
 function canReplaceWith(p){
  if(S.roster.length!==10||S.roster.includes(p.id)||!Number.isFinite(prices(p.id)))return false;
  return S.roster.some(out=>{
-  const old=P[out];if(!old||old.pos!==p.pos||prices(p.id)>S.cash+prices(out))return false;
+  const old=P[out];if(!old||old.pos!==p.pos||!Number.isFinite(prices(out))||prices(p.id)>S.cash+prices(out))return false;
   const alt=S.roster.map(id=>id===out?p.id:id);
   return hardCheck(alt).valid;
  });
@@ -1764,7 +1788,7 @@ function calendarWindowPage(){
 function allowedIds(out,owned=S.roster){
  if(!out||!P[out])return [];
  const available=planResult(S.draft).cash;
- const fits=p=>p.start_price>=0&&prices(p.id)<=available+prices(out)&&owned.filter(id=>id!==out&&P[id]?.team===p.team).length<2;
+ const fits=p=>Number.isFinite(prices(p.id))&&prices(p.id)<=available+prices(out)&&owned.filter(id=>id!==out&&P[id]?.team===p.team).length<2;
  return BASE.players.filter(p=>p.id!==out&&p.pos===P[out].pos&&!owned.includes(p.id)).sort((a,b)=>{
   const fa=fits(a),fb=fits(b);if(fa!==fb)return fa?-1:1;
   const from=Math.max(now(),Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now());
@@ -1834,6 +1858,7 @@ function planWorlds(draft,days,samples=850){
  for(const g of games){const baseline=new Set(owningAt(g,false)),planned=new Set(owningAt(g,true));
   for(const pid of new Set([...baseline,...planned])){
    const p=P[pid],mu=learnedMean(p,g),q=probability(p,g);
+   if(p.catalog_extension)return null;
    if(![mu,q].every(Number.isFinite))return null;
    if(!noiseCache.has(pid)){
     const empirical=(p.noise||[]).filter(Number.isFinite);
@@ -3319,6 +3344,7 @@ function validateRosterSetupV629(form,tick,check,budget,parseDate){
   else openingQuota={epoch:tick,remaining:Number(form.quota)};
  }else{
   epoch=parseDate(form.start);cash=budget-validation.sum;
+  if(!Number.isFinite(validation.sum))errors.push('Стартовая цена неизвестна. Используй перенос текущего состава.');
   if(validation.sum>budget)errors.push('Превышен стартовый бюджет: '+validation.sum+' / '+budget+'. Выбор игроков сохранён.');
   if(!Number.isFinite(epoch)||epoch>tick)errors.push('Дата исходного состава должна быть не позднее текущего момента');
  }
@@ -3340,7 +3366,7 @@ function rememberRosterSetupV629(el){
 }
 function rosterSetupSummaryV629(){
  const ids=rosterSetup.slots.filter(id=>P[id]),current=rosterSetup.mode==='current';
- const value=ids.reduce((n,id)=>n+(current?prices(id):P[id].start_price),0);
+ const value=ids.reduce((n,id)=>{const v=current?prices(id):P[id].start_price;return n+(Number.isFinite(v)?v:NaN);},0);
  const total=Number.isFinite(value)?round(value):'н/д';
  return current?'Выбрано '+ids.length+'/10 · ориентир стоимости '+total+' · без стартового лимита':
   'Выбрано '+ids.length+'/10 · стартовая стоимость '+total+' / '+round(BASE.budget)+(value>BASE.budget?' · превышен бюджет':'');
@@ -3351,7 +3377,7 @@ function updateRosterSetupSummaryV629(){
 }
 function onboarding(){
  const current=rosterSetup.mode==='current';
- const selectFor=(pos,n,i)=>`<label>${pos} · ${n+1}<select data-roster-slot="${pos}" data-roster-index="${i}"><option value="">Выберите игрока</option>${BASE.players.filter(p=>p.pos===pos).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>`<option value="${esc(p.id)}" ${rosterSetup.slots[i]===p.id?'selected':''}>${esc(p.name)} · ${esc(p.team)} · ${current?'≈ ':''}${round(current?prices(p.id):p.start_price)}</option>`).join('')}</select></label>`;
+ const selectFor=(pos,n,i)=>`<label>${pos} · ${n+1}<select data-roster-slot="${pos}" data-roster-index="${i}"><option value="">Выберите игрока</option>${BASE.players.filter(p=>p.pos===pos&&(current||Number.isFinite(p.start_price))).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>`<option value="${esc(p.id)}" ${rosterSetup.slots[i]===p.id?'selected':''}>${esc(p.name)} · ${esc(p.team)} · ${current?'≈ ':''}${Number.isFinite(current?prices(p.id):p.start_price)?round(current?prices(p.id):p.start_price):'н/д'}</option>`).join('')}</select></label>`;
  return header('Начало','Моя команда','Перенеси свою десятку из Sports.ru. Не нужно создавать команду заново.')+
  `<div class="grid columns roster-setup-layout"><section class="card roster-setup"><h2>Добавить состав</h2>
  <div class="formgrid roster-setup-mode"><label for="roster-mode">Что ты хочешь сделать?<select id="roster-mode"><option value="current" ${current?'selected':''}>Перенести мой текущий состав</option><option value="start" ${current?'':'selected'}>Внести стартовый состав сезона</option></select></label></div>
@@ -3553,7 +3579,7 @@ function loadScientificTools(){
  return Promise.all(tasks).then(loadScientificFeeds).catch(()=>{});
 }
 window.NBA.setForecasts=setModelForecasts;window.NBA.setDifficulty=setDifficulty;
-Object.assign(window.PythosNBA,{playerDistributionRows,playerDistributionCard,modelForecasts:()=>MODEL_FORECASTS,matchupDifficulty:()=>DIFFICULTY_FEED,forecastForGame:(id,g)=>window.NBAForecastRuntime?.find(FORECAST_STORE,P[id],g)||null,setModelForecasts,setDifficulty,refreshScientificFeeds:loadScientificFeeds});
+Object.assign(window.PythosNBA,{playerDistributionRows,playerDistributionCard,modelForecasts:()=>MODEL_FORECASTS,matchupDifficulty:()=>DIFFICULTY_FEED,forecastForGame:(id,g)=>P[id]?.catalog_extension?researchForGame(P[id],g):window.NBAForecastRuntime?.find(FORECAST_STORE,P[id],g)||null,setModelForecasts,setDifficulty,refreshScientificFeeds:loadScientificFeeds});
 view();if(location.protocol==='http:'||location.protocol==='https:'){restorePublicCache();loadFeed();loadAux();loadCalendar();loadOfficialStatus();loadScientificTools();}
 setInterval(()=>{if(location.protocol!=='file:'){loadFeed();loadAux();loadCalendar();loadOfficialStatus();loadScientificTools();}},15*60000);
 

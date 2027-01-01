@@ -40,3 +40,24 @@ assert.deepEqual(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:109
 assert.deepEqual(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:null,buy:1100}],quote).draftBlocked,[0]);
 assert.equal(api.planningPriceCheck(true,['n1'],[{out:'n1',in_:'n1',sell:1100,buy:1100}],quote).ready,true);
 console.log('PASS imported exact scenario quote gate and draft reconciliation; legacy estimate stays separate');
+
+// A prior v4 candidate can be migrated only to its exact newly reviewed identity.
+const addon={id:'nba_123',nba_id:'123',name:'New',english:'New Player',pos:'SG',team:'ATL',catalog_extension:true,start_price:null};
+const teams2={...original,nba_123:'ATL'},legacy=[p,q,w],expanded=[...legacy,addon];
+const unlinked=structuredClone(v4);unlinked.market_candidates[123].catalog_id=null;
+const promoted=api.validate(unlinked,expanded,teams2);
+assert.equal(promoted.quoteCount,2);
+assert.equal(promoted.candidateCount,0);
+assert.equal(promoted.eventCount,4);
+assert.equal(api.price(promoted,addon,null,NaN,finals,true).value,1200);
+assert.equal(api.fp(promoted,addon,finals[0]),0);
+assert.equal(api.fp(promoted,addon,finals[1]),-4);
+assert.equal(api.fpAudit(promoted,addon,finals[1]).archive_fp,-3);
+assert.equal(api.validate(JSON.parse(JSON.stringify(promoted)),expanded,teams2).quoteCount,2);
+assert.ok(Number.isNaN(api.price(null,addon,1200,1000,finals,true).value));
+assert.ok(Number.isNaN(api.price(promoted,addon,1201,NaN,finals,true).value));
+assert.ok(Number.isNaN(api.price(promoted,addon,null,NaN,[...finals,{id:'g2',utc:'2026-12-31T03:00:00Z',home:'BOS',away:'ATL',status:'final'}],true).value));
+for(const f of [x=>x.market_candidates[123].price=0,x=>x.market_candidates[123].pts=0,x=>x.market_candidates[123].name='Wrong',x=>x.market_candidates[123].pos='C',x=>x.market_candidates[123].catalog_id='n3']){
+ const bad=structuredClone(unlinked);f(bad);assert.throws(()=>api.validate(bad,expanded,teams2));
+}
+console.log('PASS exact v4 migration, numeric 0/negative FP, no-price/no-fallback, malformed and stale quote gates');

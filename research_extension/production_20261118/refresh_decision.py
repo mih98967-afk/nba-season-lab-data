@@ -28,6 +28,7 @@ def fingerprint(root,now=None):
            'research_extension/prospective_20261118/injury_fix/export_fresh_status.py','research_extension/recency/features.py',
            'src/official_injury_rows.py','src/official_nba_gameday_status_research.py',
            'research_extension/position_20261118/results/CURRENT_CATALOG_IDENTITY_OVERLAY.json',
+           'research_extension/production_20261118/CATALOG_EXTENSION_V1.json',
            'research_extension/position_20261118/PUBLIC_ASSETS_MANIFEST.json']
     hashes={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in fixed if (root/name).is_file() and name!='data/schedule.json'}
     for pattern in ('research_extension/production_20261118/*.py','research_extension/position_20261118/*.py','research/match_context/*.py'):

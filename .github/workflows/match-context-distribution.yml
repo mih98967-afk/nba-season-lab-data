@@ -187,6 +187,10 @@ jobs:
       - name: Check actual forecast and calendar presentation before publication
         if: steps.cadence.outputs.refresh == 'true'
         run: python scripts/test_hosting_v621_browser.py --site-dir site/hosting_v620 --data-root data --output browser-qa-actual --mode actual
+      - name: Check actual extended v6.29 catalog and prices before public feed publication
+        if: steps.cadence.outputs.refresh == 'true'
+        run: |
+          python scripts/test_hosting_v629_browser.py --site-dir site/hosting_v629 --data-root data --output browser-qa-v629-current --mode actual
       - name: Build and verify complete Hosting ZIP without deploying
         if: steps.cadence.outputs.refresh == 'true'
         run: python scripts/build_hosting_v621.py --data-root data --release-qa "$RUNNER_TEMP/nba-model-run/inference/RELEASE_QA.json" --browser-qa browser-qa-actual/BROWSER_QA.json --output nba-season-lab-v6.21-hosting.zip

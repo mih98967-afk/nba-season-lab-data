@@ -15,6 +15,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'site/hosting_v629'
+EXTENSION = ROOT / 'research_extension/production_20261118/CATALOG_EXTENSION_V1.json'
 MANIFEST = 'SOURCE_MANIFEST_v629.json'
 BUNDLE_MANIFEST = 'BUNDLE_MANIFEST_v629.json'
 GENERATED = {'data/model_forecasts_v1.json', 'data/matchup_difficulty_v1.json',
@@ -23,7 +24,7 @@ REQUIRED = {'index.html', 'app.js', 'styles.css', 'forecast_runtime.js',
             'schedule_difficulty.js', 'forecast_styles.css', 'firebase.json',
             'firebase-config.js', 'data/base.json'}
 BROWSER_ASSETS = {'index.html', 'app.js', 'styles.css', 'forecast_runtime.js',
-                  'schedule_difficulty.js', 'forecast_styles.css'}
+                  'schedule_difficulty.js', 'forecast_styles.css', 'sports_reference.js'}
 
 
 def sha(data: bytes) -> str:
@@ -55,6 +56,9 @@ def source_manifest(write: bool = False) -> dict:
     assert all((SOURCE / name).is_file() for name in scripts), 'Missing linked script'
     assert scripts.index('advice_readiness.js') < scripts.index('today_brief.js') < scripts.index('app.js')
     app = (SOURCE / 'app.js').read_text()
+    ext = EXTENSION.read_bytes()
+    assert 'const CATALOG_EXTENSION='+ext.decode().strip()+';' in app, 'Catalog extension frontend differs from canonical identities'
+    assert "const CATALOG_EXTENSION_SHA='"+sha(ext)+"';" in app, 'Catalog extension frontend hash differs'
     for name in ('forecast_runtime.js', 'schedule_difficulty.js', 'forecast_styles.css'):
         assert name in app and name in paths, f'Missing dynamically loaded asset: {name}'
     config_source = (SOURCE / 'firebase-config.js').read_text()
@@ -87,6 +91,17 @@ def snapshots(data_root: Path, now: dt.datetime | None = None) -> tuple[dict[str
     assert forecast['model_policy']['fit_current_season'] is False
     assert forecast['model_policy']['intraday_injury_model_selected'] is False
     assert forecast['rows'], 'An empty forecast cannot become a release default'
+    extension=json.loads(EXTENSION.read_text())
+    assert forecast['input_manifest'].get('catalog_extension')==sha(EXTENSION.read_bytes()), 'Fresh inference with catalog extension required'
+    assert timestamp(forecast['issued_at_utc']) >= timestamp(extension['observed_at_utc']), 'Publication before identity observation'
+    assert forecast['source_quality'].get('catalog_extension',{}).get('added_players') == len(extension['players']), 'Catalog extension QA absent'
+    added={r['id']:r for r in extension['players']}
+    assert added.keys() <= {r['player_id'] for r in forecast['rows']}, 'A catalog addition is absent from feed'
+    for row in forecast['rows']:
+        if row['player_id'] in added:
+            assert row['model_id']!='legacy_seed_fallback'
+            if row['eligible_for_decision']:
+                assert row['nba_id']==added[row['player_id']]['nba_id'] and row['team']==added[row['player_id']]['team']
     model_manifest = ROOT / 'research_extension/production_20261118/models/MANIFEST.json'
     assert forecast['model_manifest_sha256'] == sha(model_manifest.read_bytes()), 'Forecast weights manifest differs from release source'
     assert timestamp(forecast['source_capture_completed_at_utc']) <= timestamp(forecast['issued_at_utc']) <= now
@@ -183,3 +198,4 @@ def main() -> None:
 
 if __name__ == '__main__':
     main()
+
