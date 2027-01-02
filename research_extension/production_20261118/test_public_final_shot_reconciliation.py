@@ -52,6 +52,14 @@ class TestShotProtocol(unittest.TestCase):
         self.assertEqual(proof['discrepancies'][0]['matched_field_goal_events'],20)
         self.assertEqual(proof['discrepancies'][0]['nba_3pa'],1)
         self.assertEqual(proof['discrepancies'][0]['espn_3pa'],0)
+    def test_linked_block_annotation_may_share_action_number(self):
+        a=self.pbp['playByPlay']['actions']
+        shot=next(x for x in a if x['isFieldGoal']==1 and x['shotResult']=='Missed')
+        idx=a.index(shot)+1; annotation=copy.deepcopy(shot)
+        annotation.update(isFieldGoal=0,actionType='',description='Opponent BLOCK (1 BLK)',shotResult='')
+        a.insert(idx,annotation)
+        for i,x in enumerate(a,1):x['actionId']=i
+        self.normalize(self.pbp)
     def test_clean_does_not_require_pbp(self):
         self.e['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats'][3]='0-1'
         audit={};self.normalize(audit=audit)

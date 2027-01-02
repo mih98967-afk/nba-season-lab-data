@@ -87,7 +87,11 @@ def verify_shot_protocol(game,props,rows,espn,conflicts,g):
                 reject('PBP_BOX_SHOOTING_MISMATCH')
     actions=pb['actions'];period=integer(game['period'])
     if not isinstance(actions,list) or not 100<=len(actions)<=2000:reject('PBP_ACTIONS_INCOMPLETE')
-    if len({integer(x['actionNumber']) for x in actions})!=len(actions) or len({integer(x['actionId']) for x in actions})!=len(actions):
+    # NBA links a block/steal annotation to the same actionNumber as
+    # the primary miss/turnover. actionId remains unique; shooting event
+    # numbers (the independent ESPN join key) must be unique themselves.
+    shot_numbers=[integer(x['actionNumber']) for x in actions if x['isFieldGoal']==1]
+    if len(set(shot_numbers))!=len(shot_numbers) or len({integer(x['actionId']) for x in actions})!=len(actions):
         reject('PBP_DUPLICATE_EVENT')
     if [integer(x['actionId']) for x in actions]!=list(range(1,len(actions)+1)):reject('PBP_EVENT_SEQUENCE_INCOMPLETE')
     edges=[(integer(x['period']),x['subType']) for x in actions if x['actionType']=='period']
