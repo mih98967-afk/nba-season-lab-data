@@ -31,6 +31,7 @@ sys.path.insert(0,str(HELPER))
 from derive_current_supplement import normalize,official_schedule,fixture_match,read_csv,write_csv
 from supplement_reconciliation import reconcile_official_inactive,reconcile_official_box
 from public_final_page import archive_gap_reasons, extract_page, normalize_page, reconcile_page
+from public_final_retry import capture_verified_pair, RETRY_DELAYS_SECONDS
 
 
 def fetch(url,path,limit=80_000_000):
@@ -124,6 +125,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
         raise ValueError('OFFICIAL_SUPPLEMENT_TOO_OLD')
     direct=out/'direct_nba';direct.mkdir()
     sources=[];added=[];newbox=[];newrosters=[]
+    retry_budget=list(RETRY_DELAYS_SECONDS)  # shared across all games, at most two extra pairs per run
     schedule_resolution={'mode':'not_needed'}
     if missing:
         ordered=sorted(missing,key=lambda v:(v[0]['utc'],v[0]['id']))
@@ -141,20 +143,20 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                 raise ValueError('SUPPLEMENT_ESPN_ID_NOT_EXACT')
             page_url='https://www.nba.com/game/'+g['away'].lower()+'-vs-'+g['home'].lower()+'-'+gid+'/box-score'
             espn_url='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+eid
+            attempts=[]
             try:
-                page_path=direct/(gid+'-public.html')
-                sources.append(fetcher(page_url,page_path,8_000_000))
-                espn_path=direct/(gid+'-espn.json')
-                sources.append(fetcher(espn_url,espn_path,5_000_000))
                 independent_audit={}
-                br,ir,sr=normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()),audit=independent_audit)
+                def verify(page_path,espn_path):
+                    independent_audit.clear()
+                    return normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()),audit=independent_audit)
+                br,ir,sr=capture_verified_pair(gid,direct,page_url,espn_url,fetcher,verify,sources,attempts,retry_budget)
                 new_box,new_inactive,box_reconciliation,inactive_reconciliation=reconcile_page(gid,box,rosters,br,ir)
             except Exception as exc:
                 (direct/'SUPPLEMENT_FAILURE.json').write_text(json.dumps({
                     'nba_game_id':gid,'calendar_game_id':g['id'],'page_url':page_url,'espn_url':espn_url,
                     'http_status':getattr(exc,'code',None),'reason':str(exc)[:400],
                     'observed_at_utc':iso(dt.datetime.now(dt.timezone.utc)),
-                    'successful_sources_before_failure':sources,
+                    'successful_sources_before_failure':sources,'pair_attempts':attempts,
                     'no_unverified_substitution':True},indent=2)+'\n')
                 raise
             newbox.extend(new_box);newrosters.extend(new_inactive);sc[scidx[gid]]=sr
@@ -163,7 +165,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                           'box_rows':len(new_box),'official_box_rows':len(br),
                           'explicit_inactive_rows':len(new_inactive),'official_inactive_rows':len(ir),
                           'box_reconciliation':box_reconciliation,'inactive_reconciliation':inactive_reconciliation,
-                          'independent_counting_lines_match':True,'independent_audit':independent_audit})
+                          'independent_counting_lines_match':True,'independent_audit':independent_audit,'pair_attempts':attempts})
     if added:
         write_csv(current/'player_boxscores_2027.csv',boxfields,box+newbox)
         # Preserve archive bytes and source clock when all official inactive
