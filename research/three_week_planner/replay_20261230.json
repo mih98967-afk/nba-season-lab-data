@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "status": "research_only_not_deployed",
+  "source_revision": "734cef59c6cd00561c9faf300ebbf004b0b6dbc1",
+  "source_built_at_utc": "2026-12-30T14:34:12.025631Z",
+  "input_sha256": {
+    "data/base.json": "69071d5b0940d7e5200416d7415de4fa8b2dde63460ca2bf05d6e2f2d281f95f",
+    "data/live.json": "f596c1f7c786e6699b9951fc8bd158bec6eee48125a59bbafda2432105879ad0",
+    "data/schedule.json": "16ccbe9e313c015423693bb16f6dad3922042b24662e03028f0d515853877d82",
+    "data/model_forecasts_v1.json": "09f48719a3da68c80b9bd6d3ebfcf3d7b986b15280a8c9de1dbdc157538decc7",
+    "forecast_runtime.js": "53309fd91df9266d6097b42d6bf7099d07b9407e9c5e50c2c2515b34a9c4735f",
+    "transfer_guard.js": "03b5b13795ec941ffb750aa131c82e9bb1a9fd5249d56400168cc00cf42288a3",
+    "app.js": "18274f7af1c2fa0d5fc4f0fb191d145651d6b151821a25fc765f6cdedc50e6f5",
+    "index.html": "719d309cdb4dae6b312dd497e80700f6c05e5caf02bd1c886ae2db62e58ee754",
+    "score_audit.js": "66afa94514e078a32fbf9850a2537c2ca8e8e1d2b24cfa0d259ee2653cc61363",
+    "today_brief.js": "358e261d1e4e2025e5026052ebdac81e0dd6217284732b7795745484000fb5ad",
+    "advice_readiness.js": "72ec6f4bd36ced4d8f5908057bfc0fd2fc28d34b51cf959543b6d1e321cce1f4",
+    "team_court.js": "c3fbdc8b0942460cb63905a024bc368cf1cf0121a49e97ca8c3b6fd9bbeca773",
+    "schedule_difficulty.js": "e83020e53a932ec6cb622cb45f81f71555a31bf07ff8777b55a3ae13d31519b0",
+    "official_status.js": "78bb7292ecced608181f49b286acf5d31622ce8346bc5d11dbbd379f77755284"
+  },
+  "window": {
+    "start": "2026-12-30T14:34:12.025Z",
+    "end": "2027-01-18T12:00:00.000Z",
+    "weeks": [
+      {
+        "start": "2026-12-30T14:34:12.025Z",
+        "end": "2027-01-04T12:00:00.000Z"
+      },
+      {
+        "start": "2027-01-04T12:00:00.000Z",
+        "end": "2027-01-11T12:00:00.000Z"
+      },
+      {
+        "start": "2027-01-11T12:00:00.000Z",
+        "end": "2027-01-18T12:00:00.000Z"
+      }
+    ]
+  },
+  "strict_decision_eligible_all_games_candidates": 44,
+  "mixed_all_games_candidates": 431,
+  "display_readable_all_games_candidates_including_noneligible": 449,
+  "public_catalog": 484,
+  "relevant_games": 145,
+  "synthetic_scenarios": [
+    {
+      "name": "mixed_mid_global_beam",
+      "scope": "mixed",
+      "percentile": 0.55,
+      "cash": 500,
+      "used": 0,
+      "penalty": 0,
+      "diverse": false,
+      "synthetic_roster": [
+        "n156",
+        "n163",
+        "n166",
+        "n242",
+        "n268",
+        "n184",
+        "n197",
+        "n287",
+        "n213",
+        "n206"
+      ],
+      "estimated_keep_total": 708.1689060715465,
+      "best_expected_total": 954.0923310775779,
+      "gain": 245.92342500603138,
+      "heuristic_net_gain": 245.92342500603138,
+      "moves": 6,
+      "quota_remaining": [
+        0,
+        3,
+        0
+      ],
+      "estimated_final_cash": 59,
+      "forecast_coverage": {
+        "keep": [
+          {
+            "model": 22,
+            "fallback": 0
+          },
+          {
+            "model": 36,
+            "fallback": 0
+          },
+          {
+            "model": 26,
+            "fallback": 9
+          }
+        ],
+        "best": [
+          {
+            "model": 24,
+            "fallback": 1
+          },
+          {
+            "model": 33,
+            "fallback": 4
+          },
+          {
+            "model": 24,
+            "fallback": 14
+          }
+        ]
+      },
+      "guard_warnings": [
+        "Будущая операция: цены и доступность могут измениться",
+        "Рид Шеппард: после начала матча нужна проверка разблокировки Sports.ru",
+        "Колдуэлл-Поуп: после начала матча нужна проверка разблокировки Sports.ru",
+        "Пулакидас: после начала матча нужна проверка разблокировки Sports.ru",
+        "Дорт: после начала матча нужна проверка разблокировки Sports.ru",
+        "Осар Томпсон: после начала матча нужна проверка разблокировки Sports.ru",
+        "К. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "Брэндон Миллер: после начала матча нужна проверка разблокировки Sports.ru",
+        "Сверьте фактические цены и доступность карточек на Sports.ru перед реальным ходом",
+        "Точный момент сброса недельной квоты не подтверждён; используйте реальный счётчик Sports.ru"
+      ],
+      "weekly": [
+        {
+          "start": "2026-12-30T14:34:12.025Z",
+          "end": "2027-01-04T12:00:00.000Z",
+          "keep": 180.56663452304383,
+          "best": 236.17437590412953,
+          "bestGain": 55.6077413810857,
+          "cumBest": 55.6077413810857
+        },
+        {
+          "start": "2027-01-04T12:00:00.000Z",
+          "end": "2027-01-11T12:00:00.000Z",
+          "keep": 261.37323686295304,
+          "best": 351.8401883776631,
+          "bestGain": 90.46695151471005,
+          "cumBest": 146.07469289579575
+        },
+        {
+          "start": "2027-01-11T12:00:00.000Z",
+          "end": "2027-01-18T12:00:00.000Z",
+          "keep": 266.22903468554966,
+          "best": 366.0777667957853,
+          "bestGain": 99.84873211023563,
+          "cumBest": 245.92342500603138
+        }
+      ],
+      "search": {
+        "proposed": 9610,
+        "guardRejected": 0,
+        "guardChecks": 72,
+        "feasible": 72,
+        "beamRetained": 72,
+        "budgetExhausted": false,
+        "depthsReached": 6
+      },
+      "settings": {
+        "penalty": 0,
+        "maxMoves": 9,
+        "beamWidth": 12,
+        "top": 5,
+        "cheap": 2,
+        "maxChecks": 2400,
+        "diverse": false,
+        "moments": 19
+      },
+      "route": [
+        {
+          "out": "n163",
+          "in_": "n123",
+          "epoch": 1798718400000,
+          "sell": 1577,
+          "buy": 1814
+        },
+        {
+          "out": "n242",
+          "in_": "n443",
+          "epoch": 1798891200000,
+          "sell": 1456,
+          "buy": 1000
+        },
+        {
+          "out": "n184",
+          "in_": "n104",
+          "epoch": 1798977600000,
+          "sell": 1557,
+          "buy": 2077
+        },
+        {
+          "out": "n104",
+          "in_": "n089",
+          "epoch": 1799841600000,
+          "sell": 2077,
+          "buy": 1955
+        },
+        {
+          "out": "n268",
+          "in_": "n103",
+          "epoch": 1800100800000,
+          "sell": 1554,
+          "buy": 1732
+        },
+        {
+          "out": "n089",
+          "in_": "n039",
+          "epoch": 1800187200000,
+          "sell": 1955,
+          "buy": 2039
+        }
+      ],
+      "runtime_ms": 551
+    },
+    {
+      "name": "mixed_mid_diverse_beam",
+      "scope": "mixed",
+      "percentile": 0.55,
+      "cash": 500,
+      "used": 0,
+      "penalty": 0,
+      "diverse": true,
+      "synthetic_roster": [
+        "n156",
+        "n163",
+        "n166",
+        "n242",
+        "n268",
+        "n184",
+        "n197",
+        "n287",
+        "n213",
+        "n206"
+      ],
+      "estimated_keep_total": 708.1689060715465,
+      "best_expected_total": 1001.5060752760937,
+      "gain": 293.3371692045472,
+      "heuristic_net_gain": 293.3371692045472,
+      "moves": 9,
+      "quota_remaining": [
+        0,
+        0,
+        0
+      ],
+      "estimated_final_cash": 21,
+      "forecast_coverage": {
+        "keep": [
+          {
+            "model": 22,
+            "fallback": 0
+          },
+          {
+            "model": 36,
+            "fallback": 0
+          },
+          {
+            "model": 26,
+            "fallback": 9
+          }
+        ],
+        "best": [
+          {
+            "model": 23,
+            "fallback": 2
+          },
+          {
+            "model": 35,
+            "fallback": 4
+          },
+          {
+            "model": 24,
+            "fallback": 13
+          }
+        ]
+      },
+      "guard_warnings": [
+        "Будущая операция: цены и доступность могут измениться",
+        "Рид Шеппард: после начала матча нужна проверка разблокировки Sports.ru",
+        "Колдуэлл-Поуп: после начала матча нужна проверка разблокировки Sports.ru",
+        "Осар Томпсон: после начала матча нужна проверка разблокировки Sports.ru",
+        "Брэндон Миллер: после начала матча нужна проверка разблокировки Sports.ru",
+        "Р. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "К. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "Сверьте фактические цены и доступность карточек на Sports.ru перед реальным ходом",
+        "Точный момент сброса недельной квоты не подтверждён; используйте реальный счётчик Sports.ru"
+      ],
+      "weekly": [
+        {
+          "start": "2026-12-30T14:34:12.025Z",
+          "end": "2027-01-04T12:00:00.000Z",
+          "keep": 180.56663452304383,
+          "best": 244.79816361914382,
+          "bestGain": 64.23152909609999,
+          "cumBest": 64.23152909609999
+        },
+        {
+          "start": "2027-01-04T12:00:00.000Z",
+          "end": "2027-01-11T12:00:00.000Z",
+          "keep": 261.37323686295304,
+          "best": 371.6691402481237,
+          "bestGain": 110.29590338517067,
+          "cumBest": 174.52743248127067
+        },
+        {
+          "start": "2027-01-11T12:00:00.000Z",
+          "end": "2027-01-18T12:00:00.000Z",
+          "keep": 266.22903468554966,
+          "best": 385.03877140882616,
+          "bestGain": 118.8097367232765,
+          "cumBest": 293.3371692045472
+        }
+      ],
+      "search": {
+        "proposed": 13020,
+        "guardRejected": 0,
+        "guardChecks": 108,
+        "feasible": 108,
+        "beamRetained": 108,
+        "budgetExhausted": false,
+        "depthsReached": 9
+      },
+      "settings": {
+        "penalty": 0,
+        "maxMoves": 9,
+        "beamWidth": 12,
+        "top": 5,
+        "cheap": 2,
+        "maxChecks": 2400,
+        "diverse": true,
+        "moments": 19
+      },
+      "route": [
+        {
+          "out": "n163",
+          "in_": "n123",
+          "epoch": 1798718400000,
+          "sell": 1577,
+          "buy": 1814
+        },
+        {
+          "out": "n242",
+          "in_": "n443",
+          "epoch": 1798718400000,
+          "sell": 1456,
+          "buy": 1000
+        },
+        {
+          "out": "n184",
+          "in_": "n104",
+          "epoch": 1798804800000,
+          "sell": 1557,
+          "buy": 2077
+        },
+        {
+          "out": "n104",
+          "in_": "n089",
+          "epoch": 1799496000000,
+          "sell": 2077,
+          "buy": 1955
+        },
+        {
+          "out": "n089",
+          "in_": "n104",
+          "epoch": 1799582400000,
+          "sell": 1955,
+          "buy": 2077
+        },
+        {
+          "out": "n213",
+          "in_": "n485",
+          "epoch": 1799582400000,
+          "sell": 1631,
+          "buy": 1000
+        },
+        {
+          "out": "n166",
+          "in_": "n102",
+          "epoch": 1799755200000,
+          "sell": 1453,
+          "buy": 2003
+        },
+        {
+          "out": "n268",
+          "in_": "n103",
+          "epoch": 1800100800000,
+          "sell": 1554,
+          "buy": 1732
+        },
+        {
+          "out": "n104",
+          "in_": "n050",
+          "epoch": 1800187200000,
+          "sell": 2077,
+          "buy": 2158
+        }
+      ],
+      "runtime_ms": 592
+    },
+    {
+      "name": "mixed_mid_reserve_4",
+      "scope": "mixed",
+      "percentile": 0.55,
+      "cash": 500,
+      "used": 0,
+      "penalty": 4,
+      "diverse": true,
+      "synthetic_roster": [
+        "n156",
+        "n163",
+        "n166",
+        "n242",
+        "n268",
+        "n184",
+        "n197",
+        "n287",
+        "n213",
+        "n206"
+      ],
+      "estimated_keep_total": 708.1689060715465,
+      "best_expected_total": 1001.5060752760937,
+      "gain": 293.3371692045472,
+      "heuristic_net_gain": 257.3371692045472,
+      "moves": 9,
+      "quota_remaining": [
+        0,
+        0,
+        0
+      ],
+      "estimated_final_cash": 21,
+      "forecast_coverage": {
+        "keep": [
+          {
+            "model": 22,
+            "fallback": 0
+          },
+          {
+            "model": 36,
+            "fallback": 0
+          },
+          {
+            "model": 26,
+            "fallback": 9
+          }
+        ],
+        "best": [
+          {
+            "model": 23,
+            "fallback": 2
+          },
+          {
+            "model": 35,
+            "fallback": 4
+          },
+          {
+            "model": 24,
+            "fallback": 13
+          }
+        ]
+      },
+      "guard_warnings": [
+        "Будущая операция: цены и доступность могут измениться",
+        "Рид Шеппард: после начала матча нужна проверка разблокировки Sports.ru",
+        "Колдуэлл-Поуп: после начала матча нужна проверка разблокировки Sports.ru",
+        "Осар Томпсон: после начала матча нужна проверка разблокировки Sports.ru",
+        "Брэндон Миллер: после начала матча нужна проверка разблокировки Sports.ru",
+        "Р. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "К. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "Сверьте фактические цены и доступность карточек на Sports.ru перед реальным ходом",
+        "Точный момент сброса недельной квоты не подтверждён; используйте реальный счётчик Sports.ru"
+      ],
+      "weekly": [
+        {
+          "start": "2026-12-30T14:34:12.025Z",
+          "end": "2027-01-04T12:00:00.000Z",
+          "keep": 180.56663452304383,
+          "best": 244.79816361914382,
+          "bestGain": 64.23152909609999,
+          "cumBest": 64.23152909609999
+        },
+        {
+          "start": "2027-01-04T12:00:00.000Z",
+          "end": "2027-01-11T12:00:00.000Z",
+          "keep": 261.37323686295304,
+          "best": 371.6691402481237,
+          "bestGain": 110.29590338517067,
+          "cumBest": 174.52743248127067
+        },
+        {
+          "start": "2027-01-11T12:00:00.000Z",
+          "end": "2027-01-18T12:00:00.000Z",
+          "keep": 266.22903468554966,
+          "best": 385.03877140882616,
+          "bestGain": 118.8097367232765,
+          "cumBest": 293.3371692045472
+        }
+      ],
+      "search": {
+        "proposed": 13020,
+        "guardRejected": 0,
+        "guardChecks": 108,
+        "feasible": 108,
+        "beamRetained": 108,
+        "budgetExhausted": false,
+        "depthsReached": 9
+      },
+      "settings": {
+        "penalty": 4,
+        "maxMoves": 9,
+        "beamWidth": 12,
+        "top": 5,
+        "cheap": 2,
+        "maxChecks": 2400,
+        "diverse": true,
+        "moments": 19
+      },
+      "route": [
+        {
+          "out": "n163",
+          "in_": "n123",
+          "epoch": 1798718400000,
+          "sell": 1577,
+          "buy": 1814
+        },
+        {
+          "out": "n242",
+          "in_": "n443",
+          "epoch": 1798718400000,
+          "sell": 1456,
+          "buy": 1000
+        },
+        {
+          "out": "n184",
+          "in_": "n104",
+          "epoch": 1798804800000,
+          "sell": 1557,
+          "buy": 2077
+        },
+        {
+          "out": "n104",
+          "in_": "n089",
+          "epoch": 1799496000000,
+          "sell": 2077,
+          "buy": 1955
+        },
+        {
+          "out": "n089",
+          "in_": "n104",
+          "epoch": 1799582400000,
+          "sell": 1955,
+          "buy": 2077
+        },
+        {
+          "out": "n213",
+          "in_": "n485",
+          "epoch": 1799582400000,
+          "sell": 1631,
+          "buy": 1000
+        },
+        {
+          "out": "n166",
+          "in_": "n102",
+          "epoch": 1799755200000,
+          "sell": 1453,
+          "buy": 2003
+        },
+        {
+          "out": "n268",
+          "in_": "n103",
+          "epoch": 1800100800000,
+          "sell": 1554,
+          "buy": 1732
+        },
+        {
+          "out": "n104",
+          "in_": "n050",
+          "epoch": 1800187200000,
+          "sell": 2077,
+          "buy": 2158
+        }
+      ],
+      "runtime_ms": 584
+    },
+    {
+      "name": "mixed_mid_two_used",
+      "scope": "mixed",
+      "percentile": 0.55,
+      "cash": 500,
+      "used": 2,
+      "penalty": 0,
+      "diverse": true,
+      "synthetic_roster": [
+        "n156",
+        "n163",
+        "n166",
+        "n242",
+        "n268",
+        "n184",
+        "n197",
+        "n287",
+        "n213",
+        "n206"
+      ],
+      "estimated_keep_total": 708.1689060715465,
+      "best_expected_total": 962.7645574201244,
+      "gain": 254.59565134857792,
+      "heuristic_net_gain": 254.59565134857792,
+      "moves": 7,
+      "quota_remaining": [
+        0,
+        0,
+        0
+      ],
+      "estimated_final_cash": 21,
+      "forecast_coverage": {
+        "keep": [
+          {
+            "model": 22,
+            "fallback": 0
+          },
+          {
+            "model": 36,
+            "fallback": 0
+          },
+          {
+            "model": 26,
+            "fallback": 9
+          }
+        ],
+        "best": [
+          {
+            "model": 23,
+            "fallback": 0
+          },
+          {
+            "model": 35,
+            "fallback": 4
+          },
+          {
+            "model": 24,
+            "fallback": 13
+          }
+        ]
+      },
+      "guard_warnings": [
+        "Будущая операция: цены и доступность могут измениться",
+        "Рид Шеппард: после начала матча нужна проверка разблокировки Sports.ru",
+        "Р. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "К. Уильямс: после начала матча нужна проверка разблокировки Sports.ru",
+        "Осар Томпсон: после начала матча нужна проверка разблокировки Sports.ru",
+        "Сверьте фактические цены и доступность карточек на Sports.ru перед реальным ходом",
+        "Точный момент сброса недельной квоты не подтверждён; используйте реальный счётчик Sports.ru"
+      ],
+      "weekly": [
+        {
+          "start": "2026-12-30T14:34:12.025Z",
+          "end": "2027-01-04T12:00:00.000Z",
+          "keep": 180.56663452304383,
+          "best": 211.64352583100265,
+          "bestGain": 31.076891307958817,
+          "cumBest": 31.076891307958817
+        },
+        {
+          "start": "2027-01-04T12:00:00.000Z",
+          "end": "2027-01-11T12:00:00.000Z",
+          "keep": 261.37323686295304,
+          "best": 366.08226018029563,
+          "bestGain": 104.7090233173426,
+          "cumBest": 135.78591462530142
+        },
+        {
+          "start": "2027-01-11T12:00:00.000Z",
+          "end": "2027-01-18T12:00:00.000Z",
+          "keep": 266.22903468554966,
+          "best": 385.03877140882616,
+          "bestGain": 118.8097367232765,
+          "cumBest": 254.59565134857792
+        }
+      ],
+      "search": {
+        "proposed": 9622,
+        "guardRejected": 0,
+        "guardChecks": 84,
+        "feasible": 84,
+        "beamRetained": 84,
+        "budgetExhausted": false,
+        "depthsReached": 7
+      },
+      "settings": {
+        "penalty": 0,
+        "maxMoves": 7,
+        "beamWidth": 12,
+        "top": 5,
+        "cheap": 2,
+        "maxChecks": 2400,
+        "diverse": true,
+        "moments": 19
+      },
+      "route": [
+        {
+          "out": "n163",
+          "in_": "n123",
+          "epoch": 1798718400000,
+          "sell": 1577,
+          "buy": 1814
+        },
+        {
+          "out": "n242",
+          "in_": "n443",
+          "epoch": 1799064000000,
+          "sell": 1456,
+          "buy": 1000
+        },
+        {
+          "out": "n184",
+          "in_": "n104",
+          "epoch": 1799150400000,
+          "sell": 1557,
+          "buy": 2077
+        },
+        {
+          "out": "n213",
+          "in_": "n485",
+          "epoch": 1799582400000,
+          "sell": 1631,
+          "buy": 1000
+        },
+        {
+          "out": "n166",
+          "in_": "n102",
+          "epoch": 1799755200000,
+          "sell": 1453,
+          "buy": 2003
+        },
+        {
+          "out": "n268",
+          "in_": "n103",
+          "epoch": 1800100800000,
+          "sell": 1554,
+          "buy": 1732
+        },
+        {
+          "out": "n104",
+          "in_": "n050",
+          "epoch": 1800187200000,
+          "sell": 2077,
+          "buy": 2158
+        }
+      ],
+      "runtime_ms": 208
+    },
+    {
+      "name": "mixed_high_limited_cash",
+      "scope": "mixed",
+      "percentile": 0.75,
+      "cash": 100,
+      "used": 1,
+      "penalty": 0,
+      "diverse": true,
+      "synthetic_roster": [
+        "n097",
+        "n080",
+        "n128",
+        "n066",
+        "n185",
+        "n139",
+        "n109",
+        "n106",
+        "n150",
+        "n116"
+      ],
+      "estimated_keep_total": 1066.6203714516178,
+      "best_expected_total": 1323.623338240033,
+      "gain": 257.0029667884153,
+      "heuristic_net_gain": 257.0029667884153,
+      "moves": 6,
+      "quota_remaining": [
+        0,
+        2,
+        0
+      ],
+      "estimated_final_cash": 344,
+      "forecast_coverage": {
+        "keep": [
+          {
+            "model": 28,
+            "fallback": 0
+          },
+          {
+            "model": 38,
+            "fallback": 0
+          },
+          {
+            "model": 27,
+            "fallback": 10
+          }
+        ],
+        "best": [
+          {
+            "model": 26,
+            "fallback": 2
+          },
+          {
+            "model": 34,
+            "fallback": 4
+          },
+          {
+            "model": 27,
+            "fallback": 13
+          }
+        ]
+      },
+      "guard_warnings": [
+        "Будущая операция: цены и доступность могут измениться",
+        "Питерсон: после начала матча нужна проверка разблокировки Sports.ru",
+        "Кейонте Джордж: после начала матча нужна проверка разблокировки Sports.ru",
+        "Ривз: после начала матча нужна проверка разблокировки Sports.ru",
+        "Бэйн: после начала матча нужна проверка разблокировки Sports.ru",
+        "Сверьте фактические цены и доступность карточек на Sports.ru перед реальным ходом",
+        "Точный момент сброса недельной квоты не подтверждён; используйте реальный счётчик Sports.ru"
+      ],
+      "weekly": [
+        {
+          "start": "2026-12-30T14:34:12.025Z",
+          "end": "2027-01-04T12:00:00.000Z",
+          "keep": 278.3250477138125,
+          "best": 345.3327405653648,
+          "bestGain": 67.00769285155229,
+          "cumBest": 67.00769285155229
+        },
+        {
+          "start": "2027-01-04T12:00:00.000Z",
+          "end": "2027-01-11T12:00:00.000Z",
+          "keep": 386.15547025941584,
+          "best": 463.2881463941155,
+          "bestGain": 77.13267613469964,
+          "cumBest": 144.14036898625193
+        },
+        {
+          "start": "2027-01-11T12:00:00.000Z",
+          "end": "2027-01-18T12:00:00.000Z",
+          "keep": 402.13985347838945,
+          "best": 515.0024512805528,
+          "bestGain": 112.86259780216335,
+          "cumBest": 257.0029667884153
+        }
+      ],
+      "search": {
+        "proposed": 11990,
+        "guardRejected": 0,
+        "guardChecks": 72,
+        "feasible": 72,
+        "beamRetained": 72,
+        "budgetExhausted": false,
+        "depthsReached": 6
+      },
+      "settings": {
+        "penalty": 0,
+        "maxMoves": 8,
+        "beamWidth": 12,
+        "top": 5,
+        "cheap": 2,
+        "maxChecks": 2400,
+        "diverse": true,
+        "moments": 19
+      },
+      "route": [
+        {
+          "out": "n066",
+          "in_": "n443",
+          "epoch": 1798641252025,
+          "sell": 1697,
+          "buy": 1000
+        },
+        {
+          "out": "n128",
+          "in_": "n047",
+          "epoch": 1798718400000,
+          "sell": 1694,
+          "buy": 2452
+        },
+        {
+          "out": "n080",
+          "in_": "n123",
+          "epoch": 1799323200000,
+          "sell": 2048,
+          "buy": 1814
+        },
+        {
+          "out": "n106",
+          "in_": "n107",
+          "epoch": 1799755200000,
+          "sell": 1855,
+          "buy": 2028
+        },
+        {
+          "out": "n047",
+          "in_": "n055",
+          "epoch": 1800014400000,
+          "sell": 2452,
+          "buy": 2242
+        },
+        {
+          "out": "n139",
+          "in_": "n103",
+          "epoch": 1800100800000,
+          "sell": 1766,
+          "buy": 1732
+        }
+      ],
+      "runtime_ms": 272
+    },
+    {
+      "name": "strict_decision_eligible",
+      "scope": "strict",
+      "percentile": 0.55,
+      "cash": 500,
+      "used": 0,
+      "penalty": 0,
+      "diverse": true,
+      "status": "no_valid_roster_in_scope",
+      "candidate_count": 44,
+      "club_count": 3
+    }
+  ],
+  "limits": [
+    "Synthetic rosters/cash/quotas; estimated prices per start_price + observed NBA FP, not Sports.ru quotes.",
+    "Strict scope requires decision-eligible model for every scheduled match; mixed scope uses the released app's default forecast and fallback formulas, with source counts. No owner status override or detached official report.",
+    "Projected FP gains are not future realized FP, no claim of superiority to old optimizer or true global optimum.",
+    "All routes pass the existing guard, but future price, unlock and quota reset are scenario assumptions.",
+    "Actual economic effect, adaptive reserve, emergency replan and prospective acceptance remain unvalidated."
+  ]
+}
