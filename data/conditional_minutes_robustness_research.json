@@ -3,27 +3,27 @@
   "status": "research_only_not_deployed",
   "model_status": "research_only_not_deployed",
   "adopt_on_site": false,
-  "updated_at_utc": "2027-01-01T23:40:51.168109Z",
+  "updated_at_utc": "2027-01-02T06:20:00.002929Z",
   "scope": "same_first_issued_prelock_selected_prospective_minutes_if_play_only",
   "frozen_issue_sha256": "c649efece1e3f5ed74ca099c2e6d331ca1175ddc6121266812c3bbdc8d8188d0",
   "frozen_model_sha256": "96fe3f30009c36de525ec089d03cad6b8bd14fb07f46137ae991031568d5e6f0",
-  "input_evaluation_last_updated_at_utc": "2027-01-01T23:40:07.984059Z",
+  "input_evaluation_last_updated_at_utc": "2027-01-02T06:19:31.894202Z",
   "summary": {
     "frozen_issues_total": 5711,
-    "finished_checked": 5436,
-    "played_scored_conditional": 4191,
-    "explicit_DNP_not_scored_as_zero": 430,
-    "UNKNOWN_not_imputed": 815,
-    "independent_ET_date_clusters": 47,
-    "distinct_NBA_games": 334,
-    "observed_pairwise_direct_minus_decomposed_FP_MAE_gain": 0.0094,
-    "relative_gain_pct_descriptive_ONLY": 0.13,
+    "finished_checked": 5535,
+    "played_scored_conditional": 4262,
+    "explicit_DNP_not_scored_as_zero": 437,
+    "UNKNOWN_not_imputed": 836,
+    "independent_ET_date_clusters": 48,
+    "distinct_NBA_games": 340,
+    "observed_pairwise_direct_minus_decomposed_FP_MAE_gain": 0.01,
+    "relative_gain_pct_descriptive_ONLY": 0.14,
     "positive_gain_does_not_prove_future_generalization": true
   },
   "frozen_bands_descriptive_played_only": {
-    "minutes_coverage": 0.863756,
-    "minutes_mean_width": 22.8523,
-    "FP_coverage": 0.910284,
+    "minutes_coverage": 0.863679,
+    "minutes_mean_width": 22.8499,
+    "FP_coverage": 0.910605,
     "FP_mean_width": 29.7006,
     "not_validated_prospective_individual_intervals": true
   },
@@ -497,6 +497,16 @@
       "minutes_MAE": 5.9882,
       "minutes_frozen_band_empirical_coverage": 0.875,
       "FP_frozen_band_empirical_coverage": 0.903846
+    },
+    "2027-01-01": {
+      "played": 71,
+      "distinct_NBA_games": 6,
+      "paired_direct_minus_decomposed_FP_MAE": 0.0452,
+      "decomposed_FP_MAE": 7.2626,
+      "direct_FP_MAE": 7.3077,
+      "minutes_MAE": 6.0192,
+      "minutes_frozen_band_empirical_coverage": 0.859155,
+      "FP_frozen_band_empirical_coverage": 0.929577
     }
   },
   "fixed_research_thresholds": {
@@ -509,8 +519,8 @@
     "first_exploratory_interval_eligible": true
   },
   "ET_date_cluster_paired_MAE_gain_95pct_interval_if_eligible": {
-    "lower": -0.0104,
-    "upper": 0.0322,
+    "lower": -0.0092,
+    "upper": 0.0325,
     "resamples": 2000,
     "seed": 20261028,
     "resampling_unit": "NBA_ET_date_with_all_verified_played_player_games",
