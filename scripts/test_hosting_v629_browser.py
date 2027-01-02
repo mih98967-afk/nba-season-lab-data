@@ -398,14 +398,14 @@ def main():
                     page.select_option("#multi-moves", "1")
                     button.click(timeout=60000)
                     assert page.locator(".multi-results").count() == 1
-                    page.locator(".planner-explain summary").click()
+                    page.locator(".planner-explain > summary").click()
                     assert "Прогноз KEEP всей команды" in page.locator("#multi-panel").inner_text()
                     assert "KEEP · не менять" in page.locator(".multi-results").inner_text()
                     assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_adaptive
                     assert page.locator("#multi-panel [data-journal-freeze]").count() > 0
                     assert all(not b.is_enabled() for b in page.locator("#multi-panel [data-journal-freeze]").all())
-                    check_page("adaptive actual three-week planner")
-                    shot("adaptive_actual.png")
+                    check_page(f"adaptive {args.mode} three-week planner")
+                    shot(f"adaptive_{args.mode}.png")
                     report["checks"].append(f"adaptive {args.mode} KEEP and bounded comparison, no state mutation, legacy journal gated")
                 page.locator('#navigation [data-tab="today"]').click()
             # PR206: exercise the real optimizer UI on certified actual Cup data.
