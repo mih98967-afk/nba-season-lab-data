@@ -56,7 +56,7 @@ jobs:
           # An owner review of this PR is still required before merge / deployment.
           exact_calendar_pairs = {
               'chain_planner.js': ('eb340f05cae55bab3c446d54e5e26e17fc78d0f6', '580ac600896943392ec807431b47fd09c995f9fd'),
-              'multi_planner.js': ('1139f6950be9901212b0cf6980982d35ea20f7dd', 'a08fb856909a27cbe16f368993dded2852309591'),
+              'multi_planner.js': ('1139f6950be9901212b0cf6980982d35ea20f7dd', 'fa8400b8716567e0c9467e7e2aa8e4e1d2be3b70'),
               'transfer_guard.js': ('a872a2aeff317465282719199ae77c914e57da25', '86f62c0dce4dcc1439ff2f5889c621e83277cd33'),
           }
           def git_blob_id(content):
@@ -70,7 +70,7 @@ jobs:
                   assert (git_blob_id(previous),git_blob_id(candidate)) == exact_calendar_pairs[f], f
               else:
                   assert hashlib.sha256(previous).digest()==hashlib.sha256(candidate).digest(), f
-          print('PASS immutable engines and exact PR209 calendar blob pairs vs v6.28')
+          print('PASS immutable engines and exact reviewed PR209/PR224 calendar blob pairs vs v6.28')
           PY
       - name: Full JavaScript regressions and static source integrity
         run: |

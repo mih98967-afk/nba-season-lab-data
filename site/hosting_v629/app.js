@@ -188,7 +188,7 @@ const researchForGame=(p,g)=>{
  return row;
 };
 
-let UI={search:'',position:'all',club:'all',sort:'week',compare:[],window:7,calendarStart:'',calendarEnd:'',calendarDays:14,calendarOwn:false,calendarMode:'tours',calendarTour:0,calendarTourCount:3,calendarTourSort:'games',playerId:null,histSeason:'all',histOpponent:'all',histLimit:25,plannerOut:null,plannerIn:null,plannerWhen:null,plannerSell:null,plannerBuy:null,quickPreview:null,chainDays:21,chainPenalty:4,chainResult:null,multiDays:7,multiPenalty:4,multiMoves:3,multiFocus:'all',multiResult:null,budgetPosition:'all',budgetTarget:null,budgetOut:'auto',budgetBuy:null,budgetDays:14,budgetPenalty:4,budgetMoves:3,budgetResult:null,retroOpen:false,retroRows:[],retroPreview:null,plannerTask:'advice',plannerTaskListOpen:false,plannerAdvanced:false,plannerSequenceTool:'none',plannerManualOpen:false,plannerDetail:false,multiOptions:false,multiCalculatedAt:null,todayResult:null,todayCalculatedAt:null,todayAutoAttempt:null,todayAutoError:null,teamView:'court',marketView:'candidates',marketAdvanced:false,marketPeriod:'preset',marketDays:10,marketFrom:'',marketTo:'',marketWeekFilters:['any','any','any'],marketLimit:50,marketFocusPlayer:null,calendarQuick:'team',calendarTeamDays:7,difficultyShowAll:false,calendarFocusPlayer:null,statusScope:'mine',sportsOpen:false,sportsResult:null,sportsInputs:{fp:'',cash:'',remaining:''},creditDecisionAt:null,creditPanelOpen:false,journalPanelOpen:false,creditDirty:false,creditPage:0};
+let UI={search:'',position:'all',club:'all',sort:'week',compare:[],window:7,calendarStart:'',calendarEnd:'',calendarDays:14,calendarOwn:false,calendarMode:'tours',calendarTour:0,calendarTourCount:3,calendarTourSort:'games',playerId:null,histSeason:'all',histOpponent:'all',histLimit:25,plannerOut:null,plannerIn:null,plannerWhen:null,plannerSell:null,plannerBuy:null,quickPreview:null,chainDays:21,chainPenalty:4,chainResult:null,multiDays:0,multiPenalty:4,multiMoves:3,multiFocus:'all',multiResult:null,budgetPosition:'all',budgetTarget:null,budgetOut:'auto',budgetBuy:null,budgetDays:14,budgetPenalty:4,budgetMoves:3,budgetResult:null,retroOpen:false,retroRows:[],retroPreview:null,plannerTask:'advice',plannerTaskListOpen:false,plannerAdvanced:false,plannerSequenceTool:'none',plannerManualOpen:false,plannerDetail:false,multiOptions:false,multiCalculatedAt:null,todayResult:null,todayCalculatedAt:null,todayAutoAttempt:null,todayAutoError:null,teamView:'court',marketView:'candidates',marketAdvanced:false,marketPeriod:'preset',marketDays:10,marketFrom:'',marketTo:'',marketWeekFilters:['any','any','any'],marketLimit:50,marketFocusPlayer:null,calendarQuick:'team',calendarTeamDays:7,difficultyShowAll:false,calendarFocusPlayer:null,statusScope:'mine',sportsOpen:false,sportsResult:null,sportsInputs:{fp:'',cash:'',remaining:''},creditDecisionAt:null,creditPanelOpen:false,journalPanelOpen:false,creditDirty:false,creditPage:0};
 let rosterSetup=blankRosterSetup();
 const root=document.getElementById('root');
 function save(){UI.todayResult=null;UI.todayCalculatedAt=null;UI.todayAutoAttempt=null;UI.sportsResult=null;UI.sportsInputs={fp:'',cash:'',remaining:''};UI.chainResult=null;UI.multiResult=null;UI.budgetResult=null;S.v=5;S.lastUpdate=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(S));}catch{notice='Браузер не разрешил локальное сохранение. Используйте экспорт резервной копии.';}window.nbaCloudSave?.(JSON.parse(JSON.stringify(S)));}
@@ -1941,7 +1941,7 @@ function shortlistPanel(out,when,available){
  <div class="small" style="margin-top:8px">${ranked.eligible} условно допустимых из ${ranked.checked} рассмотренных. Это сценарные оценки, не доказанные вероятности и не гарантия выгодного трансфера. Если нет положительной разницы — KEEP.</div></div>`;
 }
 function chainSignature(){return JSON.stringify({r:S.roster,d:S.draft,c:S.cash,e:S.executed,origin:S.rosterOrigin,openingQuota:S.openingQuota,
- p:S.prices,sportsRef:SPORTS_REFERENCE?.source_sha256,t:S.teamOverrides,m:S.medical,live:LIVE.updated_at_utc,cal:CALENDAR?.updated_at_utc,
+ p:S.prices,priceManualReference:S.priceManualReference,sportsRef:SPORTS_REFERENCE?.source_sha256,t:S.teamOverrides,m:S.medical,live:LIVE.updated_at_utc,cal:CALENDAR?.updated_at_utc,
  official:OFFICIAL_FEED?.updated_at_utc,forecastIssued:MODEL_FORECASTS?.issued_at_utc,forecastModel:MODEL_FORECASTS?.model_manifest_sha256,forecastSource:MODEL_FORECASTS?.source_manifest_sha256,
  model:S.modelMode,risk:S.riskMode});}
 function chainPanel(out,when){
@@ -2370,6 +2370,7 @@ function frozenDecisionSlate(result){
 // Firestore write, and no retrospective reissue of already-started forecasts.
 function freezeDecisionSnapshot(source,index){
  const isToday=source==='today';
+ if(!isToday&&UI.multiDays===0)return showMsg('Для записи в журнал выберите фиксированный период 7/14/21/28 дней.');
  const days=isToday?7:UI.multiDays;
  const sourceResult=isToday?UI.todayResult:UI.multiResult;
  const calculatedAt=isToday?UI.todayCalculatedAt:UI.multiCalculatedAt;
@@ -2584,12 +2585,42 @@ function calculateCupPreviewV629(mode){
  view();
 }
 
+// Adaptive planning cannot bypass the normal source/price/roster guards.
+function adaptiveHorizonV629(start){
+ const lib=window.NBAMultiPlanner;
+ if(!lib?.selectHorizon)return null;
+ const check=planResult(S.draft);
+ if(!check.valid||!quotaSnapshotForStateV629(now()).known||
+    S.draft.some(m=>!Number.isFinite(m.epoch)||m.epoch>start))return null;
+ return lib.selectHorizon(start,calendarCoverage,(a,b)=>rangeMean(S.roster,S.draft,a,b));
+}
+function multiReadinessV629(start){
+ if(UI.multiDays!==0)return {readiness:advicePreflight(UI.multiDays,start),days:UI.multiDays,horizon:null};
+ const preliminary=advicePreflight(0,start);
+ if(!preliminary.ready)return {readiness:preliminary,days:null,horizon:null};
+ const horizon=adaptiveHorizonV629(start);
+ if(!horizon?.weeks)return {readiness:{...preliminary,ready:false,reasons:[...preliminary.reasons,
+   horizon?'Нет полного прогноза KEEP до ближайшей границы недели.':'Проверьте черновик и фактический остаток замен.']},days:null,horizon};
+ return {readiness:advicePreflight(horizon.days,start),days:horizon.days,horizon};
+}
+function currentMultiV629(){
+ const r=UI.multiResult;
+ if(!r||!!r.adaptive!==(UI.multiDays===0)||!advicePreflight(r.horizonDays,r.start).ready)return null;
+ if(UI.multiDays===0){
+  if(!r.adaptive||!quotaSnapshotForStateV629(now()).known||r.end<=now()||
+     !Number.isFinite(rangeMean(S.roster,S.draft,r.start,r.end)))return null;
+ }else if(r.horizonDays!==UI.multiDays)return null;
+ return window.NBATodayBrief?.freshScenario({result:r,calculatedAt:UI.multiCalculatedAt,nowMs:now(),signature:chainSignature(),horizonDays:r.horizonDays,preflightReady:true})||null;
+}
+function multiHorizonLabelV629(r){
+ return r.adaptive?'до '+dateText(r.end)+' МСК · '+r.weeksCount+' игр. нед.':r.horizonDays+' дней';
+}
 function multiPanel(){
  if(!window.NBAMultiPlanner||S.roster.length!==10)return '';
  const when=Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000;
- const readiness=advicePreflight(UI.multiDays,when);
- const cupPreviewReady=!!(readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady&&cupPreviewSpecV629(when,UI.multiDays,'assigned'));
- const result=readiness.ready&&UI.multiResult?.signature===chainSignature()&&UI.multiCalculatedAt!=null&&now()-UI.multiCalculatedAt<=30*60000?UI.multiResult:null;
+ const selection=multiReadinessV629(when),readiness=selection.readiness;
+ const cupPreviewReady=UI.multiDays!==0&&!!(readiness.rosterReady&&readiness.cashReady&&readiness.feedReady&&readiness.startReady&&cupPreviewSpecV629(when,UI.multiDays,'assigned'));
+ const result=readiness.ready?(UI.multiResult?.ready===false&&UI.multiResult.signature===chainSignature()?UI.multiResult:currentMultiV629()):null;
  const explanations=result?.ready?result.routes.map(route=>explainMulti(route,result)):[];
  const choices=['all',...POS].map(p=>`<option value="${p}" ${UI.multiFocus===p?'selected':''}>${p==='all'?'Вся десятка':p+' · '+POSRU[p]}</option>`).join('');
  const gain=n=>`<strong class="${n>=0?'delta-plus':'delta-minus'}">${n>=0?'+':''}${round(n,1)} FP</strong>`;
@@ -2597,7 +2628,7 @@ function multiPanel(){
  let detail='';
  if(result&&!result.ready)detail=`<div class="info warning" role="status">${esc(result.reason)}</div>`;
  else if(result?.ready){
-  detail=`<div class="multi-results" role="status"><p class="small">Прогноз KEEP всей команды: ${round(result.baseline,1)} FP за ${result.horizonDays} дней. Проверено ${result.tested} промежуточных вариантов, полную проверку прошли ${result.eligible}. Это ограниченный поиск, не доказанный оптимум.</p>
+  detail=`<div class="multi-results" role="status"><p class="small">Прогноз KEEP всей команды: ${round(result.baseline,1)} FP · ${multiHorizonLabelV629(result)}. Проверено ${result.tested} промежуточных вариантов, полную проверку прошли ${result.eligible}. Это ограниченный поиск, не доказанный оптимум.</p>
    ${result.routes.map((route,i)=>`<div class="multi-route"><div class="horizontal" style="justify-content:space-between"><b>${esc(types[route.kind]||route.kind)}</b>${explanations[i]?.ready?gain(route.gain):'<strong>н/д</strong>'}</div>
     <div class="small">С резервом ${result.opportunityPenalty} FP за ход: ${explanations[i]?.ready?gain(route.net):'н/д'} · новых ходов ${route.moves.length} · касса ${round(route.cash)}</div>
     ${route.moves.length?route.moves.map((m,j)=>`<div class="multi-step"><span>${j+1}.</span> ${esc(P[m.out]?.name||m.out)} → <b>${esc(P[m.in_]?.name||m.in_)}</b><span class="small">${dateText(m.epoch)} МСК · ${round(m.sell)} → ${round(m.buy)}</span></div>`).join(''):'<p class="small">Состав сохраняется, новые ходы не расходуются.</p>'}
@@ -2610,7 +2641,7 @@ function multiPanel(){
     ${route.warnings?.length?`<p class="small warntext">Проверить перед покупкой: ${esc(route.warnings.slice(0,2).join(' · '))}</p>`:''}
     ${multiEvidenceHtml(route)}
     ${route.moves.length?explainMultiHtml(explanations[i]):''}
-    <button class="button" data-journal-freeze="${i}" ${explanations[i]?.ready?'':'disabled'}>Сохранить в журнал</button>
+    <button class="button" data-journal-freeze="${i}" ${explanations[i]?.ready&&!result.adaptive?'':'disabled'}>Сохранить в журнал</button>
     ${route.moves.length?`<button class="button" data-multi-apply="${i}" ${explanations[i]?.ready?'':'disabled'}>В черновик (${route.moves.length})</button>`:''}</div>`).join('')}
    <p class="small">Результаты планов — сценарные FP, а не фактически измеренная выгода. Будущие цены и разблокировки неизвестны; при необходимости проверьте официальный статус NBA. Сигналы Telegram не повышают вероятность участия автоматически.</p></div>`;
  }
@@ -2629,7 +2660,7 @@ function multiPanel(){
   'Реальные цены, остаток замен и разблокировки обязательно проверь на Sports.ru.'
  ]:[];
  const decisionSummary=best?`<div class="planner-outcome" role="status">
-   <div class="planner-outcome-main"><div><span class="small">Лучший найденный вариант · ${result.horizonDays} дней</span>
+   <div class="planner-outcome-main"><div><span class="small">Лучший найденный вариант · ${multiHorizonLabelV629(result)}</span>
    <h3>${best.kind==='keep'?'Пока оставить состав':best.kind==='later'?'Заменить позже':best.kind==='now'?'Заменить сейчас':'Цепочка замен'}</h3></div>
    <div class="planner-outcome-value">${bestExplanation?.ready?gain(best.net):'н/д'}<span>с учётом условного резерва за ходы</span></div></div>
    ${best.moves.length?best.moves.map((m,i)=>`<div class="planner-best-step"><b>${i+1}.</b> ${esc(P[m.out]?.name||m.out)} → <b>${esc(P[m.in_]?.name||m.in_)}</b> · ${dateText(m.epoch)} МСК</div>`).join(''):''}
@@ -2638,44 +2669,45 @@ function multiPanel(){
    <p class="small">Это ограниченный сценарный поиск, не доказанная выгода или гарантия оптимума.</p>
    ${best.moves.length?decisionImpactV629(bestExplanation,best)+explainMultiHtml(bestExplanation):''}
    ${!fresh?'<div class="info warning">Расчёт старше 30 минут; обновите варианты перед реальной заменой.</div>':''}
-   <div class="toolbar"><button class="button" data-journal-freeze="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>Сохранить в журнал</button>
+   <div class="toolbar"><button class="button" data-journal-freeze="${result.routes.indexOf(best)}" ${bestAllowed&&!result.adaptive?'':'disabled'}>Сохранить в журнал</button>
    ${best.moves.length?`<button class="primary" data-multi-apply="${result.routes.indexOf(best)}" ${bestAllowed?'':'disabled'}>В черновик</button>`:''}</div>
    </div>`:'';
  return `<div class="card multi-panel" id="multi-panel"><div class="titledetail"><h2>План замен</h2></div>
   ${!readiness.ready?`<div class="info warning" role="status">${cupPreviewReady?'<b>Неполный календарь NBA Cup.</b> Полный расчёт недоступен.':'<b>Рекомендации пока недоступны.</b> '+esc(readiness.reasons.slice(0,2).join(' '))} ${!calendarCoverage(when,UI.multiDays).ok?shortWindowButtonV629():''}</div>`:''}
-  <div class="formgrid"><label>Период<select id="multi-days">${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
+  <div class="formgrid"><label>Период<select id="multi-days"><option value="0" ${UI.multiDays===0?'selected':''}>Авто · до 3 игровых недель</option>${[7,14,21,28].map(v=>`<option value="${v}" ${UI.multiDays===v?'selected':''}>${v} дней</option>`).join('')}</select></label>
   ${cupPreviewReady?'':`<div class="toolbar"><button class="primary" data-action="calculate-multi" ${readiness.ready?'':'disabled'}>Сравнить варианты</button></div>`}</div>
   <div class="planner-reveal"><button type="button" class="ghost" data-action="multi-options-toggle" aria-expanded="${UI.multiOptions}">${UI.multiOptions?'Скрыть настройки':'Настройки'}</button></div>
   ${UI.multiOptions?`<div class="formgrid"><label>Какие слоты учитывать<select id="multi-focus">${choices}</select></label>
    <label>Максимум новых замен<select id="multi-moves">${[1,2,3,4].map(v=>`<option value="${v}" ${UI.multiMoves===v?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Условный резерв за каждый ход<select id="multi-penalty">${[0,4,8].map(v=>`<option value="${v}" ${UI.multiPenalty===v?'selected':''}>${v} FP</option>`).join('')}</select></label>
    <label>Начать анализ (МСК)<input id="multi-when" type="datetime-local" value="${moscowInput(Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000)}"></label></div>`:''}
-  ${cupPreviewPanelV629(when,readiness)}${decisionSummary}${detail?`<details class="planner-explain"><summary>Все варианты и подробные проверки (${result?.routes?.length||0})</summary>${detail}</details>`:''}<details class="planner-journal" ${UI.journalPanelOpen?'open':''}><summary>Мой журнал решений · ${decisionJournalCount()==null?'н/д':decisionJournalCount()}</summary><div class="toolbar"><button class="button" data-action="journal-export">Скачать журнал</button><button class="button" data-action="journal-clear">Очистить журнал</button></div><p class="small">Локальные наблюдения не синхронизируются с облаком. Для проверки пользы нужны результаты на Sports.ru. Условный резерв FP не является штрафом площадки.</p>${decisionJournalAuditHtml()}</details></div>`;
+  ${UI.multiDays===0?(selection.horizon?.weeks?'<p class="small">Доступный горизонт до '+dateText(selection.horizon.end)+' МСК · '+selection.horizon.weeks+' из 3 игровых недель. Недостающие FP не заменяются нулями. '+(selection.horizon.rejected.length?'Горизонт сокращён: '+esc(selection.horizon.rejected[0].reason)+'. ':'')+'Запись в журнал для этого режима пока недоступна.</p>':''):cupPreviewPanelV629(when,readiness)}${decisionSummary}${detail?`<details class="planner-explain"><summary>Все варианты и подробные проверки (${result?.routes?.length||0})</summary>${detail}</details>`:''}<details class="planner-journal" ${UI.journalPanelOpen?'open':''}><summary>Мой журнал решений · ${decisionJournalCount()==null?'н/д':decisionJournalCount()}</summary><div class="toolbar"><button class="button" data-action="journal-export">Скачать журнал</button><button class="button" data-action="journal-clear">Очистить журнал</button></div><p class="small">Локальные наблюдения не синхронизируются с облаком. Для проверки пользы нужны результаты на Sports.ru. Условный резерв FP не является штрафом площадки.</p>${decisionJournalAuditHtml()}</details></div>`;
 }
 function calculateMulti(){
  if(!window.NBAMultiPlanner)return showMsg('Модуль общего планировщика не загрузился.');
  const raw=document.getElementById('multi-when')?.value;
  const t=raw?moscowEpoch(raw):Number.isFinite(UI.plannerWhen)?UI.plannerWhen:now()+20*60000;
  if(!Number.isFinite(t)||t<now()-60000)return showMsg('Выберите актуальное время начала анализа.');
- const readiness=advicePreflight(UI.multiDays,t);
+ const selection=multiReadinessV629(t),readiness=selection.readiness;
  if(!readiness.ready){UI.multiResult=null;UI.multiCalculatedAt=null;view();return showMsg('Рекомендации заблокированы: '+readiness.reasons.slice(0,2).join(' '));}
  UI.plannerWhen=t;UI.multiCalculatedAt=now();
  const focus=UI.multiFocus==='all'?[]:planResult(S.draft).roster.filter(id=>P[id]?.pos===UI.multiFocus);
  const games=normalizedGames();
  const result=window.NBAMultiPlanner.plan({roster:S.roster,players:P,candidates:BASE.players,
-  existingDraft:S.draft,nowEpoch:now(),whenEpoch:t,horizonDays:UI.multiDays,
+  existingDraft:S.draft,nowEpoch:now(),whenEpoch:t,horizonDays:selection.days,
+  horizonEnd:selection.horizon?.end??null,
   opportunityPenalty:UI.multiPenalty,maxMoves:UI.multiMoves,
   priceOf:prices,validateDraft:planResult,coverage:calendarCoverage,
   scorePlayer:scenarioScorePlayer,project:(moves,start,end)=>rangeMean(S.roster,moves,start,end),
   isCandidateAvailable:id=>S.medical[id]!=='out',focusIds:focus});
- result.signature=chainSignature();UI.multiResult=result;
+ result.signature=chainSignature();result.adaptive=UI.multiDays===0;result.weeksCount=selection.horizon?.weeks??null;UI.multiResult=result;
  view();document.getElementById('multi-panel')?.scrollIntoView?.({behavior:'smooth',block:'start'});
 }
 function applyMulti(index){
- const readiness=advicePreflight(UI.multiDays,UI.multiResult?.start??now());
+ const readiness=advicePreflight(UI.multiResult?.horizonDays??UI.multiDays,UI.multiResult?.start??now());
  if(!readiness.ready)return showMsg('Недостаточно подтверждённых данных для черновика: '+readiness.reasons.slice(0,2).join(' '));
- const result=UI.multiResult;
- if(!result?.ready||result.signature!==chainSignature()||!UI.multiCalculatedAt||now()-UI.multiCalculatedAt>30*60000)return showMsg('Данные или время изменились: пересчитайте варианты.');
+ const result=currentMultiV629();
+ if(!result)return showMsg('Данные или время изменились: пересчитайте варианты.');
  const route=result.routes?.[index];
  if(!route?.moves?.length)return showMsg('Это KEEP — добавлять в черновик нечего.');
  if(!explainMulti(route,result).ready)return showMsg('Разбивка FP не совпадает с прогнозом. Этот вариант заблокирован; пересчитайте.');
@@ -3209,7 +3241,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-action],[
  if(el.dataset.priceReset){delete S.prices[el.dataset.priceReset];if(S.priceManualReference)delete S.priceManualReference[el.dataset.priceReset];save();view();return;}
  switch(el.dataset.action){case 'sports-reference-clear':try{clearSportsReference();}catch(e){showMsg('Не удалось удалить срез');}break;case 'data-quality-open':UI.dataQualityOpen=true;view();window.scrollTo({top:0,behavior:'instant'});break;case 'data-quality-back':UI.dataQualityOpen=false;view();window.scrollTo({top:0,behavior:'instant'});break;case 'today-fp-games':UI.todayFPMode='games';view();break;case 'today-fp-week':UI.todayFPMode='week';view();break;case 'verified-short-window':{const days=verifiedShortDaysV629();if(!days){showMsg('Нет полностью подтверждённого короткого периода.');break;}UI.marketPeriod='days';UI.marketDays=days;UI.marketLimit=50;if(tab==='players'){view();}else{UI.marketView=S.roster.length===10?'mine':'all';setTab('players');}break;}case 'difficulty-toggle-more':UI.difficultyShowAll=!UI.difficultyShowAll;view();break;case 'open-difficulty':UI.calendarQuick='difficulty';tab='calendar';view();window.scrollTo({top:0,behavior:'instant'});break;case 'market-review-best':{
   const r=tab==='today'?freshDecision(UI.todayResult,UI.todayCalculatedAt,7):
-    tab==='planner'?freshDecision(UI.multiResult,UI.multiCalculatedAt,UI.multiDays):null;
+    tab==='planner'?currentMultiV629():null;
   const candidate=r?.routes?.[0]?.moves?.[0]||null;
   if(!candidate)return showMsg('Сценарий устарел или его данные изменились. Сначала обновите сравнение, не переносите старые цены.');
   UI.plannerTask='specific';UI.plannerOut=candidate.out;UI.plannerIn=candidate.in_;
