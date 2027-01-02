@@ -380,27 +380,34 @@ def main():
                 assert all(v!="н/д" for v in scores) and abs(parse_fp(week_fp_text)-sum(map(parse_fp,scores))) <= .56
                 report["checks"].append("certified 7-day window: Today, court and market numeric parity; 21-day partial marker")
                 page.locator('#navigation [data-tab="today"]').click()
-            # Adaptive mode: actual public rows, independent synthetic guest.
-            if args.mode == "actual" and certified and not crosses_gap(21):
+            # Adaptive mode: mandatory full synthetic test; actual public snapshot
+            # may legitimately lack full KEEP coverage.
+            if args.mode in ("fixture", "actual") and not crosses_gap(21):
                 before_adaptive = page.evaluate("JSON.stringify(window.PythosNBA.getState())")
                 page.locator('#navigation [data-tab="planner"]').click()
                 page.select_option("#multi-days", "0")
                 button = page.locator('[data-action="calculate-multi"]')
-                assert button.is_enabled(), "Complete synthetic KEEP should permit adaptive planning"
-                assert "Доступный горизонт до" in page.locator("#multi-panel").inner_text()
-                page.locator('[data-action="multi-options-toggle"]').click()
-                page.select_option("#multi-moves", "1")
-                button.click(timeout=60000)
-                assert page.locator(".multi-results").count() == 1
-                assert "Прогноз KEEP всей команды" in page.locator("#multi-panel").inner_text()
-                assert "KEEP · не менять" in page.locator(".multi-results").inner_text()
-                assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_adaptive
-                assert page.locator("#multi-panel [data-journal-freeze]").count() > 0
-                assert all(not b.is_enabled() for b in page.locator("#multi-panel [data-journal-freeze]").all())
-                check_page("adaptive actual three-week planner")
-                shot("adaptive_actual.png")
+                if args.mode == "fixture":
+                    assert button.is_enabled(), "Complete synthetic KEEP should permit adaptive planning"
+                if not button.is_enabled():
+                    assert "Рекомендации пока недоступны" in page.locator("#multi-panel").inner_text()
+                    report["checks"].append("adaptive actual: guarded unavailable baseline")
+                else:
+                    assert "Доступный горизонт до" in page.locator("#multi-panel").inner_text()
+                    page.locator('[data-action="multi-options-toggle"]').click()
+                    page.select_option("#multi-moves", "1")
+                    button.click(timeout=60000)
+                    assert page.locator(".multi-results").count() == 1
+                    page.locator(".planner-explain summary").click()
+                    assert "Прогноз KEEP всей команды" in page.locator("#multi-panel").inner_text()
+                    assert "KEEP · не менять" in page.locator(".multi-results").inner_text()
+                    assert page.evaluate("JSON.stringify(window.PythosNBA.getState())") == before_adaptive
+                    assert page.locator("#multi-panel [data-journal-freeze]").count() > 0
+                    assert all(not b.is_enabled() for b in page.locator("#multi-panel [data-journal-freeze]").all())
+                    check_page("adaptive actual three-week planner")
+                    shot("adaptive_actual.png")
+                    report["checks"].append(f"adaptive {args.mode} KEEP and bounded comparison, no state mutation, legacy journal gated")
                 page.locator('#navigation [data-tab="today"]').click()
-                report["checks"].append("adaptive full actual KEEP and bounded comparison, no state mutation, legacy journal gated")
             # PR206: exercise the real optimizer UI on certified actual Cup data.
             # A known short window must not be blocked by the league-wide gap.
             preview_available = certified and tick < cup_start - timedelta(hours=1) and crosses_gap(14)
