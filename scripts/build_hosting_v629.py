@@ -23,7 +23,7 @@ GENERATED = {'data/model_forecasts_v1.json', 'data/matchup_difficulty_v1.json',
 REQUIRED = {'index.html', 'app.js', 'styles.css', 'forecast_runtime.js',
             'schedule_difficulty.js', 'forecast_styles.css', 'firebase.json',
             'firebase-config.js', 'data/base.json'}
-BROWSER_ASSETS = {'index.html', 'app.js', 'styles.css', 'forecast_runtime.js',
+BROWSER_ASSETS = {'index.html', 'app.js', 'multi_planner.js', 'styles.css', 'forecast_runtime.js',
                   'schedule_difficulty.js', 'forecast_styles.css', 'sports_reference.js'}
 
 

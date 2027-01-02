@@ -25,6 +25,23 @@
    const m=mondayStart(epoch-15*HOUR);
    return finite(m)?new Date(m+3*HOUR).toISOString().slice(0,10):null;
  }
+ // Use the same Moscow reset as the quota guard. A shortened window is
+ // selected on the KEEP baseline only, never because a route scores better.
+ function selectHorizon(start,coverage,projectKeep,maxWeeks=3){
+   if(!finite(start)||!Number.isInteger(maxWeeks)||maxWeeks<1||maxWeeks>3||
+      typeof coverage!=='function'||typeof projectKeep!=='function')return null;
+   const weekStart=mondayStart(start-15*HOUR)+15*HOUR;
+   const rejected=[];
+   for(let weeks=maxWeeks;weeks>=1;weeks--){
+     const end=weekStart+weeks*7*DAY,days=(end-start)/DAY;
+     if(!(days>0))continue;
+     const check=coverage(start,days);
+     if(!check?.ok){rejected.push({weeks,reason:check?.reason||'Календарь неполный'});continue;}
+     if(!finite(projectKeep(start,end))){rejected.push({weeks,reason:'Нет полного прогноза KEEP'});continue;}
+     return {start,end,days,weeks,maxWeeks,rejected};
+   }
+   return {start,end:null,days:null,weeks:0,maxWeeks,rejected};
+ }
  function decisionMoments(start,end){
    const moments=new Set([start]);
    // Coarse decision points intentionally bound computation; not an exhaustive schedule search.
@@ -44,10 +61,14 @@
  function plan(options){
    const o=options||{};
    const {players,roster,candidates,existingDraft=[],nowEpoch,whenEpoch,
-     horizonDays=21,opportunityPenalty=4,maxMoves=3,
+     horizonDays=21,horizonEnd=null,opportunityPenalty=4,maxMoves=3,
      priceOf,validateDraft,coverage,scorePlayer,project,
      isCandidateAvailable=()=>true,focusIds=[],maxRoutes=5}=o;
-   if(![7,14,21,28].includes(horizonDays)||![0,4,8].includes(opportunityPenalty)||
+   const end=horizonEnd===null?whenEpoch+horizonDays*DAY:horizonEnd;
+   const aligned=horizonEnd!==null&&finite(whenEpoch)&&finite(end)&&
+     [1,2,3].some(w=>end===mondayStart(whenEpoch-15*HOUR)+15*HOUR+w*7*DAY)&&
+     horizonDays===(end-whenEpoch)/DAY;
+   if(!(horizonEnd===null?[7,14,21,28].includes(horizonDays):aligned)||![0,4,8].includes(opportunityPenalty)||
       ![1,2,3,4].includes(maxMoves))
      return fail('Горизонт: 7/14/21/28 дней; резерв: 0/4/8 FP; максимум новых ходов: 1–4');
    if(!finite(nowEpoch)||!finite(whenEpoch)||whenEpoch<nowEpoch-60000)
@@ -59,7 +80,6 @@
      return fail('Не хватает данных о календаре, ценах или проверке состава');
    if(existingDraft.some(x=>!finite(x?.epoch)||x.epoch>whenEpoch))
      return fail('Сначала завершите хронологию существующего черновика; новые шаги должны быть позже');
-   const end=whenEpoch+horizonDays*DAY;
    const covered=coverage(whenEpoch,horizonDays);
    if(!covered?.ok)return fail('Неполный календарь: '+(covered?.reason||'нет подтверждения'));
    const current=validateDraft(existingDraft);
@@ -267,5 +287,5 @@
      quotaResetVerified:false,
      disclaimer:'Игровая неделя: Пн 15:00 МСК; фактический остаток замен необходимо сверить на Sports.ru. Планы ограничены выбранными моментами и кандидатами. Сравнение сейчас/позже использует одинаковые гипотетические будущие цены и текущий прогноз, а не доказанную выгоду. Участие и разблокировка не гарантированы. Перед ходом проверьте реальный лимит Sports.ru. Резерв FP за ход — эвристика, не штраф Sports.ru.'};
  }
- return {plan,decisionMoments,mondayStart,weekKey};
+ return {plan,selectHorizon,decisionMoments,mondayStart,weekKey};
 });
