@@ -30,13 +30,14 @@ HELPER=ROOT/'research_extension/prospective_20261118'
 sys.path.insert(0,str(HELPER))
 from derive_current_supplement import normalize,official_schedule,fixture_match,read_csv,write_csv
 from supplement_reconciliation import reconcile_official_inactive,reconcile_official_box
-from public_final_page import archive_gap_reasons, extract_page, normalize_page, reconcile_page
+from public_final_page import archive_gap_reasons, extract_page, extract_page_props, normalize_page, reconcile_page
 from public_final_retry import capture_verified_pair, RETRY_DELAYS_SECONDS
+from public_final_shot_reconciliation import ThreePointAttemptConflict
 
 
 def fetch(url,path,limit=80_000_000):
     allowed=url.startswith('https://github.com/sportsdataverse/sportsdataverse-data/releases/download/') or url.startswith('https://cdn.nba.com/static/json/')
-    page=bool(re.fullmatch(r'https://www\.nba\.com/game/[a-z]{3}-vs-[a-z]{3}-00226\d{5}/box-score',url))
+    page=bool(re.fullmatch(r'https://www\.nba\.com/game/[a-z]{3}-vs-[a-z]{3}-00226\d{5}/(?:box-score|play-by-play)',url))
     espn=bool(re.fullmatch(r'https://site\.api\.espn\.com/apis/site/v2/sports/basketball/nba/summary\?event=\d+',url))
     if not (allowed or page or espn):raise ValueError('UNSUPPORTED_PUBLIC_SOURCE')
     req=urllib.request.Request(url,headers={'User-Agent':'NBA-Season-Lab/free-reproducible-inference','Referer':'https://www.nba.com/','Accept':'application/json,*/*'})
@@ -125,6 +126,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
         raise ValueError('OFFICIAL_SUPPLEMENT_TOO_OLD')
     direct=out/'direct_nba';direct.mkdir()
     sources=[];added=[];newbox=[];newrosters=[]
+    shot_budget=4  # at most four extra official protocols per run
     retry_budget=list(RETRY_DELAYS_SECONDS)  # shared across all games, at most two extra pairs per run
     schedule_resolution={'mode':'not_needed'}
     if missing:
@@ -147,8 +149,17 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
             try:
                 independent_audit={}
                 def verify(page_path,espn_path):
+                    nonlocal shot_budget
                     independent_audit.clear()
-                    return normalize_page(extract_page(page_path.read_bytes()),match,g,old,json.loads(espn_path.read_text()),audit=independent_audit)
+                    game=extract_page(page_path.read_bytes());espn=json.loads(espn_path.read_text())
+                    try:
+                        return normalize_page(game,match,g,old,espn,audit=independent_audit)
+                    except ThreePointAttemptConflict:
+                        if shot_budget<=0:raise ValueError('PBP_RECONCILIATION_BUDGET_EXHAUSTED')
+                        shot_budget-=1
+                        path=direct/(page_path.name.replace('-public.html','-play-by-play.html'))
+                        sources.append(fetcher(page_url.replace('/box-score','/play-by-play'),path,8_000_000))
+                        return normalize_page(game,match,g,old,espn,audit=independent_audit,pbp=extract_page_props(path.read_bytes()))
                 br,ir,sr=capture_verified_pair(gid,direct,page_url,espn_url,fetcher,verify,sources,attempts,retry_budget)
                 new_box,new_inactive,box_reconciliation,inactive_reconciliation=reconcile_page(gid,box,rosters,br,ir)
             except Exception as exc:
@@ -165,7 +176,7 @@ def supplemental_source(raw_current,out,snapshot,asof,fetcher=fetch):
                           'box_rows':len(new_box),'official_box_rows':len(br),
                           'explicit_inactive_rows':len(new_inactive),'official_inactive_rows':len(ir),
                           'box_reconciliation':box_reconciliation,'inactive_reconciliation':inactive_reconciliation,
-                          'independent_counting_lines_match':True,'independent_audit':independent_audit,'pair_attempts':attempts})
+                          'independent_counting_lines_match':independent_audit['all_positive_nba_counting_lines_matched'],'independent_audit':independent_audit,'pair_attempts':attempts})
     if added:
         write_csv(current/'player_boxscores_2027.csv',boxfields,box+newbox)
         # Preserve archive bytes and source clock when all official inactive
@@ -234,3 +245,4 @@ def main():
 
 
 if __name__=='__main__':main()
+
