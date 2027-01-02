@@ -29,12 +29,15 @@ class _Next(HTMLParser):
     def handle_data(self,data):
         if self.active:self.blocks[-1]+=data
 
-def extract_page(raw):
+def extract_page_props(raw):
     parser=_Next()
     parser.feed(raw.decode('utf-8'))
     if len(parser.blocks)!=1:raise ValueError('PAGE_NEXT_DATA_NOT_UNIQUE')
     props=json.loads(parser.blocks[0])['props']['pageProps']
-    game=props['game']
+    return props
+
+def extract_page(raw):
+    game=extract_page_props(raw)['game']
     if not isinstance(game,dict):raise ValueError('PAGE_GAME_NOT_OBJECT')
     return game
 
@@ -154,7 +157,7 @@ def archive_gap_reasons(row,game_box):
     if any(not math.isfinite(m) or abs(m-target)>20 for m in mins):reasons.append('INCOMPLETE_OR_INCONSISTENT_TEAM_MINUTES')
     return reasons
 
-def normalize_page(game,match,g,old,espn,audit=None):
+def normalize_page(game,match,g,old,espn,audit=None,pbp=None):
     gid=match['id']
     if str(game['gameId'])!=gid or game['gameStatus']!=3 or game['gameTimeUTC']!=g['utc'] or game['gameTimeUTC']!=match['utc']:
         raise ValueError('PAGE_EXACT_FINAL_FIXTURE_MISMATCH')
@@ -166,7 +169,7 @@ def normalize_page(game,match,g,old,espn,audit=None):
     if not 4<=period<=12:raise ValueError('PAGE_FINAL_PERIOD_INVALID')
     team_seconds=14400+1500*(period-4)
     independent,espn_lines,espn_unknown=espn_signatures(espn,g)
-    result=[];inactive=[];box_ids={};inactive_ids=set()
+    result=[];inactive=[];box_ids={};inactive_ids=set();nba_lines={}
     schedule=dict(old)
     for side in ('home','away'):
         team=game[side+'Team']
@@ -220,7 +223,7 @@ def normalize_page(game,match,g,old,espn,audit=None):
             box_ids[pid]=(tid,m);result.append(row)
         if total!=score or abs(mins-team_seconds)>20 or abs(seconds(team['statistics']['minutes'])-team_seconds)>2:
             raise ValueError('PAGE_INCOMPLETE_TEAM_TOTALS')
-        if lines!=espn_lines[code]:raise ValueError('PAGE_INDEPENDENT_COUNTING_LINES_CONFLICT')
+        nba_lines[code]=lines
         for p in inactives:
             pid=identity(p['personId'])
             if pid in inactive_ids or (pid in box_ids and box_ids[pid]!=(tid,0)):
@@ -230,9 +233,17 @@ def normalize_page(game,match,g,old,espn,audit=None):
                                  jersey_num=string(p,'jerseyNum'),team_abbreviation=code))
     # A player listed inactive for the first team cannot appear for the other.
     if len(box_ids)!=len(result):raise ValueError('PAGE_DUPLICATE_FINAL_BOX')
+    exact=nba_lines==espn_lines
+    shot_audit=None
+    if not exact:
+        from public_final_shot_reconciliation import isolated_shot_rows, verify_shot_protocol, ThreePointAttemptConflict
+        conflicts=isolated_shot_rows(result,nba_lines,espn_lines,espn)
+        if pbp is None:raise ThreePointAttemptConflict('PAGE_INDEPENDENT_COUNTING_LINES_CONFLICT')
+        shot_audit=verify_shot_protocol(game,pbp,result,espn,conflicts,g)
     if audit is not None:
         audit.update(espn_unknown_zero_stat_rows=espn_unknown,
-                     unknown_assumed_DNP=False, all_positive_nba_counting_lines_matched=True)
+                     unknown_assumed_DNP=False, all_positive_nba_counting_lines_matched=exact,
+                     all_other_counting_lines_matched=True, shot_protocol_reconciliation=shot_audit)
     return result,inactive,schedule
 
 def reconcile_page(gid,box,rosters,br,ir):
@@ -250,3 +261,4 @@ def reconcile_page(gid,box,rosters,br,ir):
             for key in ('comment','position'):
                 if r[key]!=exact[r['person_id']][key]:raise ValueError('PAGE_ARCHIVE_LITERAL_FIELD_CONFLICT:'+key)
     return new_box,new_inactive,bqa,iqa
+
